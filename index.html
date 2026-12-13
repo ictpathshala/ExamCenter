@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ExamTec – অনলাইন পরীক্ষা</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f4fb;--card:#fff;--tx:#0f172a;--mu:#64748b;--ln:#e2e8f0;--red:#dc2626;--ind:#4f46e5;--grad:linear-gradient(135deg,#dc2626,#9333ea 55%,#4f46e5)}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1020;--card:#151b2e;--tx:#f1f5f9;--mu:#94a3b8;--ln:#26304a}}
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(600px 300px at 10% -5%,#dc262633,transparent),radial-gradient(600px 400px at 100% 0,#4f46e533,transparent);pointer-events:none}
+.wrap{position:relative;max-width:1000px;margin:auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:24px;padding:24px;box-shadow:0 10px 40px #0001}
+.auth{max-width:440px;margin:24px auto;text-align:center}
+.logo{width:72px;height:72px;border-radius:22px;background:var(--grad);display:grid;place-items:center;margin:0 auto 12px;font-size:34px;box-shadow:0 10px 25px #9333ea55}
+h1{font-size:26px;margin:6px 0}h2{margin:0 0 12px}p.s{color:var(--mu);margin:4px 0 18px}
+input,select{width:100%;padding:14px 16px;border:1px solid var(--ln);border-radius:16px;background:var(--bg);color:var(--tx);font:inherit;margin:4px 0 12px}
+label{display:block;text-align:left;font-weight:600;font-size:14px}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;padding:14px 18px;font-weight:600}
+.pri{background:var(--grad);color:#fff;width:100%;box-shadow:0 8px 20px #dc262644}.pri:hover{filter:brightness(1.08)}
+.dark{background:#0f172a;color:#fff;width:100%;display:flex;gap:10px;justify-content:center;align-items:center}
+.ghost{background:var(--bg);color:var(--tx);border:1px solid var(--ln)}.danger{background:#fee2e2;color:#b91c1c;padding:6px 12px;border-radius:10px}
+.tabs{display:flex;gap:6px;background:var(--bg);padding:6px;border-radius:18px;margin:16px 0;border:1px solid var(--ln);overflow-x:auto}
+.tabs button{flex:1;background:none;color:var(--mu);white-space:nowrap;padding:10px 14px}.tabs .on{background:var(--card);color:var(--tx);box-shadow:0 2px 8px #0002}
+.or{color:var(--mu);font-size:13px;margin:14px 0;display:flex;align-items:center;gap:10px}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--ln)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.top b{font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.stat{border-radius:22px;padding:20px;color:#fff;box-shadow:0 8px 24px #0003}.stat b{font-size:34px;display:block}
+.g1{background:linear-gradient(135deg,#dc2626,#f97316)}.g2{background:linear-gradient(135deg,#4f46e5,#06b6d4)}.g3{background:linear-gradient(135deg,#9333ea,#ec4899)}.g4{background:linear-gradient(135deg,#059669,#84cc16)}
+.sub{padding:18px;border-radius:20px;color:#fff;cursor:pointer;font-weight:600;font-size:18px;transition:.2s}.sub:hover{transform:translateY(-3px)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;border:1px solid var(--ln);border-radius:16px;margin:8px 0;background:var(--bg)}
+.row small{color:var(--mu);display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--ln)}th{color:var(--mu)}
+.tw{overflow-x:auto}.crumb{color:var(--mu);margin-bottom:10px;cursor:pointer}
+iframe{width:100%;height:78vh;border:0;border-radius:16px;background:#fff}
+.hide{display:none}#msg{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 20px;border-radius:14px;z-index:9;display:none}
+.pill{background:#dcfce7;color:#166534;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600}
+</style></head><body>
+<div class="wrap" id="app"></div><div id="msg"></div>
+<script type="module">
+/* ===== ১) এখানে আপনার Firebase কনফিগ বসান ===== */
+const firebaseConfig={apiKey:"AIzaSyAb61m2k8w0U4cFq3ylgVo2ya5tcr3_JP8",authDomain:"exam-e1c63.firebaseapp.com",projectId:"exam-e1c63",storageBucket:"exam-e1c63.firebasestorage.app",messagingSenderId:"159792857278",appId:"1:159792857278:web:e0cb7d645908446d9bdeef"};
+/* ===== ২) অ্যাডমিন ইমেইল (Firebase Auth-এ এই ইমেইলে ইউজার বানাবেন) ===== */
+const ADMIN_EMAIL="mdsanu2018@gmail.com";
+
+let ok=false,demo=false,auth,db,onAuthStateChanged,signInWithPopup,GoogleAuthProvider,signInWithEmailAndPassword,createUserWithEmailAndPassword,updateProfile,signOut,sendEmailVerification,collection,doc,getDoc,getDocs,setDoc,addDoc,deleteDoc,query,where;
+try{ if(firebaseConfig.apiKey==="YOUR_API_KEY")throw 0;
+ const V="https://www.gstatic.com/firebasejs/10.12.2/";
+ const [A,B,C]=await Promise.all([import(V+"firebase-app.js"),import(V+"firebase-auth.js"),import(V+"firebase-firestore.js")]);
+ ({onAuthStateChanged,signInWithPopup,GoogleAuthProvider,signInWithEmailAndPassword,createUserWithEmailAndPassword,updateProfile,signOut,sendEmailVerification}=B);
+ ({collection,doc,getDoc,getDocs,setDoc,addDoc,deleteDoc,query,where}=C);
+ const fb=A.initializeApp(firebaseConfig);auth=B.getAuth(fb);db=C.getFirestore(fb);ok=true;
+}catch(e){demo=true}
+const DEMO={e:[{id:"1",subject:"পদার্থবিজ্ঞান",chapter:"অধ্যায় ১ – গতি",title:"গতি – মডেল টেস্ট ১"},{id:"2",subject:"রসায়ন",chapter:"অধ্যায় ২ – পর্যায়বৃত্ত ধর্ম",title:"পর্যায় সারণি কুইজ"},{id:"3",subject:"গণিত",chapter:"অধ্যায় ১ – সেট",title:"সেট – অনুশীলন"}],
+u:[{id:"a",name:"রাকিব হাসান",contact:"01712345678"},{id:"b",name:"সুমাইয়া আক্তার",contact:"s@gmail.com"}],
+r:[{uid:"a",name:"রাকিব হাসান",title:"গতি – মডেল টেস্ট ১",subject:"পদার্থবিজ্ঞান",score:8,total:10,at:2,examId:"1"},{uid:"b",name:"সুমাইয়া আক্তার",title:"সেট – অনুশীলন",subject:"গণিত",score:9,total:10,at:1,examId:"3"}]};
+const so=()=>{if(demo){user=null;render()}else signOut(auth)};
+const $=s=>document.querySelector(s),app=$("#app");
+const toast=t=>{const m=$("#msg");m.textContent=t;m.style.display="block";setTimeout(()=>m.style.display="none",3000)};
+const COL=["#dc2626,#f97316","#4f46e5,#06b6d4","#9333ea,#ec4899","#059669,#84cc16","#0ea5e9,#6366f1","#e11d48,#f59e0b"];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const isAdminPage=()=>location.hash==="#admin";
+let user=null,mode="login",exams=[],myRes=[];
+const fakeMail=p=>p+"@examtec.app";
+const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+
+if(ok)onAuthStateChanged(auth,u=>{user=u;render()});else render();
+window.onhashchange=render;
+
+function render(){
+  if(isAdminPage()){ if(!user||user.email!==ADMIN_EMAIL||(!demo&&!user.emailVerified)) return adminLogin(); return adminPanel(); }
+  if(!user) return studentAuth(); studentHome();
+}
+
+/* ---------- ছাত্র লগইন ---------- */
+function studentAuth(){
+  app.innerHTML=`<div class="card auth"><div class="logo">🎓</div><h1>শিক্ষার্থী লগইন ও রেজিস্ট্রেশন</h1>
+  <p class="s">Gmail দিয়ে দ্রুত লগইন করুন, অথবা মোবাইল নম্বর দিয়ে ম্যানুয়ালি লগইন/রেজিস্ট্রেশন করুন।</p>
+  <button class="dark" id="g"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20H24v8h11.3C33.7 33 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-4z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.700 16 19 13 24 13c3 0 5.800 1.100 7.900 3l5.700-5.700C34 6.100 29.300 4 24 4 16.300 4 9.700 8.300 6.300 14.700z"/><path fill="#4CAF50" d="M24 44c5.200 0 9.900-2 13.400-5.200l-6.200-5.200C29.200 35 26.700 36 24 36c-5.300 0-9.700-3-11.300-7.200l-6.500 5C9.500 39.600 16.200 44 24 44z"/><path fill="#1976D2" d="M43.600 20H24v8h11.300c-.8 2.200-2.200 4.100-4.100 5.600l6.200 5.200C37 39.200 44 34 44 24c0-1.300-.1-2.700-.4-4z"/></svg> Continue with Google (Gmail)</button>
+  <div class="or">অথবা Gmail ছাড়া ম্যানুয়াল লগইন</div>
+  <div class="tabs"><button id="t1" class="${mode=="login"?"on":""}">লগইন করুন</button><button id="t2" class="${mode=="reg"?"on":""}">নতুন অ্যাকাউন্ট</button></div>
+  ${mode=="reg"?`<label>আপনার নাম *</label><input id="nm" placeholder="পুরো নাম">`:""}
+  <label>মোবাইল নম্বর (১১ ডিজিট) *</label><input id="ph" type="tel" maxlength="11" placeholder="017XXXXXXXX">
+  <label>পাসওয়ার্ড *</label><input id="pw" type="password" placeholder="কমপক্ষে ৬ অক্ষর">
+  <button class="pri" id="go">${mode=="login"?"মোবাইল নম্বর দিয়ে লগইন করুন →":"অ্যাকাউন্ট খুলুন →"}</button>${demo?`<div class="or">ডেমো প্রিভিউ</div><button class="ghost" style="width:100%" id="d1">👀 শিক্ষার্থী প্যানেল দেখুন</button><br><br><button class="ghost" style="width:100%" id="d2">🛡️ অ্যাডমিন প্যানেল দেখুন</button>`:""}</div>`;
+  if(demo){$("#d1").onclick=()=>{user={displayName:"ডেমো শিক্ষার্থী",uid:"a",email:"demo"};render()};$("#d2").onclick=()=>{user={email:ADMIN_EMAIL};location.hash="admin"}}
+  $("#t1").onclick=()=>{mode="login";studentAuth()};$("#t2").onclick=()=>{mode="reg";studentAuth()};
+  $("#g").onclick=async()=>{try{const r=await signInWithPopup(auth,new GoogleAuthProvider());
+    await setDoc(doc(db,"users",r.user.uid),{name:r.user.displayName,contact:r.user.email,lastLogin:Date.now()},{merge:true})}catch(e){toast("Google লগইন ব্যর্থ")}};
+  $("#go").onclick=async()=>{const ph=$("#ph").value.trim(),pw=$("#pw").value;
+    if(!/^01\d{9}$/.test(ph))return toast("সঠিক ১১ ডিজিটের নম্বর দিন");
+    try{ if(mode=="reg"){const nm=$("#nm").value.trim();if(!nm)return toast("নাম দিন");
+        const r=await createUserWithEmailAndPassword(auth,fakeMail(ph),pw);await updateProfile(r.user,{displayName:nm});
+        await setDoc(doc(db,"users",r.user.uid),{name:nm,contact:ph,lastLogin:Date.now()});render();}
+      else await signInWithEmailAndPassword(auth,fakeMail(ph),pw);
+    }catch(e){toast("ব্যর্থ: নম্বর/পাসওয়ার্ড যাচাই করুন")}};
+}
+
+/* ---------- ছাত্র হোম ---------- */
+let selSub=null,selChap=null;
+async function studentHome(){
+  app.innerHTML=`<div class="card"><p>লোড হচ্ছে...</p></div>`;
+  exams=demo?DEMO.e:(await getDocs(collection(db,"exams"))).docs.map(d=>({id:d.id,...d.data()}));
+  myRes=demo?DEMO.r.filter(x=>x.uid=="a"):(await getDocs(query(collection(db,"results"),where("uid","==",user.uid)))).docs.map(d=>d.data());
+  const subs=[...new Set(exams.map(e=>e.subject))];
+  let body="";
+  if(!selSub) body=`<h2>বিষয় বাছাই করুন</h2><div class="grid">${subs.map((s,i)=>`<div class="sub" data-s="${esc(s)}" style="background:linear-gradient(135deg,${COL[i%6]})">📘 ${esc(s)}<br><small>${bn(exams.filter(e=>e.subject==s).length)}টি পরীক্ষা</small></div>`).join("")||"<p class=s>এখনো কোনো পরীক্ষা নেই।</p>"}</div>`;
+  else{ const list=exams.filter(e=>e.subject==selSub);
+    body=`<div class="crumb" id="bk">← সব বিষয়</div><h2>${esc(selSub)}</h2>`+[...new Set(list.map(e=>e.chapter))].map(c=>`<h3>📂 ${esc(c)}</h3>`+list.filter(e=>e.chapter==c).map(e=>{const r=myRes.filter(x=>x.examId==e.id).sort((a,b)=>b.at-a.at)[0];
+      return `<div class="row"><div>${esc(e.title)}<small>${r?`সর্বশেষ ফল: ${bn(r.score)}/${bn(r.total)}`:"এখনো দেননি"}</small></div>${r?`<span class="pill">দেওয়া হয়েছে</span>`:`<button class="pri" style="width:auto" data-x="${e.id}">শুরু করুন</button>`}</div>`}).join("")).join("");}
+  const tot=myRes.length,avg=tot?Math.round(myRes.reduce((a,r)=>a+r.score/r.total*100,0)/tot):0;
+  app.innerHTML=`<div class="top"><b>👋 ${esc(user.displayName||"শিক্ষার্থী")}</b><button class="ghost" id="lo">লগআউট</button></div>
+  <div class="grid"><div class="stat g2">দেওয়া পরীক্ষা<b>${bn(tot)}</b></div><div class="stat g4">গড় স্কোর<b>${bn(avg)}%</b></div></div><br><div class="card">${body}</div>
+  <br><div class="card"><h2>📊 আমার ফলাফল</h2><div class="tw"><table><tr><th>পরীক্ষা</th><th>বিষয়</th><th>নম্বর</th></tr>${myRes.sort((a,b)=>b.at-a.at).map(r=>`<tr><td>${esc(r.title)}</td><td>${esc(r.subject)}</td><td><span class="pill">${bn(r.score)}/${bn(r.total)}</span></td></tr>`).join("")}</table></div></div>`;
+  $("#lo").onclick=so;
+  document.querySelectorAll("[data-s]").forEach(el=>el.onclick=()=>{selSub=el.dataset.s;studentHome()});
+  if($("#bk"))$("#bk").onclick=()=>{selSub=null;studentHome()};
+  document.querySelectorAll("[data-x]").forEach(el=>el.onclick=()=>runExam(exams.find(e=>e.id==el.dataset.x)));
+}
+async function runExam(e){
+  const f=demo?{data:()=>({html:`<body style="font-family:sans-serif;padding:24px"><h2>ডেমো পরীক্ষা</h2><p>২ + ২ = ?</p><button onclick='parent.postMessage({type:"examResult",score:1,total:1},"*")'>৪ (জমা দিন)</button>`})}:await getDoc(doc(db,"examFiles",e.id));
+  app.innerHTML=`<div class="top"><button class="ghost" id="bk">← বাতিল</button><b>${esc(e.title)}</b></div><iframe id="fr" sandbox="allow-scripts allow-forms allow-modals"></iframe>`;
+  $("#fr").srcdoc=f.data().html;$("#bk").onclick=()=>{window.removeEventListener("message",h);studentHome()};
+  const h=async ev=>{const d=ev.data;if(ev.source!==$("#fr")?.contentWindow||!d||d.type!=="examResult")return;window.removeEventListener("message",h);
+    if(demo)DEMO.r.push({uid:"a",title:e.title,subject:e.subject,score:+d.score,total:+d.total,at:Date.now(),examId:e.id});else try{await setDoc(doc(db,"results",e.id+"_"+user.uid),{uid:user.uid,name:user.displayName||"",contact:user.email.replace("@examtec.app",""),examId:e.id,title:e.title,subject:e.subject,chapter:e.chapter,score:+d.score,total:+d.total,at:Date.now()})}catch(err){toast("ফলাফল সংরক্ষণ হয়নি");return setTimeout(studentHome,2000)}
+    toast("ফলাফল সংরক্ষিত ✅");setTimeout(studentHome,1200)};
+  window.addEventListener("message",h);
+}
+
+/* ---------- অ্যাডমিন ---------- */
+function adminLogin(){
+  app.innerHTML=`<div class="card auth"><div class="logo">🛡️</div><h1>অ্যাডমিন লগইন</h1><p class="s">শুধুমাত্র শিক্ষকের জন্য</p>
+  <label>ইমেইল</label><input id="ae" type="email"><label>পাসওয়ার্ড</label><input id="ap" type="password"><button class="pri" id="go">প্রবেশ করুন →</button></div>`;
+  $("#go").onclick=async()=>{try{const r=await signInWithEmailAndPassword(auth,$("#ae").value.trim(),$("#ap").value);
+    if(r.user.email!==ADMIN_EMAIL){await signOut(auth);toast("আপনি অ্যাডমিন নন")}
+    else if(!r.user.emailVerified){await sendEmailVerification(r.user);await signOut(auth);toast("ইমেইলে পাঠানো লিংকে ক্লিক করে আবার লগইন করুন")}}catch(e){toast("ভুল ইমেইল/পাসওয়ার্ড")}};
+}
+let tab="dash";
+async function adminPanel(){
+  app.innerHTML=`<div class="card"><p>লোড হচ্ছে...</p></div>`;
+  const [u,e,r]=demo?[DEMO.u,DEMO.e,DEMO.r]:await Promise.all(["users","exams","results"].map(c=>getDocs(collection(db,c)).then(s=>s.docs.map(d=>({id:d.id,...d.data()})))));
+  const per=id=>r.filter(x=>x.uid==id);
+  const t={dash:`<div class="grid"><div class="stat g1">মোট শিক্ষার্থী<b>${bn(u.length)}</b></div><div class="stat g2">মোট পরীক্ষা<b>${bn(e.length)}</b></div><div class="stat g3">জমা পড়েছে<b>${bn(r.length)}</b></div><div class="stat g4">বিষয়<b>${bn(new Set(e.map(x=>x.subject)).size)}</b></div></div>`,
+  up:`<h2>নতুন পরীক্ষা আপলোড</h2><label>বিষয়</label><input id="sb" list="sl" placeholder="যেমন: পদার্থবিজ্ঞান"><datalist id="sl">${[...new Set(e.map(x=>x.subject))].map(s=>`<option value="${esc(s)}">`).join("")}</datalist>
+  <label>অধ্যায়</label><input id="ch" placeholder="যেমন: অধ্যায় ১ – গতি"><label>পরীক্ষার নাম</label><input id="ti"><label>HTML ফাইল (≤ ৯০০ KB)</label><input id="fi" type="file" accept=".html,.htm"><button class="pri" id="sv">আপলোড করুন</button><br><br><h2>আপলোড করা পরীক্ষা</h2>${e.map(x=>`<div class="row"><div>${esc(x.title)}<small>${esc(x.subject)} › ${esc(x.chapter)}</small></div><button class="danger" data-d="${x.id}">মুছুন</button></div>`).join("")}`,
+  st:`<h2>শিক্ষার্থী তালিকা</h2><div class="tw"><table><tr><th>নাম</th><th>যোগাযোগ</th><th>পরীক্ষা</th><th>গড়</th></tr>${u.map(s=>{const p=per(s.id);const a=p.length?Math.round(p.reduce((q,x)=>q+x.score/x.total*100,0)/p.length):0;return `<tr><td>${esc(s.name)}</td><td>${esc(s.contact)}</td><td>${bn(p.length)}</td><td>${bn(a)}%</td></tr>`}).join("")}</table></div>`,
+  rs:`<h2>সব ফলাফল</h2><div class="tw"><table><tr><th>শিক্ষার্থী</th><th>পরীক্ষা</th><th>বিষয়</th><th>নম্বর</th></tr>${r.sort((a,b)=>b.at-a.at).map(x=>`<tr><td>${esc(x.name||x.contact)}</td><td>${esc(x.title)}</td><td>${esc(x.subject)}</td><td><span class="pill">${bn(x.score)}/${bn(x.total)}</span></td></tr>`).join("")}</table></div>`}[tab];
+  app.innerHTML=`<div class="top"><b>🛡️ অ্যাডমিন প্যানেল</b><button class="ghost" id="lo">লগআউট</button></div>
+  <div class="tabs">${[["dash","ড্যাশবোর্ড"],["up","পরীক্ষা আপলোড"],["st","শিক্ষার্থী"],["rs","ফলাফল"]].map(([k,n])=>`<button data-t="${k}" class="${tab==k?"on":""}">${n}</button>`).join("")}</div><div class="card">${t}</div>`;
+  $("#lo").onclick=so;
+  document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;adminPanel()});
+  document.querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{if(demo)return toast("ডেমো মোডে সম্ভব নয়");await deleteDoc(doc(db,"exams",b.dataset.d));await deleteDoc(doc(db,"examFiles",b.dataset.d));adminPanel()});
+  if($("#sv"))$("#sv").onclick=async()=>{const f=$("#fi").files[0],s=$("#sb").value.trim(),c=$("#ch").value.trim(),ti=$("#ti").value.trim();
+    if(demo)return toast("ডেমো মোডে আপলোড হবে না");if(!f||!s||!c||!ti)return toast("সব তথ্য দিন");const html=await f.text();if(html.length>900000)return toast("ফাইল অনেক বড়");
+    const ref=await addDoc(collection(db,"exams"),{subject:s,chapter:c,title:ti,at:Date.now()});await setDoc(doc(db,"examFiles",ref.id),{html});toast("আপলোড সম্পন্ন ✅");adminPanel()};
+}
+</script></body></html>
