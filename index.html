@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ExamTec – অনলাইন পরীক্ষা</title>
+<title>Exam Center – অনলাইন পরীক্ষা</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b1020"><link rel="icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f1f4fb;--card:#fff;--tx:#0f172a;--mu:#64748b;--ln:#e2e8f0;--red:#dc2626;--ind:#4f46e5;--grad:linear-gradient(135deg,#dc2626,#9333ea 55%,#4f46e5)}
@@ -154,4 +155,4 @@ async function adminPanel(){
     if(demo)return toast("ডেমো মোডে আপলোড হবে না");if(!f||!s||!c||!ti)return toast("সব তথ্য দিন");const html=await f.text();if(html.length>900000)return toast("ফাইল অনেক বড়");
     const ref=await addDoc(collection(db,"exams"),{subject:s,chapter:c,title:ti,at:Date.now()});await setDoc(doc(db,"examFiles",ref.id),{html});toast("আপলোড সম্পন্ন ✅");adminPanel()};
 }
-</script></body></html>
+</script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script></body></html>
