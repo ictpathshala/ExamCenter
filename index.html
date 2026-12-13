@@ -52,7 +52,7 @@ try{ if(firebaseConfig.apiKey==="YOUR_API_KEY")throw 0;
 const DEMO={e:[{id:"1",subject:"পদার্থবিজ্ঞান",chapter:"অধ্যায় ১ – গতি",title:"গতি – মডেল টেস্ট ১"},{id:"2",subject:"রসায়ন",chapter:"অধ্যায় ২ – পর্যায়বৃত্ত ধর্ম",title:"পর্যায় সারণি কুইজ"},{id:"3",subject:"গণিত",chapter:"অধ্যায় ১ – সেট",title:"সেট – অনুশীলন"}],
 u:[{id:"a",name:"রাকিব হাসান",contact:"01712345678"},{id:"b",name:"সুমাইয়া আক্তার",contact:"s@gmail.com"}],
 r:[{uid:"a",name:"রাকিব হাসান",title:"গতি – মডেল টেস্ট ১",subject:"পদার্থবিজ্ঞান",score:8,total:10,at:2,examId:"1"},{uid:"b",name:"সুমাইয়া আক্তার",title:"সেট – অনুশীলন",subject:"গণিত",score:9,total:10,at:1,examId:"3"}]};
-const so=()=>{if(demo){user=null;render()}else signOut(auth)};
+const so=()=>{history.replaceState(null,"",location.pathname);if(demo){user=null;render()}else signOut(auth)};
 const $=s=>document.querySelector(s),app=$("#app");
 const toast=t=>{const m=$("#msg");m.textContent=t;m.style.display="block";setTimeout(()=>m.style.display="none",3000)};
 const COL=["#dc2626,#f97316","#4f46e5,#06b6d4","#9333ea,#ec4899","#059669,#84cc16","#0ea5e9,#6366f1","#e11d48,#f59e0b"];
@@ -107,10 +107,11 @@ async function studentHome(){
     body=`<div class="crumb" id="bk">← সব বিষয়</div><h2>${esc(selSub)}</h2>`+[...new Set(list.map(e=>e.chapter))].map(c=>`<h3>📂 ${esc(c)}</h3>`+list.filter(e=>e.chapter==c).map(e=>{const r=myRes.filter(x=>x.examId==e.id).sort((a,b)=>b.at-a.at)[0];
       return `<div class="row"><div>${esc(e.title)}<small>${r?`সর্বশেষ ফল: ${bn(r.score)}/${bn(r.total)}`:"এখনো দেননি"}</small></div>${r?`<span class="pill">দেওয়া হয়েছে</span>`:`<button class="pri" style="width:auto" data-x="${e.id}">শুরু করুন</button>`}</div>`}).join("")).join("");}
   const tot=myRes.length,avg=tot?Math.round(myRes.reduce((a,r)=>a+r.score/r.total*100,0)/tot):0;
-  app.innerHTML=`<div class="top"><b>👋 ${esc(user.displayName||"শিক্ষার্থী")}</b><button class="ghost" id="lo">লগআউট</button></div>
+  app.innerHTML=`<div class="top"><b>👋 ${esc(user.displayName||"শিক্ষার্থী")}</b><span>${user.email===ADMIN_EMAIL?`<button class="pri" style="width:auto" id="ad">🛡️ অ্যাডমিন প্যানেল</button> `:""}<button class="ghost" id="lo">লগআউট</button></span></div>
   <div class="grid"><div class="stat g2">দেওয়া পরীক্ষা<b>${bn(tot)}</b></div><div class="stat g4">গড় স্কোর<b>${bn(avg)}%</b></div></div><br><div class="card">${body}</div>
   <br><div class="card"><h2>📊 আমার ফলাফল</h2><div class="tw"><table><tr><th>পরীক্ষা</th><th>বিষয়</th><th>নম্বর</th></tr>${myRes.sort((a,b)=>b.at-a.at).map(r=>`<tr><td>${esc(r.title)}</td><td>${esc(r.subject)}</td><td><span class="pill">${bn(r.score)}/${bn(r.total)}</span></td></tr>`).join("")}</table></div></div>`;
   $("#lo").onclick=so;
+  if($("#ad"))$("#ad").onclick=()=>{location.hash="admin"};
   document.querySelectorAll("[data-s]").forEach(el=>el.onclick=()=>{selSub=el.dataset.s;studentHome()});
   if($("#bk"))$("#bk").onclick=()=>{selSub=null;studentHome()};
   document.querySelectorAll("[data-x]").forEach(el=>el.onclick=()=>runExam(exams.find(e=>e.id==el.dataset.x)));
@@ -143,9 +144,10 @@ async function adminPanel(){
   <label>অধ্যায়</label><input id="ch" placeholder="যেমন: অধ্যায় ১ – গতি"><label>পরীক্ষার নাম</label><input id="ti"><label>HTML ফাইল (≤ ৯০০ KB)</label><input id="fi" type="file" accept=".html,.htm"><button class="pri" id="sv">আপলোড করুন</button><br><br><h2>আপলোড করা পরীক্ষা</h2>${e.map(x=>`<div class="row"><div>${esc(x.title)}<small>${esc(x.subject)} › ${esc(x.chapter)}</small></div><button class="danger" data-d="${x.id}">মুছুন</button></div>`).join("")}`,
   st:`<h2>শিক্ষার্থী তালিকা</h2><div class="tw"><table><tr><th>নাম</th><th>যোগাযোগ</th><th>পরীক্ষা</th><th>গড়</th></tr>${u.map(s=>{const p=per(s.id);const a=p.length?Math.round(p.reduce((q,x)=>q+x.score/x.total*100,0)/p.length):0;return `<tr><td>${esc(s.name)}</td><td>${esc(s.contact)}</td><td>${bn(p.length)}</td><td>${bn(a)}%</td></tr>`}).join("")}</table></div>`,
   rs:`<h2>সব ফলাফল</h2><div class="tw"><table><tr><th>শিক্ষার্থী</th><th>পরীক্ষা</th><th>বিষয়</th><th>নম্বর</th></tr>${r.sort((a,b)=>b.at-a.at).map(x=>`<tr><td>${esc(x.name||x.contact)}</td><td>${esc(x.title)}</td><td>${esc(x.subject)}</td><td><span class="pill">${bn(x.score)}/${bn(x.total)}</span></td></tr>`).join("")}</table></div>`}[tab];
-  app.innerHTML=`<div class="top"><b>🛡️ অ্যাডমিন প্যানেল</b><button class="ghost" id="lo">লগআউট</button></div>
+  app.innerHTML=`<div class="top"><b>🛡️ অ্যাডমিন প্যানেল</b><span><button class="ghost" id="hm">🏠 হোম</button> <button class="ghost" id="lo">লগআউট</button></span></div>
   <div class="tabs">${[["dash","ড্যাশবোর্ড"],["up","পরীক্ষা আপলোড"],["st","শিক্ষার্থী"],["rs","ফলাফল"]].map(([k,n])=>`<button data-t="${k}" class="${tab==k?"on":""}">${n}</button>`).join("")}</div><div class="card">${t}</div>`;
   $("#lo").onclick=so;
+  $("#hm").onclick=()=>{location.hash=""};
   document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;adminPanel()});
   document.querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{if(demo)return toast("ডেমো মোডে সম্ভব নয়");await deleteDoc(doc(db,"exams",b.dataset.d));await deleteDoc(doc(db,"examFiles",b.dataset.d));adminPanel()});
   if($("#sv"))$("#sv").onclick=async()=>{const f=$("#fi").files[0],s=$("#sb").value.trim(),c=$("#ch").value.trim(),ti=$("#ti").value.trim();
