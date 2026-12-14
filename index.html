@@ -72,6 +72,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .box{background:#fff;border-radius:22px;padding:22px;width:100%;max-width:400px;max-height:85vh;overflow:auto;animation:up .3s ease-out}
 .box h2{margin:8px 0 6px;text-align:center}.box ol{padding-left:20px;margin:10px 0 18px}.box li{margin-bottom:8px}
 .dl{display:block;text-align:center;background:var(--red);color:#fff;border-radius:99px;padding:14px;font-weight:700;text-decoration:none;margin-top:14px}
+.sub-grp{margin-top:14px;border:1px solid var(--ln);border-radius:16px;padding:14px;background:#fafafa}
+.sub-grp-hd{font-weight:800;font-size:15px;color:var(--red);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.chap-grp{margin-top:10px;padding-left:10px;border-left:3px solid #fecaca}
+.chap-grp-hd{font-weight:700;font-size:13.5px;color:var(--tx);margin-bottom:4px}
+
 </style></head><body>
 <div class="wrap" id="app"></div><div id="msg"></div>
 <script type="module">
@@ -315,7 +320,22 @@ async function adminPanel(){
   const t={dash:`<div class="grid"><div class="stat">মোট শিক্ষার্থী<b>${bn(u.length)}</b></div><div class="stat">মোট পরীক্ষা<b>${bn(e.length)}</b></div><div class="stat">জমা পড়েছে<b>${bn(r.length)}</b></div><div class="stat">বিষয়<b>${bn(new Set(e.map(x=>x.subject)).size)}</b></div></div>`,
   rq:`<h2>পরীক্ষার রিকোয়েস্ট</h2>${wait.length?`<button class="pri" id="all">সব অনুমোদন (${bn(wait.length)}টি)</button>`+wait.map(x=>`<div class="row"><div>${esc(x.name||x.contact)}<small>${esc(x.contact)}</small><small>${esc(x.subject)} › ${esc(x.title)}</small></div><span class="acts"><button class="yes" data-ok="${esc(x.id)}">অনুমোদন</button><button class="danger" data-no="${esc(x.id)}">বাতিল</button></span></div>`).join(""):`<div class="empty">নতুন কোনো রিকোয়েস্ট নেই।</div>`}`,
   up:`<h2>নতুন পরীক্ষা আপলোড</h2><label>বিষয়</label><input id="sb" list="sl" placeholder="যেমন: পদার্থবিজ্ঞান"><datalist id="sl">${[...new Set(e.map(x=>x.subject))].map(s=>`<option value="${esc(s)}">`).join("")}</datalist>
-  <label>অধ্যায়</label><input id="ch" placeholder="যেমন: অধ্যায় ১ – গতি"><label>পরীক্ষার নাম</label><input id="ti"><label>HTML ফাইল (≤ ৯০০ KB)</label><input id="fi" type="file" accept=".html,.htm"><button class="pri" id="sv">আপলোড করুন</button><br><br><h2>আপলোড করা পরীক্ষা</h2>${e.map(x=>`<div class="row"><div>${esc(x.title)}<small>${esc(x.subject)} › ${esc(x.chapter)}</small></div><button class="danger" data-d="${x.id}">মুছুন</button></div>`).join("")}`,
+  <label>অধ্যায়</label><input id="ch" placeholder="যেমন: অধ্যায় ১ – গতি"><label>পরীক্ষার নাম</label><input id="ti"><label>HTML ফাইল (≤ ৯০০ KB)</label><input id="fi" type="file" accept=".html,.htm"><button class="pri" id="sv">আপলোড করুন</button><br><br><h2>আপলোড করা পরীক্ষা</h2>${(()=>{
+  if(!e.length)return `<div class="empty">এখনো কোনো পরীক্ষা আপলোড করা হয়নি।</div>`;
+  const subs=[...new Set(e.map(x=>x.subject||"অন্যান্য"))];
+  return subs.map(s=>{
+    const sItems=e.filter(x=>(x.subject||"অন্যান্য")===s);
+    const chaps=[...new Set(sItems.map(x=>x.chapter||"সাধারণ"))];
+    return `<div class="sub-grp"><div class="sub-grp-hd"><span>📚 ${esc(s)}</span><span class="m">${bn(sItems.length)}টি</span></div>`+
+      chaps.map(c=>{
+        const cItems=sItems.filter(x=>(x.chapter||"সাধারণ")===c);
+        return `<div class="chap-grp"><div class="chap-grp-hd">📖 ${esc(c)}</div>`+
+          cItems.map(x=>`<div class="row"><div>${esc(x.title)}</div><button class="danger" data-d="${x.id}">মুছুন</button></div>`).join("")+
+        `</div>`;
+      }).join("")+
+    `</div>`;
+  }).join("");
+})()}`,
   st:`<h2>শিক্ষার্থী তালিকা</h2><div class="tw"><table><tr><th>নাম</th><th>যোগাযোগ</th><th>পরীক্ষা</th><th>গড়</th></tr>${u.map(s=>{const p=per(s.id);const a=p.length?Math.round(p.reduce((q,x)=>q+x.score/x.total*100,0)/p.length):0;return `<tr><td>${esc(s.name)}</td><td>${esc(s.contact)}</td><td>${bn(p.length)}</td><td>${bn(a)}%</td></tr>`}).join("")}</table></div>`,
   rs:`<h2>সব ফলাফল</h2><div class="tw"><table><tr><th>শিক্ষার্থী</th><th>পরীক্ষা</th><th>বিষয়</th><th>নম্বর</th></tr>${r.sort((a,b)=>b.at-a.at).map(x=>`<tr><td>${esc(x.name||x.contact)}</td><td>${esc(x.title)}</td><td>${esc(x.subject)}</td><td><span class="pill">${bn(x.score)}/${bn(x.total)}</span></td></tr>`).join("")}</table></div>`,
   nt:`<div id="nt_ed_box"><h2>নতুন নোটিশ লিখুন</h2><label>নোটিশের শিরোনাম</label><input id="nt_ti" placeholder="যেমন: জরুরি বিজ্ঞপ্তি বা পরীক্ষার সময়সূচি"><label>নোটিশের বিস্তারিত</label><textarea id="nt_tx" placeholder="এখানে নোটিশ লিখুন..."></textarea><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pri" id="nt_sv" style="flex:1">নোটিশ প্রকাশ করুন</button><button class="ghost hide" id="nt_cn">বাতিল</button></div></div><br><br><h2>প্রকাশিত নোটিশ</h2>${nList.length?nList.map(x=>`<div class="row" style="align-items:flex-start"><div class="grow"><b>${esc(x.title||"নোটিশ")}</b><div style="font-size:13px;color:var(--mu);white-space:pre-line;margin-top:4px">${esc(x.text||"")}</div></div><div class="acts"><button class="ghost" style="padding:6px 12px;font-size:13px" data-ne="${esc(x.id)}">এডিট</button><button class="danger" data-nd="${esc(x.id)}">মুছুন</button></div></div>`).join(""):`<div class="empty">এখনো কোনো নোটিশ লেখা হয়নি।</div>`}`}[tab];
