@@ -270,7 +270,9 @@ async function runExam(e){
   app.innerHTML=`<div class="exam"><div class="r"><button class="ghost" id="bk">← বাতিল</button><b class="grow">${esc(e.title)}</b></div><iframe id="fr" sandbox="allow-scripts allow-forms allow-modals"></iframe></div>`;
   $("#fr").srcdoc=f.data().html;$("#bk").onclick=()=>{window.removeEventListener("message",h);studentHome()};
   const h=async ev=>{const d=ev.data;if(ev.source!==$("#fr")?.contentWindow||!d||d.type!=="examResult")return;window.removeEventListener("message",h);
-    if(demo)DEMO.r.push({uid:"a",title:e.title,subject:e.subject,score:+d.score,total:+d.total,at:Date.now(),examId:e.id});else try{await setDoc(doc(db,"results",e.id+"_"+user.uid),{uid:user.uid,name:user.displayName||"",contact:user.email.replace("@examtec.app",""),examId:e.id,title:e.title,subject:e.subject,chapter:e.chapter,score:+d.score,total:+d.total,at:Date.now()})}catch(err){toast("ফলাফল সংরক্ষণ হয়নি");return setTimeout(studentHome,2000)}
+    const newScore=+d.score,newTotal=+d.total,prev=myRes.find(x=>x.examId==e.id);
+    if(prev&&newScore<=prev.score){toast(`আগের স্কোর (${bn(prev.score)}/${bn(prev.total)}) বেশি ছিল, তাই সেটিই রাখা হয়েছে`);return setTimeout(studentHome,1400)}
+    if(demo){DEMO.r=DEMO.r.filter(x=>!(x.uid=="a"&&x.examId==e.id));DEMO.r.push({uid:"a",name:user.displayName||"ডেমো শিক্ষার্থী",title:e.title,subject:e.subject,chapter:e.chapter,score:newScore,total:newTotal,at:Date.now(),examId:e.id});}else try{await setDoc(doc(db,"results",e.id+"_"+user.uid),{uid:user.uid,name:user.displayName||"",contact:(user.email||"").replace("@examtec.app",""),examId:e.id,title:e.title,subject:e.subject,chapter:e.chapter,score:newScore,total:newTotal,at:Date.now()})}catch(err){toast("ফলাফল সংরক্ষণ হয়নি");return setTimeout(studentHome,2000)}
     toast("ফলাফল সংরক্ষিত ✅");if(+d.score/+d.total>=0.8)confetti();setTimeout(studentHome,1200)};
   window.addEventListener("message",h);
 }
