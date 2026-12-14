@@ -65,8 +65,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .bar i{animation:grow .7s ease both}@keyframes grow{from{width:0}}
 .confetti{position:fixed;top:-12px;width:8px;height:14px;border-radius:2px;z-index:20;pointer-events:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.ask{background:#fff1f2;color:var(--red);padding:8px 14px;font-size:13px;white-space:nowrap}
-.wait{color:#b45309;background:#fef3c7;border-radius:99px;padding:5px 12px;font-weight:700;font-size:13px;white-space:nowrap}
 .acts{display:flex;flex-direction:column;gap:6px;flex:none}.yes{background:#dcfce7;color:#166534;padding:6px 14px;font-size:14px}
 .ov{position:fixed;inset:0;background:#0f172a99;display:grid;place-items:center;padding:20px;z-index:15}
 .box{background:#fff;border-radius:22px;padding:22px;width:100%;max-width:400px;max-height:85vh;overflow:auto;animation:up .3s ease-out}
@@ -126,9 +124,8 @@ function modal(html,onClose){
 }
 const DEFAULT_NOTICE=`<ol>
   <li><b style="color:#dc2626">অবশ্যই Google দিয়ে অ্যাকাউন্ট খুলে লগইন করুন</b>, যাতে পরবর্তীতে পাসওয়ার্ড ভুলে যাওয়ার ঝামেলা না হয় (এখানে পাসওয়ার্ড রিসেটের কোনো সিস্টেম নেই)। মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে অ্যাকাউন্ট না খোলার জন্য বিশেষভাবে অনুরোধ করা হচ্ছে। <b style="color:#b91c1c">তবে কেউ যদি মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে অ্যাকাউন্ট খুলতেই চান, তবে অবশ্যই নিজের ব্যবহৃত ফোন নম্বর এবং পাসওয়ার্ড নিরাপদে লিখে বা সেভ করে রাখবেন—পাসওয়ার্ড ভুলে গেলে তা রিসেট করা যাবে না।</b></li>
-  <li><b>পরীক্ষা</b> ট্যাবে গিয়ে পছন্দের পরীক্ষার পাশে <b>অনুমতি চান</b> চাপুন।</li>
-  <li>শিক্ষক অনুমোদন দিলে <b>শুরু</b> বাটন আসবে।</li>
-  <li>পুনরায় পরীক্ষা দিতে চাইলে প্রতিবার নতুন করে <b>অনুমতি চান</b> চাপতে হবে এবং শিক্ষক/অ্যাডমিন অনুমোদন দিলে শুরু করা যাবে।</li>
+  <li><b>পরীক্ষা</b> ট্যাবে গিয়ে পছন্দের পরীক্ষার পাশের <b>শুরু</b> বাটন চাপুন। কোনো অনুমতি লাগবে না।</li>
+  <li>যতবার ইচ্ছা পরীক্ষা দিতে পারবেন। সর্বশেষ ফলাফলই জমা থাকবে।</li>
   <li>পরীক্ষা চলাকালে <b>বাতিল</b> চাপবেন না বা অ্যাপ বন্ধ করবেন না।</li>
   <li>ইন্টারনেট সংযোগ চালু রাখুন।</li>
   <li>নিজে পড়ে, সততার সাথে উত্তর দিন।</li></ol>`;
@@ -196,25 +193,7 @@ function studentAuth(){
 }
 
 /* ---------- ছাত্র হোম ---------- */
-let myReq={},unsub=null,unsubUid="";
-function stopWatch(){if(unsub)unsub();unsub=null;unsubUid="";myReq={}}
-function watchRequests(){
-  if(demo){myReq=Object.fromEntries(DEMO.q.filter(x=>x.uid=="a").map(x=>[x.examId,x.status]));return}
-  if(unsubUid===user.uid)return;
-  stopWatch();unsubUid=user.uid;
-  unsub=onSnapshot(query(collection(db,"requests"),where("uid","==",user.uid)),snap=>{
-    const next=Object.fromEntries(snap.docs.map(d=>[d.data().examId,d.data().status]));
-    const got=Object.keys(next).some(k=>next[k]=="approved"&&myReq[k]=="pending");
-    myReq=next;
-    if(got)toast("অনুমোদন পেয়েছেন ✅");
-    if($(".dock"))paint();
-  },()=>{unsubUid="";toast("রিকোয়েস্টের তথ্য পাওয়া যায়নি")});
-}
-async function askPermission(e){
-  if(demo){DEMO.q=DEMO.q.filter(x=>!(x.uid=="a"&&x.examId==e.id));DEMO.q.push({id:e.id+"_a",uid:"a",name:user.displayName,contact:"demo",examId:e.id,title:e.title,subject:e.subject,status:"pending",at:Date.now()});myReq[e.id]="pending";return paint()}
-  try{await setDoc(doc(db,"requests",e.id+"_"+user.uid),{uid:user.uid,name:user.displayName||"",contact:(user.email||"").replace("@examtec.app",""),examId:e.id,title:e.title,subject:e.subject,status:"pending",at:Date.now()});myReq[e.id]="pending";toast("রিকোয়েস্ট পাঠানো হয়েছে");if($(".dock"))paint()}
-  catch(err){toast("রিকোয়েস্ট পাঠানো যায়নি")}
-}
+function stopWatch(){}
 async function studentHome(){
   lastView="";
   app.innerHTML=`<div class="spin"></div>`;
@@ -225,7 +204,6 @@ async function studentHome(){
     myRes=demo?DEMO.r.filter(x=>x.uid=="a"):(await getDocs(query(collection(db,"results"),where("uid","==",user.uid)))).docs.map(d=>d.data());
   }catch(err){app.innerHTML=`<div class="body" style="padding-top:30vh"><div class="empty">তথ্য লোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।<br><br><button class="pri" id="rt">আবার চেষ্টা</button></div></div>`;$("#rt").onclick=studentHome;return}
   myRes.sort((a,b)=>b.at-a.at);
-  watchRequests();
   paint();
 }
 let lastView="";
@@ -267,17 +245,8 @@ function paint(){
       <div class="chips"><button data-c="" class="${selChap?"":"on"}">সব</button>${chips.map(c=>`<button data-c="${esc(c)}" class="${selChap==c?"on":""}">${esc(c)}</button>`).join("")}</div></div>
       <div class="body">${[...new Set(list.map(head))].map(g=>`<h2>${esc(g)}</h2>`+list.filter(e=>head(e)==g).map(e=>{
         const r=myRes.find(x=>x.examId==e.id);
-        const st=isAd?"approved":myReq[e.id];
-        // প্রথমবার হলে সরাসরি শুরু করতে পারবে; আগে একবার দিয়ে থাকলে প্রতিবার অ্যাডমিন অনুমোদন লাগবে
-        const canStart=isAd || st=="approved" || (!r && st!=="pending");
-        const note=!r
-          ? (st=="approved"?"অনুমোদিত, শুরু করতে পারেন":st=="pending"?"অনুমোদনের অপেক্ষায়":st=="rejected"?"রিকোয়েস্ট বাতিল হয়েছে":"সরাসরি শুরু করতে পারেন")
-          : (st=="approved"?`সর্বশেষ স্কোর: ${bn(r.score)}/${bn(r.total)} · পুনরায় অনুমোদিত`:st=="pending"?`সর্বশেষ স্কোর: ${bn(r.score)}/${bn(r.total)} · অনুমোদনের অপেক্ষায়`:`সর্বশেষ স্কোর: ${bn(r.score)}/${bn(r.total)} · পুনরায় দিতে অনুমতি লাগবে`);
-        const act=canStart
-          ? `<div class="r" style="gap:8px">${r?`<span class="pill">${bn(r.score)}/${bn(r.total)}</span>`:""}<button class="go" data-x="${esc(e.id)}" aria-label="শুরু করুন">${ic("go",18)}</button></div>`
-          : (st=="pending"
-            ? `<div class="r" style="gap:8px">${r?`<span class="pill">${bn(r.score)}/${bn(r.total)}</span>`:""}<span class="wait">অপেক্ষায়</span></div>`
-            : `<div class="r" style="gap:8px">${r?`<span class="pill">${bn(r.score)}/${bn(r.total)}</span>`:""}<button class="ask" data-q="${esc(e.id)}">${st=="rejected"?"আবার চান":"অনুমতি চান"}</button></div>`);
+        const note=r?`সর্বশেষ স্কোর: ${bn(r.score)}/${bn(r.total)} · আবার দিতে পারেন`:"শুরু করতে পারেন";
+        const act=`<div class="r" style="gap:8px">${r?`<span class="pill">${bn(r.score)}/${bn(r.total)}</span>`:""}<button class="go" data-x="${esc(e.id)}" aria-label="শুরু করুন">${ic("go",18)}</button></div>`;
         return `<div class="c r ex ${r?"done":""}"><div class="grow"><b style="font-size:15px">${esc(e.title)}</b><div class="m">${note}</div></div>${act}</div>`;
       }).join("")).join("")||`<div class="empty" style="margin-top:20px">এখনো কোনো পরীক্ষা নেই।</div>`}</div>`;}
   if(view=="result") h=`<div class="hd" style="text-align:center"><b style="font-size:19px">আমার ফলাফল</b><div class="ring" data-p="${avg}" style="--p:${avg}"><i data-n="${avg}" data-s="%">${bn(avg)}%</i></div><div style="font-size:13px;opacity:.9">গড় স্কোর · ${bn(tot)}টি পরীক্ষা</div></div>
@@ -292,7 +261,6 @@ function paint(){
   all("[data-s]",el=>{view="exam";selSub=el.dataset.s;selChap=null;paint();scrollTo(0,0)});
   all("[data-c]",el=>{selChap=el.dataset.c||null;paint()});
   all("[data-x]",el=>runExam(exams.find(e=>e.id==el.dataset.x)));
-  all("[data-q]",el=>{el.disabled=true;askPermission(exams.find(e=>e.id==el.dataset.q))});
   if($("#bk"))$("#bk").onclick=()=>{view="home";selSub=selChap=null;paint()};
   if($("#rl"))$("#rl").onclick=showRules;
   if($("#ad"))$("#ad").onclick=()=>{location.hash="admin"};
@@ -300,7 +268,7 @@ function paint(){
 }
 async function runExam(e){
   const f=demo?{data:()=>({html:`<body style="font-family:sans-serif;padding:24px"><h2>ডেমো পরীক্ষা</h2><p>২ + ২ = ?</p><button onclick='parent.postMessage({type:"examResult",score:1,total:1},"*")'>৪ (জমা দিন)</button><button onclick='parent.postMessage({type:"examResult",score:0,total:1},"*")'>৩ (কম স্কোর জমা দিন)</button></body>`})}:await getDoc(doc(db,"examFiles",e.id)).catch(()=>null);
-  if(!f||!f.data())return toast("পরীক্ষা খোলা যায়নি। অনুমোদন আছে কিনা দেখুন।");
+  if(!f||!f.data())return toast("পরীক্ষা খোলা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।");
   app.innerHTML=`<div class="exam"><div class="r"><button class="ghost" id="bk">← বাতিল</button><b class="grow">${esc(e.title)}</b></div><iframe id="fr" sandbox="allow-scripts allow-forms allow-modals"></iframe></div>`;
   $("#fr").srcdoc=f.data().html;$("#bk").onclick=()=>{window.removeEventListener("message",h);studentHome()};
   const h=async ev=>{const d=ev.data;if(ev.source!==$("#fr")?.contentWindow||!d||d.type!=="examResult")return;window.removeEventListener("message",h);
@@ -310,14 +278,9 @@ async function runExam(e){
     if(demo){
       DEMO.r=DEMO.r.filter(x=>!(x.uid=="a"&&x.examId==e.id));
       DEMO.r.push({uid:"a",...payload});
-      DEMO.q=DEMO.q.filter(x=>!(x.uid=="a"&&x.examId==e.id));
-      myReq[e.id]="none";
     }else{
       try{
         await setDoc(doc(db,"results",e.id+"_"+user.uid),payload);
-        // পরবর্তী পুনরায় পরীক্ষার জন্য রিকোয়েস্ট স্ট্যাটাস রিসেট করা হলো যাতে আবার রিকোয়েস্ট ও অ্যাপ্রুভাল লাগে
-        await deleteDoc(doc(db,"requests",e.id+"_"+user.uid)).catch(()=>{});
-        myReq[e.id]="none";
       }catch(err){toast("ফলাফল সংরক্ষণ হয়নি");return setTimeout(studentHome,2000)}
     }
     toast("ফলাফল আপডেট হয়েছে ✅");if(newScore/newTotal>=0.8)confetti();setTimeout(studentHome,1200)};
@@ -335,14 +298,12 @@ function adminLogin(){
 let tab="dash";
 async function adminPanel(){
   app.innerHTML=`<div class="spin"></div>`;
-  const [u,e,r,q,nList]=demo?[DEMO.u,DEMO.e,DEMO.r,DEMO.q,(DEMO.n||[])]:await Promise.all(["users","exams","results","requests","notices"].map(c=>getDocs(collection(db,c)).then(s=>s.docs.map(d=>({id:d.id,...d.data()}))).catch(err=>c==="notices"?[]:(toast("তথ্য পাওয়া যায়নি। রুলস Publish করেছেন?"),[]))));
+  const [u,e,r,nList]=demo?[DEMO.u,DEMO.e,DEMO.r,(DEMO.n||[])]:await Promise.all(["users","exams","results","notices"].map(c=>getDocs(collection(db,c)).then(s=>s.docs.map(d=>({id:d.id,...d.data()}))).catch(err=>c==="notices"?[]:(toast("তথ্য পাওয়া যায়নি। রুলস Publish করেছেন?"),[]))));
   nList.sort((a,b)=>(b.at||0)-(a.at||0));
   const byNum=(a,b)=>{const n=s=>{const m=String(s||"").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).match(/(\d+)(?!.*\d)/);return m?+m[1]:1e9};return n(a.title)-n(b.title)||(a.at||0)-(b.at||0)||String(a.title||"").localeCompare(String(b.title||""),"bn")};
   e.sort(byNum);
-  const wait=q.filter(x=>x.status=="pending"&&e.some(z=>z.id==x.examId)).sort((a,b)=>a.at-b.at);
   const per=id=>r.filter(x=>x.uid==id);
   const t={dash:`<div class="grid"><div class="stat">মোট শিক্ষার্থী<b>${bn(u.length)}</b></div><div class="stat">মোট পরীক্ষা<b>${bn(e.length)}</b></div><div class="stat">জমা পড়েছে<b>${bn(r.length)}</b></div><div class="stat">বিষয়<b>${bn(new Set(e.map(x=>x.subject)).size)}</b></div></div>`,
-  rq:`<h2>পরীক্ষার রিকোয়েস্ট</h2>${wait.length?`<button class="pri" id="all">সব অনুমোদন (${bn(wait.length)}টি)</button>`+wait.map(x=>`<div class="row"><div>${esc(x.name||x.contact)}<small>${esc(x.contact)}</small><small>${esc(x.subject)} › ${esc(x.title)}</small></div><span class="acts"><button class="yes" data-ok="${esc(x.id)}">অনুমোদন</button><button class="danger" data-no="${esc(x.id)}">বাতিল</button></span></div>`).join(""):`<div class="empty">নতুন কোনো রিকোয়েস্ট নেই।</div>`}`,
   up:`<h2>নতুন পরীক্ষা আপলোড</h2><label>বিষয়</label><input id="sb" list="sl" placeholder="যেমন: পদার্থবিজ্ঞান"><datalist id="sl">${[...new Set(e.map(x=>x.subject))].map(s=>`<option value="${esc(s)}">`).join("")}</datalist>
   <label>অধ্যায়</label><input id="ch" placeholder="যেমন: অধ্যায় ১ – গতি"><label>পরীক্ষার নাম</label><input id="ti"><label>HTML ফাইল (≤ ৯০০ KB)</label><input id="fi" type="file" accept=".html,.htm"><button class="pri" id="sv">আপলোড করুন</button><br><br><h2>আপলোড করা পরীক্ষা</h2>${(()=>{
   if(!e.length)return `<div class="empty">এখনো কোনো পরীক্ষা আপলোড করা হয়নি।</div>`;
@@ -361,17 +322,11 @@ async function adminPanel(){
   }).join("");
 })()}`,
   st:`<h2>শিক্ষার্থী তালিকা</h2><div class="tw"><table><tr><th>নাম</th><th>যোগাযোগ</th><th>পরীক্ষা</th><th>গড়</th></tr>${u.map(s=>{const p=per(s.id);const a=p.length?Math.round(p.reduce((q,x)=>q+x.score/x.total*100,0)/p.length):0;return `<tr><td>${esc(s.name)}</td><td>${esc(s.contact)}</td><td>${bn(p.length)}</td><td>${bn(a)}%</td></tr>`}).join("")}</table></div>`,
-  rs:`<h2>সব ফলাফল</h2><div class="tw"><table><tr><th>শিক্ষার্থী</th><th>পরীক্ষা</th><th>বিষয়</th><th>নম্বর</th></tr>${r.sort((a,b)=>b.at-a.at).map(x=>`<tr><td>${esc(x.name||x.contact)}</td><td>${esc(x.title)}</td><td>${esc(x.subject)}</td><td><span class="pill">${bn(x.score)}/${bn(x.total)}</span></td></tr>`).join("")}</table></div>`,
+  rs:`<h2>সব ফলাফল</h2><div class="tw"><table><tr><th>শিক্ষার্থী</th><th>পরীক্ষা</th><th>বিষয়</th><th>নম্বর</th><th>চেষ্টা</th></tr>${r.sort((a,b)=>b.at-a.at).map(x=>`<tr><td>${esc(x.name||x.contact)}</td><td>${esc(x.title)}</td><td>${esc(x.subject)}</td><td><span class="pill">${bn(x.score)}/${bn(x.total)}</span></td><td>${bn(x.attempts||1)}</td></tr>`).join("")}</table></div>`,
   nt:`<div id="nt_ed_box"><h2>নতুন নোটিশ লিখুন</h2><label>নোটিশের শিরোনাম</label><input id="nt_ti" placeholder="যেমন: জরুরি বিজ্ঞপ্তি বা পরীক্ষার সময়সূচি"><label>নোটিশের বিস্তারিত</label><textarea id="nt_tx" placeholder="এখানে নোটিশ লিখুন..."></textarea><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pri" id="nt_sv" style="flex:1">নোটিশ প্রকাশ করুন</button><button class="ghost hide" id="nt_cn">বাতিল</button></div></div><br><br><h2>প্রকাশিত নোটিশ</h2>${nList.length?nList.map(x=>`<div class="row" style="align-items:flex-start"><div class="grow"><b>${esc(x.title||"নোটিশ")}</b><div style="font-size:13px;color:var(--mu);white-space:pre-line;margin-top:4px">${esc(x.text||"")}</div></div><div class="acts"><button class="ghost" style="padding:6px 12px;font-size:13px" data-ne="${esc(x.id)}">এডিট</button><button class="danger" data-nd="${esc(x.id)}">মুছুন</button></div></div>`).join(""):`<div class="empty">এখনো কোনো নোটিশ লেখা হয়নি।</div>`}`}[tab];
-  app.innerHTML=`<div class="hd"><div class="r sp"><b style="font-size:19px">অ্যাডমিন প্যানেল</b><span><button class="ghost" id="hm">হোম</button> <button class="ghost" id="lo">লগআউট</button></span></div></div><div class="body" style="padding-bottom:30px">
-  <div class="tabs">${[["dash","ড্যাশবোর্ড"],["rq","রিকোয়েস্ট"+(wait.length?" ("+bn(wait.length)+")":"")],["up","পরীক্ষা আপলোড"],["nt","নোটিশ"],["st","শিক্ষার্থী"],["rs","ফলাফল"]].map(([k,n])=>`<button data-t="${k}" class="${tab==k?"on":""}">${n}</button>`).join("")}</div><div class="card">${t}</div></div>`;
-  const decide=async(ids,status)=>{
-    try{if(demo)DEMO.q.forEach(x=>{if(ids.includes(x.id))x.status=status});else await Promise.all(ids.map(id=>setDoc(doc(db,"requests",id),{status},{merge:true})));toast(status=="approved"?"অনুমোদন হয়েছে ✅":"বাতিল করা হয়েছে")}
-    catch(err){toast("সেভ হয়নি, আবার চেষ্টা করুন")}
-    adminPanel()};
-  document.querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>decide([b.dataset.ok],"approved"));
-  document.querySelectorAll("[data-no]").forEach(b=>b.onclick=()=>decide([b.dataset.no],"rejected"));
-  if($("#all"))$("#all").onclick=()=>decide(wait.map(x=>x.id),"approved");
+  app.innerHTML=`<div class="hd"><div class="r sp"><b style="font-size:19px">অ্যাডমিন প্যানেল</b><span><button class="ghost" id="rf">🔄 রিফ্রেশ</button> <button class="ghost" id="hm">হোম</button> <button class="ghost" id="lo">লগআউট</button></span></div></div><div class="body" style="padding-bottom:30px">
+  <div class="tabs">${[["dash","ড্যাশবোর্ড"],["up","পরীক্ষা আপলোড"],["nt","নোটিশ"],["st","শিক্ষার্থী"],["rs","ফলাফল"]].map(([k,n])=>`<button data-t="${k}" class="${tab==k?"on":""}">${n}</button>`).join("")}</div><div class="card">${t}</div></div>`;
+  $("#rf").onclick=()=>{toast("তথ্য রিফ্রেশ হচ্ছে...");adminPanel()};
   $("#lo").onclick=so;
   $("#hm").onclick=()=>{location.hash=""};
   document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;adminPanel()});
