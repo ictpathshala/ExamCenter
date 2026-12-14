@@ -55,6 +55,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .spin{width:34px;height:34px;margin:0 auto;position:relative;top:40vh;border-radius:50%;border:3px solid #fee2e2;border-top-color:var(--red);animation:s .8s linear infinite}
 @keyframes s{to{transform:rotate(360deg)}}
 .hide{display:none}#msg{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 20px;border-radius:14px;z-index:9;display:none;width:max-content;max-width:90vw}
+.anim>.hd,.anim>.body,.anim>.stats{animation:in .35s ease both}.anim>.stats{animation-delay:.06s}.anim>.body{animation-delay:.1s}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.bar i{animation:grow .7s ease both}@keyframes grow{from{width:0}}
+.confetti{position:fixed;top:-12px;width:8px;height:14px;border-radius:2px;z-index:20;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div class="wrap" id="app"></div><div id="msg"></div>
 <script type="module">
@@ -126,6 +131,7 @@ function studentAuth(){
 
 /* ---------- ছাত্র হোম ---------- */
 async function studentHome(){
+  lastView="";
   app.innerHTML=`<div class="spin"></div>`;
   try{
     exams=demo?DEMO.e:(await getDocs(collection(db,"exams"))).docs.map(d=>({id:d.id,...d.data()}));
@@ -133,6 +139,22 @@ async function studentHome(){
   }catch(err){app.innerHTML=`<div class="body" style="padding-top:30vh"><div class="empty">তথ্য লোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।<br><br><button class="pri" id="rt">আবার চেষ্টা</button></div></div>`;$("#rt").onclick=studentHome;return}
   myRes.sort((a,b)=>b.at-a.at);
   paint();
+}
+let lastView="";
+const calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+function countUp(){
+  const els=[...document.querySelectorAll("[data-n]")],ring=$(".ring");if(!els.length)return;
+  const t0=performance.now(),step=t=>{const k=calm()?1:Math.max(0,Math.min(1,(t-t0)/800)),e=1-Math.pow(1-k,3);
+    els.forEach(el=>el.textContent=bn(Math.round(el.dataset.n*e))+el.dataset.s);
+    if(ring)ring.style.setProperty("--p",ring.dataset.p*e);
+    if(k<1)requestAnimationFrame(step)};
+  step(t0);
+}
+function confetti(){
+  if(calm())return;
+  const C=["#dc2626","#f59e0b","#10b981","#3b82f6","#ec4899"];
+  for(let i=0;i<70;i++){const p=document.createElement("i");p.className="confetti";p.style.left=Math.random()*100+"vw";p.style.background=C[i%5];document.body.appendChild(p);
+    p.animate([{transform:"translate(0,0) rotate(0)"},{transform:`translate(${Math.random()*120-60}px,105vh) rotate(${Math.random()*720}deg)`}],{duration:1600+Math.random()*1400,delay:Math.random()*400,easing:"cubic-bezier(.3,.6,.7,1)",fill:"both"}).onfinish=()=>p.remove();}
 }
 function paint(){
   if(!user||isAdminPage())return;
@@ -143,7 +165,7 @@ function paint(){
   const resCard=r=>`<div class="c res"><div class="r sp"><div class="grow"><b style="font-size:15px;color:var(--tx)">${esc(r.title)}</b><div class="m">${esc(r.subject)}</div></div><b>${bn(r.score)}/${bn(r.total)}</b></div><div class="bar"><i style="width:${Math.min(100,r.score/r.total*100)||0}%"></i></div></div>`;
   let h="";
   if(view=="home") h=`<div class="hd" style="height:150px"><div class="r sp"><div class="grow"><div style="font-size:13px;opacity:.9">হ্যালো,</div><b style="font-size:23px">${esc(name)}</b></div><div class="avatar">${first}</div></div></div>
-    <div class="c r stats"><div class="grow"><b>${bn(tot)}টি</b><span class="m">পরীক্ষা</span></div><div style="width:1px;height:34px;background:#eee"></div><div class="grow"><b>${bn(avg)}%</b><span class="m">গড় স্কোর</span></div></div>
+    <div class="c r stats"><div class="grow"><b data-n="${tot}" data-s="টি">${bn(tot)}টি</b><span class="m">পরীক্ষা</span></div><div style="width:1px;height:34px;background:#eee"></div><div class="grow"><b data-n="${avg}" data-s="%">${bn(avg)}%</b><span class="m">গড় স্কোর</span></div></div>
     <div class="body">${adBtn}<h2>বিষয় বাছাই করুন</h2>${subs.length?`<div class="g2c">${subs.map((s,i)=>`<div class="c sub ${i?"":"first"}" data-s="${esc(s)}"><div class="tile">${ic(subIcon(s))}</div><b>${esc(s)}</b><div class="m">${bn(exams.filter(e=>e.subject==s).length)}টি পরীক্ষা</div></div>`).join("")}</div>`:`<div class="empty">এখনো কোনো পরীক্ষা নেই।</div>`}</div>`;
   if(view=="exam"){
     if(selSub&&!subs.includes(selSub))selSub=null;
@@ -157,11 +179,13 @@ function paint(){
       <div class="chips"><button data-c="" class="${selChap?"":"on"}">সব</button>${chips.map(c=>`<button data-c="${esc(c)}" class="${selChap==c?"on":""}">${esc(c)}</button>`).join("")}</div></div>
       <div class="body">${[...new Set(list.map(head))].map(g=>`<h2>${esc(g)}</h2>`+list.filter(e=>head(e)==g).map(e=>{const r=myRes.find(x=>x.examId==e.id);
         return `<div class="c r ex ${r?"done":""}"><div class="grow"><b style="font-size:15px">${esc(e.title)}</b><div class="m">${r?"সম্পন্ন":"এখনো দেননি"}</div></div>${r?`<span class="pill">${bn(r.score)}/${bn(r.total)}</span>`:`<button class="go" data-x="${esc(e.id)}" aria-label="শুরু করুন">${ic("go",18)}</button>`}</div>`}).join("")).join("")||`<div class="empty" style="margin-top:20px">এখনো কোনো পরীক্ষা নেই।</div>`}</div>`;}
-  if(view=="result") h=`<div class="hd" style="text-align:center"><b style="font-size:19px">আমার ফলাফল</b><div class="ring" style="--p:${avg}"><i>${bn(avg)}%</i></div><div style="font-size:13px;opacity:.9">গড় স্কোর · ${bn(tot)}টি পরীক্ষা</div></div>
+  if(view=="result") h=`<div class="hd" style="text-align:center"><b style="font-size:19px">আমার ফলাফল</b><div class="ring" data-p="${avg}" style="--p:${avg}"><i data-n="${avg}" data-s="%">${bn(avg)}%</i></div><div style="font-size:13px;opacity:.9">গড় স্কোর · ${bn(tot)}টি পরীক্ষা</div></div>
     <div class="body"><h2>সাম্প্রতিক</h2>${myRes.map(resCard).join("")||`<div class="empty">পরীক্ষা দিলে ফলাফল এখানে দেখা যাবে।</div>`}</div>`;
   if(view=="me") h=`<div class="hd" style="text-align:center;padding-top:32px"><div class="avatar" style="width:78px;height:78px;font-size:30px;margin:auto">${first}</div><div style="font-size:21px;font-weight:700;margin-top:10px">${esc(name)}</div><div style="font-size:13px;opacity:.9">${esc((user.email||"").replace("@examtec.app",""))}</div></div>
     <div class="body" style="padding-top:8px">${adBtn}<button class="line" id="lo" style="margin-top:14px">লগআউট</button></div>`;
   app.innerHTML=h+`<div class="dock">${[["home","home","হোম"],["exam","list","পরীক্ষা"],["result","chart","ফলাফল"],["me","user","প্রোফাইল"]].map(([k,i,n])=>`<button data-v="${k}" class="${view==k?"on":""}" aria-label="${n}">${ic(i,20)}${view==k?n:""}</button>`).join("")}</div>`;
+  const moved=lastView!==view+selSub;lastView=view+selSub;
+  app.classList.toggle("anim",moved);if(moved)countUp();
   const all=(q,f)=>document.querySelectorAll(q).forEach(el=>el.onclick=()=>f(el));
   all("[data-v]",el=>{view=el.dataset.v;selSub=selChap=null;paint();scrollTo(0,0)});
   all("[data-s]",el=>{view="exam";selSub=el.dataset.s;selChap=null;paint();scrollTo(0,0)});
@@ -177,7 +201,7 @@ async function runExam(e){
   $("#fr").srcdoc=f.data().html;$("#bk").onclick=()=>{window.removeEventListener("message",h);studentHome()};
   const h=async ev=>{const d=ev.data;if(ev.source!==$("#fr")?.contentWindow||!d||d.type!=="examResult")return;window.removeEventListener("message",h);
     if(demo)DEMO.r.push({uid:"a",title:e.title,subject:e.subject,score:+d.score,total:+d.total,at:Date.now(),examId:e.id});else try{await setDoc(doc(db,"results",e.id+"_"+user.uid),{uid:user.uid,name:user.displayName||"",contact:user.email.replace("@examtec.app",""),examId:e.id,title:e.title,subject:e.subject,chapter:e.chapter,score:+d.score,total:+d.total,at:Date.now()})}catch(err){toast("ফলাফল সংরক্ষণ হয়নি");return setTimeout(studentHome,2000)}
-    toast("ফলাফল সংরক্ষিত ✅");setTimeout(studentHome,1200)};
+    toast("ফলাফল সংরক্ষিত ✅");if(+d.score/+d.total>=0.8)confetti();setTimeout(studentHome,1200)};
   window.addEventListener("message",h);
 }
 
