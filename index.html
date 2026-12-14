@@ -1,39 +1,60 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Exam Center – অনলাইন পরীক্ষা</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b1020"><link rel="icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#dc2626"><link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f1f4fb;--card:#fff;--tx:#0f172a;--mu:#64748b;--ln:#e2e8f0;--red:#dc2626;--ind:#4f46e5;--grad:linear-gradient(135deg,#dc2626,#9333ea 55%,#4f46e5)}
-@media(prefers-color-scheme:dark){:root{--bg:#0b1020;--card:#151b2e;--tx:#f1f5f9;--mu:#94a3b8;--ln:#26304a}}
-*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
-body:before{content:"";position:fixed;inset:0;background:radial-gradient(600px 300px at 10% -5%,#dc262633,transparent),radial-gradient(600px 400px at 100% 0,#4f46e533,transparent);pointer-events:none}
-.wrap{position:relative;max-width:1000px;margin:auto;padding:16px}
-.card{background:var(--card);border:1px solid var(--ln);border-radius:24px;padding:24px;box-shadow:0 10px 40px #0001}
-.auth{max-width:440px;margin:24px auto;text-align:center}
-.logo{width:72px;height:72px;border-radius:22px;background:var(--grad);display:grid;place-items:center;margin:0 auto 12px;font-size:34px;box-shadow:0 10px 25px #9333ea55}
-h1{font-size:26px;margin:6px 0}h2{margin:0 0 12px}p.s{color:var(--mu);margin:4px 0 18px}
-input,select{width:100%;padding:14px 16px;border:1px solid var(--ln);border-radius:16px;background:var(--bg);color:var(--tx);font:inherit;margin:4px 0 12px}
-label{display:block;text-align:left;font-weight:600;font-size:14px}
-button{font:inherit;cursor:pointer;border:0;border-radius:16px;padding:14px 18px;font-weight:600}
-.pri{background:var(--grad);color:#fff;width:100%;box-shadow:0 8px 20px #dc262644}.pri:hover{filter:brightness(1.08)}
-.dark{background:#0f172a;color:#fff;width:100%;display:flex;gap:10px;justify-content:center;align-items:center}
-.ghost{background:var(--bg);color:var(--tx);border:1px solid var(--ln)}.danger{background:#fee2e2;color:#b91c1c;padding:6px 12px;border-radius:10px}
-.tabs{display:flex;gap:6px;background:var(--bg);padding:6px;border-radius:18px;margin:16px 0;border:1px solid var(--ln);overflow-x:auto}
-.tabs button{flex:1;background:none;color:var(--mu);white-space:nowrap;padding:10px 14px}.tabs .on{background:var(--card);color:var(--tx);box-shadow:0 2px 8px #0002}
-.or{color:var(--mu);font-size:13px;margin:14px 0;display:flex;align-items:center;gap:10px}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--ln)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.top b{font-size:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.stat{border-radius:22px;padding:20px;color:#fff;box-shadow:0 8px 24px #0003}.stat b{font-size:34px;display:block}
-.g1{background:linear-gradient(135deg,#dc2626,#f97316)}.g2{background:linear-gradient(135deg,#4f46e5,#06b6d4)}.g3{background:linear-gradient(135deg,#9333ea,#ec4899)}.g4{background:linear-gradient(135deg,#059669,#84cc16)}
-.sub{padding:18px;border-radius:20px;color:#fff;cursor:pointer;font-weight:600;font-size:18px;transition:.2s}.sub:hover{transform:translateY(-3px)}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;border:1px solid var(--ln);border-radius:16px;margin:8px 0;background:var(--bg)}
-.row small{color:var(--mu);display:block}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--ln)}th{color:var(--mu)}
-.tw{overflow-x:auto}.crumb{color:var(--mu);margin-bottom:10px;cursor:pointer}
-iframe{width:100%;height:78vh;border:0;border-radius:16px;background:#fff}
-.hide{display:none}#msg{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 20px;border-radius:14px;z-index:9;display:none}
-.pill{background:#dcfce7;color:#166534;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600}
+:root{--red:#dc2626;--bg:#f7f7f8;--tx:#0f172a;--mu:#64748b;--ln:#e9eaee;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'Noto Sans Bengali',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;line-height:1.45}
+.wrap{max-width:520px;margin:auto;min-height:100vh;position:relative}
+.body{padding:0 18px 110px}
+h2{font-size:16px;margin:22px 2px 10px}.m{color:var(--mu);font-size:13px}
+.r{display:flex;align-items:center;gap:12px}.sp{justify-content:space-between}.grow{flex:1;min-width:0}
+.hd{background:var(--red);color:#fff;border-radius:0 0 30px 30px;position:relative;overflow:hidden;padding:24px 22px}
+.hd:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#ffffff18;right:-50px;top:-60px;pointer-events:none}
+.hd>*{position:relative;z-index:1}
+.c{background:#fff;border-radius:18px;box-shadow:0 6px 18px -8px #7f1d1d2e}
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 6px 18px -8px #7f1d1d2e}
+.tile{width:44px;height:44px;border-radius:12px;background:#fff1f2;color:var(--red);display:grid;place-items:center;flex:none}
+.g2c{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sub{padding:16px;cursor:pointer}.sub b{display:block;margin-top:14px;overflow-wrap:anywhere}
+.sub.first{background:var(--red);color:#fff}.sub.first .tile{background:#ffffff2e;color:#fff}.sub.first .m{color:#fecaca}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:99px;padding:13px 18px;background:#fff;color:var(--tx);transition:transform .12s}
+button:active{transform:scale(.97)}
+.pri{background:var(--red);color:#fff;width:100%}
+.line{width:100%;border:1.5px solid #e5e7eb;display:flex;justify-content:center;align-items:center;gap:10px}
+.ghost{border:1.5px solid #e5e7eb}
+.hd .ghost{background:#ffffff26;border:0;color:#fff;padding:8px 14px;font-size:14px}
+.link{background:none;color:var(--red);padding:4px}
+.danger{background:#fee2e2;color:#b91c1c;padding:6px 14px;font-size:14px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mu);margin:0 4px}
+input,select{width:100%;padding:13px 18px;border:1.5px solid transparent;border-radius:99px;background:#f3f4f6;color:var(--tx);font:inherit;margin:4px 0 12px;outline:none}
+input:focus{border-color:var(--red);background:#fff}
+input[type=file]{border-radius:16px}
+.avatar{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
+.chips{display:flex;gap:8px;margin-top:16px;overflow-x:auto;scrollbar-width:none}
+.chips button{padding:6px 16px;font-size:13px;white-space:nowrap;background:#ffffff26;color:#fff}.chips button.on{background:#fff;color:var(--red)}
+.ex{padding:14px 16px;margin-bottom:10px;border-left:4px solid var(--red)}.ex.done{border-left-color:#10b981}
+.go{width:40px;height:40px;padding:0;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
+.pill{color:#047857;background:#ecfdf5;border-radius:99px;padding:5px 12px;font-weight:700;font-size:13px;white-space:nowrap}
+.res{padding:13px 16px;margin-bottom:10px}.res>.r>b{color:var(--red)}
+.bar{height:6px;background:#fee2e2;border-radius:9px;margin-top:8px}.bar i{display:block;height:6px;background:var(--red);border-radius:9px}
+.ring{width:126px;height:126px;border-radius:50%;margin:16px auto 8px;background:conic-gradient(#fff calc(var(--p)*1%),#ffffff38 0);display:grid;place-items:center}
+.ring i{width:104px;height:104px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:28px}
+.dock{position:fixed;left:50%;transform:translateX(-50%);width:min(484px,calc(100% - 36px));bottom:14px;background:#fff;border-radius:99px;box-shadow:0 8px 24px #00000026;display:flex;justify-content:space-between;padding:8px;z-index:5}
+.dock button{display:flex;align-items:center;gap:6px;color:#9ca3af;padding:9px 16px;font-size:13px}.dock button.on{background:var(--red);color:#fff}
+.empty{color:var(--mu);text-align:center;border:1.5px dashed #dcdfe6;border-radius:18px;padding:24px 16px}
+.stats{margin:-42px 18px 0;padding:16px 0;position:relative;z-index:2;text-align:center}.stats b{font-size:23px;color:var(--red);display:block}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:16px 0;scrollbar-width:none}
+.tabs button{white-space:nowrap;padding:9px 16px;font-size:14px;color:var(--mu)}.tabs button.on{background:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{border-radius:16px;padding:16px;background:#fff1f2;color:var(--mu);font-size:14px}.stat b{font-size:30px;display:block;color:var(--red)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--ln)}.row small{color:var(--mu);display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--ln)}th{color:var(--mu);font-size:12px}.tw{overflow-x:auto}
+.exam{position:fixed;inset:0;display:flex;flex-direction:column;background:#fff;z-index:8}.exam>.r{background:var(--red);color:#fff;padding:8px 10px}.exam>.r button{background:#ffffff26;border:0;color:#fff;padding:6px 14px;font-size:14px}.exam>.r b{text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.exam iframe{flex:1;width:100%;min-height:0;border:0;background:#fff}
+.spin{width:34px;height:34px;margin:0 auto;position:relative;top:40vh;border-radius:50%;border:3px solid #fee2e2;border-top-color:var(--red);animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.hide{display:none}#msg{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 20px;border-radius:14px;z-index:9;display:none;width:max-content;max-width:90vw}
 </style></head><body>
 <div class="wrap" id="app"></div><div id="msg"></div>
 <script type="module">
@@ -63,6 +84,12 @@ let user=null,mode="login",exams=[],myRes=[];
 const fakeMail=p=>p+"@examtec.app";
 const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
 
+/* ---------- আইকন ---------- */
+const IC={home:'M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10',list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',chart:'M5 20V11M12 20V4M19 20v-6',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6',code:'M8 7l-5 5 5 5M16 7l5 5-5 5',book:'M4 5a2 2 0 012-2h14v16H6a2 2 0 00-2 2zM4 19V5',bank:'M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18',brief:'M4 8h16v12H4zM9 8V5h6v3M4 13h16',go:'M9 5l7 7-7 7',back:'M15 5l-7 7 7 7',cap:'M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6'};
+const ic=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="${IC[n]}"/></svg>`;
+const subIcon=s=>/ict|আইসিটি|তথ্য/i.test(s)?"code":/ফিন|অর্থ|ব্যাংক|finance|bank/i.test(s)?"bank":/ব্যবস্থা|সংগঠন|management|organi/i.test(s)?"brief":"book";
+
+let selSub=null,selChap=null,view="home";
 if(ok)onAuthStateChanged(auth,u=>{user=u;render()});else render();
 window.onhashchange=render;
 
@@ -73,22 +100,24 @@ function render(){
 
 /* ---------- ছাত্র লগইন ---------- */
 function studentAuth(){
-  app.innerHTML=`<div class="card auth"><div class="logo">🎓</div><h1>শিক্ষার্থী লগইন ও রেজিস্ট্রেশন</h1>
-  <p class="s">Gmail দিয়ে দ্রুত লগইন করুন, অথবা মোবাইল নম্বর দিয়ে ম্যানুয়ালি লগইন/রেজিস্ট্রেশন করুন।</p>
-  <button class="dark" id="g"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20H24v8h11.3C33.7 33 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-4z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.700 16 19 13 24 13c3 0 5.800 1.100 7.900 3l5.700-5.700C34 6.100 29.300 4 24 4 16.300 4 9.700 8.300 6.300 14.700z"/><path fill="#4CAF50" d="M24 44c5.200 0 9.900-2 13.400-5.200l-6.200-5.200C29.200 35 26.700 36 24 36c-5.300 0-9.700-3-11.300-7.200l-6.500 5C9.500 39.600 16.200 44 24 44z"/><path fill="#1976D2" d="M43.600 20H24v8h11.300c-.8 2.200-2.200 4.100-4.100 5.600l6.200 5.200C37 39.200 44 34 44 24c0-1.300-.1-2.700-.4-4z"/></svg> Continue with Google (Gmail)</button>
-  <div class="or">অথবা Gmail ছাড়া ম্যানুয়াল লগইন</div>
-  <div class="tabs"><button id="t1" class="${mode=="login"?"on":""}">লগইন করুন</button><button id="t2" class="${mode=="reg"?"on":""}">নতুন অ্যাকাউন্ট</button></div>
-  ${mode=="reg"?`<label>আপনার নাম *</label><input id="nm" placeholder="পুরো নাম">`:""}
-  <label>মোবাইল নম্বর (১১ ডিজিট) *</label><input id="ph" type="tel" maxlength="11" placeholder="017XXXXXXXX">
-  <label>পাসওয়ার্ড *</label><input id="pw" type="password" placeholder="কমপক্ষে ৬ অক্ষর">
-  <button class="pri" id="go">${mode=="login"?"মোবাইল নম্বর দিয়ে লগইন করুন →":"অ্যাকাউন্ট খুলুন →"}</button>${demo?`<div class="or">ডেমো প্রিভিউ</div><button class="ghost" style="width:100%" id="d1">👀 শিক্ষার্থী প্যানেল দেখুন</button><br><br><button class="ghost" style="width:100%" id="d2">🛡️ অ্যাডমিন প্যানেল দেখুন</button>`:""}</div>`;
+  const reg=mode=="reg";
+  app.innerHTML=`<div class="hd" style="height:270px;text-align:center;padding-top:42px"><div class="tile" style="width:80px;height:80px;border-radius:26px;background:#fff;margin:auto">${ic("cap",44)}</div><div style="font-size:27px;font-weight:700;margin-top:12px">Exam Center</div><div style="font-size:13px;opacity:.9">প্রস্তুতি যাচাই করুন প্রতিদিন</div></div>
+  <div class="c" style="margin:-30px 22px 0;padding:22px;position:relative;z-index:2">
+  ${reg?`<input id="nm" placeholder="আপনার পুরো নাম">`:""}
+  <input id="ph" type="tel" maxlength="11" placeholder="মোবাইল নম্বর (১১ ডিজিট)">
+  <input id="pw" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)">
+  <button class="pri" id="go">${reg?"অ্যাকাউন্ট খুলুন":"লগইন করুন"}</button>
+  <div class="m" style="text-align:center;margin:12px">অথবা</div>
+  <button class="line" id="g"><b style="color:#4285f4">G</b> Google দিয়ে প্রবেশ</button></div>
+  <div class="m" style="text-align:center;padding:20px">${reg?"অ্যাকাউন্ট আছে?":"নতুন শিক্ষার্থী?"} <button class="link" id="tg">${reg?"লগইন করুন":"অ্যাকাউন্ট খুলুন"}</button>
+  ${demo?`<br><button class="ghost" id="d1">ডেমো শিক্ষার্থী</button> <button class="ghost" id="d2">ডেমো অ্যাডমিন</button>`:""}</div>`;
   if(demo){$("#d1").onclick=()=>{user={displayName:"ডেমো শিক্ষার্থী",uid:"a",email:"demo"};render()};$("#d2").onclick=()=>{user={email:ADMIN_EMAIL};location.hash="admin"}}
-  $("#t1").onclick=()=>{mode="login";studentAuth()};$("#t2").onclick=()=>{mode="reg";studentAuth()};
+  $("#tg").onclick=()=>{mode=reg?"login":"reg";studentAuth()};
   $("#g").onclick=async()=>{try{const r=await signInWithPopup(auth,new GoogleAuthProvider());
     await setDoc(doc(db,"users",r.user.uid),{name:r.user.displayName,contact:r.user.email,lastLogin:Date.now()},{merge:true})}catch(e){toast("Google লগইন ব্যর্থ")}};
   $("#go").onclick=async()=>{const ph=$("#ph").value.trim(),pw=$("#pw").value;
     if(!/^01\d{9}$/.test(ph))return toast("সঠিক ১১ ডিজিটের নম্বর দিন");
-    try{ if(mode=="reg"){const nm=$("#nm").value.trim();if(!nm)return toast("নাম দিন");
+    try{ if(reg){const nm=$("#nm").value.trim();if(!nm)return toast("নাম দিন");
         const r=await createUserWithEmailAndPassword(auth,fakeMail(ph),pw);await updateProfile(r.user,{displayName:nm});
         await setDoc(doc(db,"users",r.user.uid),{name:nm,contact:ph,lastLogin:Date.now()});render();}
       else await signInWithEmailAndPassword(auth,fakeMail(ph),pw);
@@ -96,30 +125,55 @@ function studentAuth(){
 }
 
 /* ---------- ছাত্র হোম ---------- */
-let selSub=null,selChap=null;
 async function studentHome(){
-  app.innerHTML=`<div class="card"><p>লোড হচ্ছে...</p></div>`;
-  exams=demo?DEMO.e:(await getDocs(collection(db,"exams"))).docs.map(d=>({id:d.id,...d.data()}));
-  myRes=demo?DEMO.r.filter(x=>x.uid=="a"):(await getDocs(query(collection(db,"results"),where("uid","==",user.uid)))).docs.map(d=>d.data());
-  const subs=[...new Set(exams.map(e=>e.subject))];
-  let body="";
-  if(!selSub) body=`<h2>বিষয় বাছাই করুন</h2><div class="grid">${subs.map((s,i)=>`<div class="sub" data-s="${esc(s)}" style="background:linear-gradient(135deg,${COL[i%6]})">📘 ${esc(s)}<br><small>${bn(exams.filter(e=>e.subject==s).length)}টি পরীক্ষা</small></div>`).join("")||"<p class=s>এখনো কোনো পরীক্ষা নেই।</p>"}</div>`;
-  else{ const list=exams.filter(e=>e.subject==selSub);
-    body=`<div class="crumb" id="bk">← সব বিষয়</div><h2>${esc(selSub)}</h2>`+[...new Set(list.map(e=>e.chapter))].map(c=>`<h3>📂 ${esc(c)}</h3>`+list.filter(e=>e.chapter==c).map(e=>{const r=myRes.filter(x=>x.examId==e.id).sort((a,b)=>b.at-a.at)[0];
-      return `<div class="row"><div>${esc(e.title)}<small>${r?`সর্বশেষ ফল: ${bn(r.score)}/${bn(r.total)}`:"এখনো দেননি"}</small></div>${r?`<span class="pill">দেওয়া হয়েছে</span>`:`<button class="pri" style="width:auto" data-x="${e.id}">শুরু করুন</button>`}</div>`}).join("")).join("");}
+  app.innerHTML=`<div class="spin"></div>`;
+  try{
+    exams=demo?DEMO.e:(await getDocs(collection(db,"exams"))).docs.map(d=>({id:d.id,...d.data()}));
+    myRes=demo?DEMO.r.filter(x=>x.uid=="a"):(await getDocs(query(collection(db,"results"),where("uid","==",user.uid)))).docs.map(d=>d.data());
+  }catch(err){app.innerHTML=`<div class="body" style="padding-top:30vh"><div class="empty">তথ্য লোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।<br><br><button class="pri" id="rt">আবার চেষ্টা</button></div></div>`;$("#rt").onclick=studentHome;return}
+  myRes.sort((a,b)=>b.at-a.at);
+  paint();
+}
+function paint(){
+  if(!user||isAdminPage())return;
   const tot=myRes.length,avg=tot?Math.round(myRes.reduce((a,r)=>a+r.score/r.total*100,0)/tot):0;
-  app.innerHTML=`<div class="top"><b>👋 ${esc(user.displayName||"শিক্ষার্থী")}</b><span>${user.email===ADMIN_EMAIL?`<button class="pri" style="width:auto" id="ad">🛡️ অ্যাডমিন প্যানেল</button> `:""}<button class="ghost" id="lo">লগআউট</button></span></div>
-  <div class="grid"><div class="stat g2">দেওয়া পরীক্ষা<b>${bn(tot)}</b></div><div class="stat g4">গড় স্কোর<b>${bn(avg)}%</b></div></div><br><div class="card">${body}</div>
-  <br><div class="card"><h2>📊 আমার ফলাফল</h2><div class="tw"><table><tr><th>পরীক্ষা</th><th>বিষয়</th><th>নম্বর</th></tr>${myRes.sort((a,b)=>b.at-a.at).map(r=>`<tr><td>${esc(r.title)}</td><td>${esc(r.subject)}</td><td><span class="pill">${bn(r.score)}/${bn(r.total)}</span></td></tr>`).join("")}</table></div></div>`;
-  $("#lo").onclick=so;
+  const subs=[...new Set(exams.map(e=>e.subject))];
+  const isAd=user.email===ADMIN_EMAIL, name=user.displayName||"শিক্ষার্থী", first=esc([...name][0]);
+  const adBtn=isAd?`<button class="pri" id="ad" style="margin-top:14px">অ্যাডমিন প্যানেল</button>`:"";
+  const resCard=r=>`<div class="c res"><div class="r sp"><div class="grow"><b style="font-size:15px;color:var(--tx)">${esc(r.title)}</b><div class="m">${esc(r.subject)}</div></div><b>${bn(r.score)}/${bn(r.total)}</b></div><div class="bar"><i style="width:${Math.min(100,r.score/r.total*100)||0}%"></i></div></div>`;
+  let h="";
+  if(view=="home") h=`<div class="hd" style="height:150px"><div class="r sp"><div class="grow"><div style="font-size:13px;opacity:.9">হ্যালো,</div><b style="font-size:23px">${esc(name)}</b></div><div class="avatar">${first}</div></div></div>
+    <div class="c r stats"><div class="grow"><b>${bn(tot)}টি</b><span class="m">পরীক্ষা</span></div><div style="width:1px;height:34px;background:#eee"></div><div class="grow"><b>${bn(avg)}%</b><span class="m">গড় স্কোর</span></div></div>
+    <div class="body">${adBtn}<h2>বিষয় বাছাই করুন</h2>${subs.length?`<div class="g2c">${subs.map((s,i)=>`<div class="c sub ${i?"":"first"}" data-s="${esc(s)}"><div class="tile">${ic(subIcon(s))}</div><b>${esc(s)}</b><div class="m">${bn(exams.filter(e=>e.subject==s).length)}টি পরীক্ষা</div></div>`).join("")}</div>`:`<div class="empty">এখনো কোনো পরীক্ষা নেই।</div>`}</div>`;
+  if(view=="exam"){
+    if(selSub&&!subs.includes(selSub))selSub=null;
+    const pool=selSub?exams.filter(e=>e.subject==selSub):exams;
+    const key=e=>selSub?e.chapter:e.subject;
+    const chips=[...new Set(pool.map(key))];
+    if(selChap&&!chips.includes(selChap))selChap=null;
+    const list=selChap?pool.filter(e=>key(e)==selChap):pool;
+    const head=e=>selSub?e.chapter:e.subject+" · "+e.chapter;
+    h=`<div class="hd"><div class="r">${selSub?`<button class="ghost" id="bk" aria-label="পেছনে">${ic("back",18)}</button>`:""}<b style="font-size:20px">${esc(selSub||"সব পরীক্ষা")}</b></div>
+      <div class="chips"><button data-c="" class="${selChap?"":"on"}">সব</button>${chips.map(c=>`<button data-c="${esc(c)}" class="${selChap==c?"on":""}">${esc(c)}</button>`).join("")}</div></div>
+      <div class="body">${[...new Set(list.map(head))].map(g=>`<h2>${esc(g)}</h2>`+list.filter(e=>head(e)==g).map(e=>{const r=myRes.find(x=>x.examId==e.id);
+        return `<div class="c r ex ${r?"done":""}"><div class="grow"><b style="font-size:15px">${esc(e.title)}</b><div class="m">${r?"সম্পন্ন":"এখনো দেননি"}</div></div>${r?`<span class="pill">${bn(r.score)}/${bn(r.total)}</span>`:`<button class="go" data-x="${esc(e.id)}" aria-label="শুরু করুন">${ic("go",18)}</button>`}</div>`}).join("")).join("")||`<div class="empty" style="margin-top:20px">এখনো কোনো পরীক্ষা নেই।</div>`}</div>`;}
+  if(view=="result") h=`<div class="hd" style="text-align:center"><b style="font-size:19px">আমার ফলাফল</b><div class="ring" style="--p:${avg}"><i>${bn(avg)}%</i></div><div style="font-size:13px;opacity:.9">গড় স্কোর · ${bn(tot)}টি পরীক্ষা</div></div>
+    <div class="body"><h2>সাম্প্রতিক</h2>${myRes.map(resCard).join("")||`<div class="empty">পরীক্ষা দিলে ফলাফল এখানে দেখা যাবে।</div>`}</div>`;
+  if(view=="me") h=`<div class="hd" style="text-align:center;padding-top:32px"><div class="avatar" style="width:78px;height:78px;font-size:30px;margin:auto">${first}</div><div style="font-size:21px;font-weight:700;margin-top:10px">${esc(name)}</div><div style="font-size:13px;opacity:.9">${esc((user.email||"").replace("@examtec.app",""))}</div></div>
+    <div class="body" style="padding-top:8px">${adBtn}<button class="line" id="lo" style="margin-top:14px">লগআউট</button></div>`;
+  app.innerHTML=h+`<div class="dock">${[["home","home","হোম"],["exam","list","পরীক্ষা"],["result","chart","ফলাফল"],["me","user","প্রোফাইল"]].map(([k,i,n])=>`<button data-v="${k}" class="${view==k?"on":""}" aria-label="${n}">${ic(i,20)}${view==k?n:""}</button>`).join("")}</div>`;
+  const all=(q,f)=>document.querySelectorAll(q).forEach(el=>el.onclick=()=>f(el));
+  all("[data-v]",el=>{view=el.dataset.v;selSub=selChap=null;paint();scrollTo(0,0)});
+  all("[data-s]",el=>{view="exam";selSub=el.dataset.s;selChap=null;paint();scrollTo(0,0)});
+  all("[data-c]",el=>{selChap=el.dataset.c||null;paint()});
+  all("[data-x]",el=>runExam(exams.find(e=>e.id==el.dataset.x)));
+  if($("#bk"))$("#bk").onclick=()=>{view="home";selSub=selChap=null;paint()};
   if($("#ad"))$("#ad").onclick=()=>{location.hash="admin"};
-  document.querySelectorAll("[data-s]").forEach(el=>el.onclick=()=>{selSub=el.dataset.s;studentHome()});
-  if($("#bk"))$("#bk").onclick=()=>{selSub=null;studentHome()};
-  document.querySelectorAll("[data-x]").forEach(el=>el.onclick=()=>runExam(exams.find(e=>e.id==el.dataset.x)));
+  if($("#lo"))$("#lo").onclick=()=>{view="home";selSub=selChap=null;so()};
 }
 async function runExam(e){
   const f=demo?{data:()=>({html:`<body style="font-family:sans-serif;padding:24px"><h2>ডেমো পরীক্ষা</h2><p>২ + ২ = ?</p><button onclick='parent.postMessage({type:"examResult",score:1,total:1},"*")'>৪ (জমা দিন)</button>`})}:await getDoc(doc(db,"examFiles",e.id));
-  app.innerHTML=`<div class="top"><button class="ghost" id="bk">← বাতিল</button><b>${esc(e.title)}</b></div><iframe id="fr" sandbox="allow-scripts allow-forms allow-modals"></iframe>`;
+  app.innerHTML=`<div class="exam"><div class="r"><button class="ghost" id="bk">← বাতিল</button><b class="grow">${esc(e.title)}</b></div><iframe id="fr" sandbox="allow-scripts allow-forms allow-modals"></iframe></div>`;
   $("#fr").srcdoc=f.data().html;$("#bk").onclick=()=>{window.removeEventListener("message",h);studentHome()};
   const h=async ev=>{const d=ev.data;if(ev.source!==$("#fr")?.contentWindow||!d||d.type!=="examResult")return;window.removeEventListener("message",h);
     if(demo)DEMO.r.push({uid:"a",title:e.title,subject:e.subject,score:+d.score,total:+d.total,at:Date.now(),examId:e.id});else try{await setDoc(doc(db,"results",e.id+"_"+user.uid),{uid:user.uid,name:user.displayName||"",contact:user.email.replace("@examtec.app",""),examId:e.id,title:e.title,subject:e.subject,chapter:e.chapter,score:+d.score,total:+d.total,at:Date.now()})}catch(err){toast("ফলাফল সংরক্ষণ হয়নি");return setTimeout(studentHome,2000)}
@@ -129,7 +183,7 @@ async function runExam(e){
 
 /* ---------- অ্যাডমিন ---------- */
 function adminLogin(){
-  app.innerHTML=`<div class="card auth"><div class="logo">🛡️</div><h1>অ্যাডমিন লগইন</h1><p class="s">শুধুমাত্র শিক্ষকের জন্য</p>
+  app.innerHTML=`<div class="hd" style="text-align:center;height:150px"><b style="font-size:22px">অ্যাডমিন লগইন</b><div style="font-size:13px">শুধুমাত্র শিক্ষকের জন্য</div></div><div class="c" style="margin:-40px 22px 0;padding:22px;position:relative;z-index:2">
   <label>ইমেইল</label><input id="ae" type="email"><label>পাসওয়ার্ড</label><input id="ap" type="password"><button class="pri" id="go">প্রবেশ করুন →</button></div>`;
   $("#go").onclick=async()=>{try{const r=await signInWithEmailAndPassword(auth,$("#ae").value.trim(),$("#ap").value);
     if(r.user.email!==ADMIN_EMAIL){await signOut(auth);toast("আপনি অ্যাডমিন নন")}
@@ -137,16 +191,16 @@ function adminLogin(){
 }
 let tab="dash";
 async function adminPanel(){
-  app.innerHTML=`<div class="card"><p>লোড হচ্ছে...</p></div>`;
+  app.innerHTML=`<div class="spin"></div>`;
   const [u,e,r]=demo?[DEMO.u,DEMO.e,DEMO.r]:await Promise.all(["users","exams","results"].map(c=>getDocs(collection(db,c)).then(s=>s.docs.map(d=>({id:d.id,...d.data()})))));
   const per=id=>r.filter(x=>x.uid==id);
-  const t={dash:`<div class="grid"><div class="stat g1">মোট শিক্ষার্থী<b>${bn(u.length)}</b></div><div class="stat g2">মোট পরীক্ষা<b>${bn(e.length)}</b></div><div class="stat g3">জমা পড়েছে<b>${bn(r.length)}</b></div><div class="stat g4">বিষয়<b>${bn(new Set(e.map(x=>x.subject)).size)}</b></div></div>`,
+  const t={dash:`<div class="grid"><div class="stat">মোট শিক্ষার্থী<b>${bn(u.length)}</b></div><div class="stat">মোট পরীক্ষা<b>${bn(e.length)}</b></div><div class="stat">জমা পড়েছে<b>${bn(r.length)}</b></div><div class="stat">বিষয়<b>${bn(new Set(e.map(x=>x.subject)).size)}</b></div></div>`,
   up:`<h2>নতুন পরীক্ষা আপলোড</h2><label>বিষয়</label><input id="sb" list="sl" placeholder="যেমন: পদার্থবিজ্ঞান"><datalist id="sl">${[...new Set(e.map(x=>x.subject))].map(s=>`<option value="${esc(s)}">`).join("")}</datalist>
   <label>অধ্যায়</label><input id="ch" placeholder="যেমন: অধ্যায় ১ – গতি"><label>পরীক্ষার নাম</label><input id="ti"><label>HTML ফাইল (≤ ৯০০ KB)</label><input id="fi" type="file" accept=".html,.htm"><button class="pri" id="sv">আপলোড করুন</button><br><br><h2>আপলোড করা পরীক্ষা</h2>${e.map(x=>`<div class="row"><div>${esc(x.title)}<small>${esc(x.subject)} › ${esc(x.chapter)}</small></div><button class="danger" data-d="${x.id}">মুছুন</button></div>`).join("")}`,
   st:`<h2>শিক্ষার্থী তালিকা</h2><div class="tw"><table><tr><th>নাম</th><th>যোগাযোগ</th><th>পরীক্ষা</th><th>গড়</th></tr>${u.map(s=>{const p=per(s.id);const a=p.length?Math.round(p.reduce((q,x)=>q+x.score/x.total*100,0)/p.length):0;return `<tr><td>${esc(s.name)}</td><td>${esc(s.contact)}</td><td>${bn(p.length)}</td><td>${bn(a)}%</td></tr>`}).join("")}</table></div>`,
   rs:`<h2>সব ফলাফল</h2><div class="tw"><table><tr><th>শিক্ষার্থী</th><th>পরীক্ষা</th><th>বিষয়</th><th>নম্বর</th></tr>${r.sort((a,b)=>b.at-a.at).map(x=>`<tr><td>${esc(x.name||x.contact)}</td><td>${esc(x.title)}</td><td>${esc(x.subject)}</td><td><span class="pill">${bn(x.score)}/${bn(x.total)}</span></td></tr>`).join("")}</table></div>`}[tab];
-  app.innerHTML=`<div class="top"><b>🛡️ অ্যাডমিন প্যানেল</b><span><button class="ghost" id="hm">🏠 হোম</button> <button class="ghost" id="lo">লগআউট</button></span></div>
-  <div class="tabs">${[["dash","ড্যাশবোর্ড"],["up","পরীক্ষা আপলোড"],["st","শিক্ষার্থী"],["rs","ফলাফল"]].map(([k,n])=>`<button data-t="${k}" class="${tab==k?"on":""}">${n}</button>`).join("")}</div><div class="card">${t}</div>`;
+  app.innerHTML=`<div class="hd"><div class="r sp"><b style="font-size:19px">অ্যাডমিন প্যানেল</b><span><button class="ghost" id="hm">হোম</button> <button class="ghost" id="lo">লগআউট</button></span></div></div><div class="body" style="padding-bottom:30px">
+  <div class="tabs">${[["dash","ড্যাশবোর্ড"],["up","পরীক্ষা আপলোড"],["st","শিক্ষার্থী"],["rs","ফলাফল"]].map(([k,n])=>`<button data-t="${k}" class="${tab==k?"on":""}">${n}</button>`).join("")}</div><div class="card">${t}</div></div>`;
   $("#lo").onclick=so;
   $("#hm").onclick=()=>{location.hash=""};
   document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;adminPanel()});
