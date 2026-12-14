@@ -267,8 +267,9 @@ function paint(){
   if($("#lo"))$("#lo").onclick=()=>{view="home";selSub=selChap=null;so()};
 }
 async function runExam(e){
-  const f=demo?{data:()=>({html:`<body style="font-family:sans-serif;padding:24px"><h2>ডেমো পরীক্ষা</h2><p>২ + ২ = ?</p><button onclick='parent.postMessage({type:"examResult",score:1,total:1},"*")'>৪ (জমা দিন)</button><button onclick='parent.postMessage({type:"examResult",score:0,total:1},"*")'>৩ (কম স্কোর জমা দিন)</button></body>`})}:await getDoc(doc(db,"examFiles",e.id)).catch(()=>null);
-  if(!f||!f.data())return toast("পরীক্ষা খোলা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।");
+  let ferr=null;
+  const f=demo?{data:()=>({html:`<body style="font-family:sans-serif;padding:24px"><h2>ডেমো পরীক্ষা</h2><p>২ + ২ = ?</p><button onclick='parent.postMessage({type:"examResult",score:1,total:1},"*")'>৪ (জমা দিন)</button><button onclick='parent.postMessage({type:"examResult",score:0,total:1},"*")'>৩ (কম স্কোর জমা দিন)</button></body>`})}:await getDoc(doc(db,"examFiles",e.id)).catch(x=>{ferr=x;return null});
+  if(!f||!f.data())return toast(ferr&&ferr.code=="permission-denied"?"অনুমতি নেই: Firestore রুলসে examFiles পড়ার অনুমতি দিন":ferr?"পরীক্ষা খোলা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।":"এই পরীক্ষার ফাইল পাওয়া যায়নি। অ্যাডমিন আবার আপলোড করুন।");
   app.innerHTML=`<div class="exam"><div class="r"><button class="ghost" id="bk">← বাতিল</button><b class="grow">${esc(e.title)}</b></div><iframe id="fr" sandbox="allow-scripts allow-forms allow-modals"></iframe></div>`;
   $("#fr").srcdoc=f.data().html;$("#bk").onclick=()=>{window.removeEventListener("message",h);studentHome()};
   const h=async ev=>{const d=ev.data;if(ev.source!==$("#fr")?.contentWindow||!d||d.type!=="examResult")return;window.removeEventListener("message",h);
