@@ -30,6 +30,11 @@ button:active{transform:scale(.97)}
 .danger{background:#fee2e2;color:#b91c1c;padding:6px 14px;font-size:14px}
 label{display:block;font-size:13px;font-weight:600;color:var(--mu);margin:0 4px}
 input,select{width:100%;padding:13px 18px;border:1.5px solid transparent;border-radius:99px;background:#f3f4f6;color:var(--tx);font:inherit;margin:4px 0 12px;outline:none}
+textarea{width:100%;padding:13px 16px;border:1.5px solid transparent;border-radius:18px;background:#f3f4f6;color:var(--tx);font:inherit;margin:4px 0 12px;outline:none;min-height:110px;resize:vertical}
+textarea:focus{border-color:var(--red);background:#fff}
+.nt-box{border-left:4px solid var(--red);padding:14px 16px;margin-bottom:10px}
+.nt-title{font-weight:700;font-size:15px;margin-bottom:4px}
+.nt-body{font-size:14px;color:var(--tx);white-space:pre-line}
 input:focus{border-color:var(--red);background:#fff}
 input[type=file]{border-radius:16px}
 .avatar{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
@@ -114,16 +119,29 @@ function modal(html,onClose){
   document.body.appendChild(m);
   m.querySelectorAll("[data-close]").forEach(el=>el.addEventListener("click",()=>setTimeout(()=>{m.remove();if(onClose)onClose()},0)));
 }
-function showRules(){
-  modal(`<h2>📋 পরীক্ষার নিয়মাবলী</h2><ol>
-  <li><b>Google</b> বা <b>মোবাইল নম্বর</b> দিয়ে অ্যাকাউন্ট খুলে লগইন করুন।</li>
+const DEFAULT_NOTICE=`<ol>
+  <li><b style="color:#dc2626">অবশ্যই Google দিয়ে অ্যাকাউন্ট খুলে লগইন করুন</b>, যাতে পরবর্তীতে পাসওয়ার্ড ভুলে যাওয়ার ঝামেলা না হয় (এখানে পাসওয়ার্ড রিসেটের কোনো সিস্টেম নেই)। মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে অ্যাকাউন্ট না খোলার জন্য বিশেষভাবে অনুরোধ করা হচ্ছে।</li>
   <li><b>পরীক্ষা</b> ট্যাবে গিয়ে পছন্দের পরীক্ষার পাশে <b>অনুমতি চান</b> চাপুন।</li>
   <li>শিক্ষক অনুমোদন দিলে <b>শুরু</b> বাটন আসবে।</li>
   <li>প্রতিটি পরীক্ষার ফলাফল <b>একবারই</b> জমা দেওয়া যাবে।</li>
   <li>পরীক্ষা চলাকালে <b>বাতিল</b> চাপবেন না বা অ্যাপ বন্ধ করবেন না।</li>
   <li>ইন্টারনেট সংযোগ চালু রাখুন।</li>
-  <li>নিজে পড়ে, সততার সাথে উত্তর দিন।</li></ol>
-  <button class="pri" data-close>বুঝেছি</button>`,()=>store.set("localStorage","rulesSeen"));
+  <li>নিজে পড়ে, সততার সাথে উত্তর দিন।</li></ol>`;
+let notices=[];
+async function loadNotices(){
+  if(demo){notices=[...(DEMO.n||[])];return notices}
+  try{const s=await getDocs(collection(db,"notices"));notices=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0))}
+  catch(e){notices=[]}
+  return notices;
+}
+function renderNoticeItems(list){
+  if(!list||!list.length)return DEFAULT_NOTICE;
+  return list.map(x=>`<div class="nt-box" style="background:#f9fafb;border-radius:14px;margin-bottom:10px"><div class="nt-title">${esc(x.title||"নোটিশ")}</div><div class="nt-body">${esc(x.text||"")}</div></div>`).join("");
+}
+async function showRules(){
+  await loadNotices();
+  modal(`<h2>📋 নোটিশ ও নিয়মাবলী</h2>${renderNoticeItems(notices)}
+  <button class="pri" data-close style="margin-top:8px">বুঝেছি</button>`,()=>store.set("localStorage","rulesSeen"));
 }
 const rulesOnce=()=>{if(!store.get("localStorage","rulesSeen"))showRules()};
 async function welcome(){
@@ -249,7 +267,7 @@ function paint(){
   if(view=="result") h=`<div class="hd" style="text-align:center"><b style="font-size:19px">আমার ফলাফল</b><div class="ring" data-p="${avg}" style="--p:${avg}"><i data-n="${avg}" data-s="%">${bn(avg)}%</i></div><div style="font-size:13px;opacity:.9">গড় স্কোর · ${bn(tot)}টি পরীক্ষা</div></div>
     <div class="body"><h2>সাম্প্রতিক</h2>${myRes.map(resCard).join("")||`<div class="empty">পরীক্ষা দিলে ফলাফল এখানে দেখা যাবে।</div>`}</div>`;
   if(view=="me") h=`<div class="hd" style="text-align:center;padding-top:32px"><div class="avatar" style="width:78px;height:78px;font-size:30px;margin:auto">${first}</div><div style="font-size:21px;font-weight:700;margin-top:10px">${esc(name)}</div><div style="font-size:13px;opacity:.9">${esc((user.email||"").replace("@examtec.app",""))}</div></div>
-    <div class="body" style="padding-top:8px">${adBtn}<button class="line" id="rl" style="margin-top:14px">📋 পরীক্ষার নিয়মাবলী</button><button class="line" id="lo" style="margin-top:14px">লগআউট</button></div>`;
+    <div class="body" style="padding-top:8px">${adBtn}<button class="line" id="rl" style="margin-top:14px">📋 নোটিশ ও নিয়মাবলী</button><button class="line" id="lo" style="margin-top:14px">লগআউট</button></div>`;
   app.innerHTML=h+`<div class="dock">${[["home","home","হোম"],["exam","list","পরীক্ষা"],["result","chart","ফলাফল"],["me","user","প্রোফাইল"]].map(([k,i,n])=>`<button data-v="${k}" class="${view==k?"on":""}" aria-label="${n}">${ic(i,20)}${view==k?n:""}</button>`).join("")}</div>`;
   const moved=lastView!==view+selSub;lastView=view+selSub;
   app.classList.toggle("anim",moved);if(moved)countUp();
@@ -288,7 +306,8 @@ function adminLogin(){
 let tab="dash";
 async function adminPanel(){
   app.innerHTML=`<div class="spin"></div>`;
-  const [u,e,r,q]=demo?[DEMO.u,DEMO.e,DEMO.r,DEMO.q]:await Promise.all(["users","exams","results","requests"].map(c=>getDocs(collection(db,c)).then(s=>s.docs.map(d=>({id:d.id,...d.data()}))).catch(()=>{toast("তথ্য পাওয়া যায়নি। রুলস Publish করেছেন?");return []})));
+  const [u,e,r,q,nList]=demo?[DEMO.u,DEMO.e,DEMO.r,DEMO.q,(DEMO.n||[])]:await Promise.all(["users","exams","results","requests","notices"].map(c=>getDocs(collection(db,c)).then(s=>s.docs.map(d=>({id:d.id,...d.data()}))).catch(err=>c==="notices"?[]:(toast("তথ্য পাওয়া যায়নি। রুলস Publish করেছেন?"),[]))));
+  nList.sort((a,b)=>(b.at||0)-(a.at||0));
   const byNum=(a,b)=>{const n=s=>{const m=String(s||"").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).match(/(\d+)(?!.*\d)/);return m?+m[1]:1e9};return n(a.title)-n(b.title)||(a.at||0)-(b.at||0)||String(a.title||"").localeCompare(String(b.title||""),"bn")};
   e.sort(byNum);
   const wait=q.filter(x=>x.status=="pending"&&e.some(z=>z.id==x.examId)).sort((a,b)=>a.at-b.at);
@@ -298,9 +317,10 @@ async function adminPanel(){
   up:`<h2>নতুন পরীক্ষা আপলোড</h2><label>বিষয়</label><input id="sb" list="sl" placeholder="যেমন: পদার্থবিজ্ঞান"><datalist id="sl">${[...new Set(e.map(x=>x.subject))].map(s=>`<option value="${esc(s)}">`).join("")}</datalist>
   <label>অধ্যায়</label><input id="ch" placeholder="যেমন: অধ্যায় ১ – গতি"><label>পরীক্ষার নাম</label><input id="ti"><label>HTML ফাইল (≤ ৯০০ KB)</label><input id="fi" type="file" accept=".html,.htm"><button class="pri" id="sv">আপলোড করুন</button><br><br><h2>আপলোড করা পরীক্ষা</h2>${e.map(x=>`<div class="row"><div>${esc(x.title)}<small>${esc(x.subject)} › ${esc(x.chapter)}</small></div><button class="danger" data-d="${x.id}">মুছুন</button></div>`).join("")}`,
   st:`<h2>শিক্ষার্থী তালিকা</h2><div class="tw"><table><tr><th>নাম</th><th>যোগাযোগ</th><th>পরীক্ষা</th><th>গড়</th></tr>${u.map(s=>{const p=per(s.id);const a=p.length?Math.round(p.reduce((q,x)=>q+x.score/x.total*100,0)/p.length):0;return `<tr><td>${esc(s.name)}</td><td>${esc(s.contact)}</td><td>${bn(p.length)}</td><td>${bn(a)}%</td></tr>`}).join("")}</table></div>`,
-  rs:`<h2>সব ফলাফল</h2><div class="tw"><table><tr><th>শিক্ষার্থী</th><th>পরীক্ষা</th><th>বিষয়</th><th>নম্বর</th></tr>${r.sort((a,b)=>b.at-a.at).map(x=>`<tr><td>${esc(x.name||x.contact)}</td><td>${esc(x.title)}</td><td>${esc(x.subject)}</td><td><span class="pill">${bn(x.score)}/${bn(x.total)}</span></td></tr>`).join("")}</table></div>`}[tab];
+  rs:`<h2>সব ফলাফল</h2><div class="tw"><table><tr><th>শিক্ষার্থী</th><th>পরীক্ষা</th><th>বিষয়</th><th>নম্বর</th></tr>${r.sort((a,b)=>b.at-a.at).map(x=>`<tr><td>${esc(x.name||x.contact)}</td><td>${esc(x.title)}</td><td>${esc(x.subject)}</td><td><span class="pill">${bn(x.score)}/${bn(x.total)}</span></td></tr>`).join("")}</table></div>`,
+  nt:`<h2>নতুন নোটিশ লিখুন</h2><label>নোটিশের শিরোনাম</label><input id="nt_ti" placeholder="যেমন: জরুরি বিজ্ঞপ্তি বা পরীক্ষার সময়সূচি"><label>নোটিশের বিস্তারিত</label><textarea id="nt_tx" placeholder="এখানে নোটিশ লিখুন..."></textarea><button class="pri" id="nt_sv">নোটিশ প্রকাশ করুন</button><br><br><h2>প্রকাশিত নোটিশ</h2>${nList.length?nList.map(x=>`<div class="row"><div class="grow"><b>${esc(x.title||"নোটিশ")}</b><small style="white-space:pre-line">${esc(x.text||"")}</small></div><button class="danger" data-nd="${esc(x.id)}">মুছুন</button></div>`).join(""):`<div class="empty">এখনো কোনো নোটিশ লেখা হয়নি।</div>`}`}[tab];
   app.innerHTML=`<div class="hd"><div class="r sp"><b style="font-size:19px">অ্যাডমিন প্যানেল</b><span><button class="ghost" id="hm">হোম</button> <button class="ghost" id="lo">লগআউট</button></span></div></div><div class="body" style="padding-bottom:30px">
-  <div class="tabs">${[["dash","ড্যাশবোর্ড"],["rq","রিকোয়েস্ট"+(wait.length?" ("+bn(wait.length)+")":"")],["up","পরীক্ষা আপলোড"],["st","শিক্ষার্থী"],["rs","ফলাফল"]].map(([k,n])=>`<button data-t="${k}" class="${tab==k?"on":""}">${n}</button>`).join("")}</div><div class="card">${t}</div></div>`;
+  <div class="tabs">${[["dash","ড্যাশবোর্ড"],["rq","রিকোয়েস্ট"+(wait.length?" ("+bn(wait.length)+")":"")],["up","পরীক্ষা আপলোড"],["nt","নোটিশ"],["st","শিক্ষার্থী"],["rs","ফলাফল"]].map(([k,n])=>`<button data-t="${k}" class="${tab==k?"on":""}">${n}</button>`).join("")}</div><div class="card">${t}</div></div>`;
   const decide=async(ids,status)=>{
     try{if(demo)DEMO.q.forEach(x=>{if(ids.includes(x.id))x.status=status});else await Promise.all(ids.map(id=>setDoc(doc(db,"requests",id),{status},{merge:true})));toast(status=="approved"?"অনুমোদন হয়েছে ✅":"বাতিল করা হয়েছে")}
     catch(err){toast("সেভ হয়নি, আবার চেষ্টা করুন")}
@@ -315,5 +335,7 @@ async function adminPanel(){
   if($("#sv"))$("#sv").onclick=async()=>{const f=$("#fi").files[0],s=$("#sb").value.trim(),c=$("#ch").value.trim(),ti=$("#ti").value.trim();
     if(demo)return toast("ডেমো মোডে আপলোড হবে না");if(!f||!s||!c||!ti)return toast("সব তথ্য দিন");const html=await f.text();if(html.length>900000)return toast("ফাইল অনেক বড়");
     const ref=await addDoc(collection(db,"exams"),{subject:s,chapter:c,title:ti,at:Date.now()});await setDoc(doc(db,"examFiles",ref.id),{html});toast("আপলোড সম্পন্ন ✅");adminPanel()};
+  document.querySelectorAll("[data-nd]").forEach(b=>b.onclick=async()=>{if(demo){DEMO.n=(DEMO.n||[]).filter(x=>x.id!=b.dataset.nd);return adminPanel()}await deleteDoc(doc(db,"notices",b.dataset.nd));toast("নোটিশ মুছে ফেলা হয়েছে");adminPanel()});
+  if($("#nt_sv"))$("#nt_sv").onclick=async()=>{const ti=$("#nt_ti").value.trim(),tx=$("#nt_tx").value.trim();if(!ti||!tx)return toast("শিরোনাম ও নোটিশ লিখুন");if(demo){DEMO.n=DEMO.n||[];DEMO.n.unshift({id:String(Date.now()),title:ti,text:tx,at:Date.now()});toast("নোটিশ প্রকাশ হয়েছে ✅");return adminPanel()}try{await addDoc(collection(db,"notices"),{title:ti,text:tx,at:Date.now()});toast("নোটিশ প্রকাশ হয়েছে ✅");adminPanel()}catch(err){toast("নোটিশ সেভ হয়নি")}};
 }
 </script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script></body></html>
