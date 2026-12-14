@@ -196,7 +196,9 @@ async function studentHome(){
   lastView="";
   app.innerHTML=`<div class="spin"></div>`;
   try{
+    const byNum=(a,b)=>{const n=s=>{const m=String(s||"").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).match(/(\d+)(?!.*\d)/);return m?+m[1]:1e9};return n(a.title)-n(b.title)||(a.at||0)-(b.at||0)||String(a.title||"").localeCompare(String(b.title||""),"bn")};
     exams=demo?DEMO.e:(await getDocs(collection(db,"exams"))).docs.map(d=>({id:d.id,...d.data()}));
+    exams.sort(byNum);
     myRes=demo?DEMO.r.filter(x=>x.uid=="a"):(await getDocs(query(collection(db,"results"),where("uid","==",user.uid)))).docs.map(d=>d.data());
   }catch(err){app.innerHTML=`<div class="body" style="padding-top:30vh"><div class="empty">তথ্য লোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।<br><br><button class="pri" id="rt">আবার চেষ্টা</button></div></div>`;$("#rt").onclick=studentHome;return}
   myRes.sort((a,b)=>b.at-a.at);
@@ -285,6 +287,8 @@ let tab="dash";
 async function adminPanel(){
   app.innerHTML=`<div class="spin"></div>`;
   const [u,e,r,q]=demo?[DEMO.u,DEMO.e,DEMO.r,DEMO.q]:await Promise.all(["users","exams","results","requests"].map(c=>getDocs(collection(db,c)).then(s=>s.docs.map(d=>({id:d.id,...d.data()}))).catch(()=>{toast("তথ্য পাওয়া যায়নি। রুলস Publish করেছেন?");return []})));
+  const byNum=(a,b)=>{const n=s=>{const m=String(s||"").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).match(/(\d+)(?!.*\d)/);return m?+m[1]:1e9};return n(a.title)-n(b.title)||(a.at||0)-(b.at||0)||String(a.title||"").localeCompare(String(b.title||""),"bn")};
+  e.sort(byNum);
   const wait=q.filter(x=>x.status=="pending"&&e.some(z=>z.id==x.examId)).sort((a,b)=>a.at-b.at);
   const per=id=>r.filter(x=>x.uid==id);
   const t={dash:`<div class="grid"><div class="stat">মোট শিক্ষার্থী<b>${bn(u.length)}</b></div><div class="stat">মোট পরীক্ষা<b>${bn(e.length)}</b></div><div class="stat">জমা পড়েছে<b>${bn(r.length)}</b></div><div class="stat">বিষয়<b>${bn(new Set(e.map(x=>x.subject)).size)}</b></div></div>`,
