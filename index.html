@@ -128,7 +128,7 @@ const DEFAULT_NOTICE=`<ol>
   <li><b style="color:#dc2626">অবশ্যই Google দিয়ে অ্যাকাউন্ট খুলে লগইন করুন</b>, যাতে পরবর্তীতে পাসওয়ার্ড ভুলে যাওয়ার ঝামেলা না হয় (এখানে পাসওয়ার্ড রিসেটের কোনো সিস্টেম নেই)। মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে অ্যাকাউন্ট না খোলার জন্য বিশেষভাবে অনুরোধ করা হচ্ছে। <b style="color:#b91c1c">তবে কেউ যদি মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে অ্যাকাউন্ট খুলতেই চান, তবে অবশ্যই নিজের ব্যবহৃত ফোন নম্বর এবং পাসওয়ার্ড নিরাপদে লিখে বা সেভ করে রাখবেন—পাসওয়ার্ড ভুলে গেলে তা রিসেট করা যাবে না।</b></li>
   <li><b>পরীক্ষা</b> ট্যাবে গিয়ে পছন্দের পরীক্ষার পাশে <b>অনুমতি চান</b> চাপুন।</li>
   <li>শিক্ষক অনুমোদন দিলে <b>শুরু</b> বাটন আসবে।</li>
-  <li>প্রতিটি পরীক্ষার ফলাফল <b>একবারই</b> জমা দেওয়া যাবে।</li>
+  <li>পুনরায় পরীক্ষা দিতে চাইলে প্রতিবার নতুন করে <b>অনুমতি চান</b> চাপতে হবে এবং শিক্ষক/অ্যাডমিন অনুমোদন দিলে শুরু করা যাবে।</li>
   <li>পরীক্ষা চলাকালে <b>বাতিল</b> চাপবেন না বা অ্যাপ বন্ধ করবেন না।</li>
   <li>ইন্টারনেট সংযোগ চালু রাখুন।</li>
   <li>নিজে পড়ে, সততার সাথে উত্তর দিন।</li></ol>`;
@@ -212,7 +212,7 @@ function watchRequests(){
 }
 async function askPermission(e){
   if(demo){DEMO.q=DEMO.q.filter(x=>!(x.uid=="a"&&x.examId==e.id));DEMO.q.push({id:e.id+"_a",uid:"a",name:user.displayName,contact:"demo",examId:e.id,title:e.title,subject:e.subject,status:"pending",at:Date.now()});myReq[e.id]="pending";return paint()}
-  try{await setDoc(doc(db,"requests",e.id+"_"+user.uid),{uid:user.uid,name:user.displayName||"",contact:(user.email||"").replace("@examtec.app",""),examId:e.id,title:e.title,subject:e.subject,status:"pending",at:Date.now()});toast("রিকোয়েস্ট পাঠানো হয়েছে")}
+  try{await setDoc(doc(db,"requests",e.id+"_"+user.uid),{uid:user.uid,name:user.displayName||"",contact:(user.email||"").replace("@examtec.app",""),examId:e.id,title:e.title,subject:e.subject,status:"pending",at:Date.now()});myReq[e.id]="pending";toast("রিকোয়েস্ট পাঠানো হয়েছে");if($(".dock"))paint()}
   catch(err){toast("রিকোয়েস্ট পাঠানো যায়নি")}
 }
 async function studentHome(){
@@ -250,7 +250,7 @@ function paint(){
   const subs=[...new Set(exams.map(e=>e.subject))];
   const isAd=user.email===ADMIN_EMAIL, name=user.displayName||"শিক্ষার্থী", first=esc([...name][0]);
   const adBtn=isAd?`<button class="pri" id="ad" style="margin-top:14px">অ্যাডমিন প্যানেল</button>`:"";
-  const resCard=r=>`<div class="c res"><div class="r sp"><div class="grow"><b style="font-size:15px;color:var(--tx)">${esc(r.title)}</b><div class="m">${esc(r.subject)}</div></div><b>${bn(r.score)}/${bn(r.total)}</b></div><div class="bar"><i style="width:${Math.min(100,r.score/r.total*100)||0}%"></i></div></div>`;
+  const resCard=r=>`<div class="c res"><div class="r sp"><div class="grow"><b style="font-size:15px;color:var(--tx)">${esc(r.title)}</b><div class="m">${esc(r.subject)}${r.attempts>1?` · ${bn(r.attempts)}তম চেষ্টা`:""}</div></div><b>${bn(r.score)}/${bn(r.total)}</b></div><div class="bar"><i style="width:${Math.min(100,r.score/r.total*100)||0}%"></i></div></div>`;
   let h="";
   if(view=="home") h=`<div class="hd" style="height:150px"><div class="r sp"><div class="grow"><div style="font-size:13px;opacity:.9">হ্যালো,</div><b style="font-size:23px">${esc(name)}</b></div><div class="avatar">${first}</div></div></div>
     <div class="c r stats"><div class="grow"><b data-n="${tot}" data-s="টি">${bn(tot)}টি</b><span class="m">পরীক্ষা</span></div><div style="width:1px;height:34px;background:#eee"></div><div class="grow"><b data-n="${avg}" data-s="%">${bn(avg)}%</b><span class="m">গড় স্কোর</span></div></div>
@@ -265,10 +265,21 @@ function paint(){
     const head=e=>selSub?e.chapter:e.subject+" · "+e.chapter;
     h=`<div class="hd"><div class="r">${selSub?`<button class="ghost" id="bk" aria-label="পেছনে">${ic("back",18)}</button>`:""}<b style="font-size:20px">${esc(selSub||"সব পরীক্ষা")}</b></div>
       <div class="chips"><button data-c="" class="${selChap?"":"on"}">সব</button>${chips.map(c=>`<button data-c="${esc(c)}" class="${selChap==c?"on":""}">${esc(c)}</button>`).join("")}</div></div>
-      <div class="body">${[...new Set(list.map(head))].map(g=>`<h2>${esc(g)}</h2>`+list.filter(e=>head(e)==g).map(e=>{const r=myRes.find(x=>x.examId==e.id),st=isAd?"approved":myReq[e.id];
-        const note=r?"সম্পন্ন":st=="approved"?"অনুমোদিত, শুরু করতে পারেন":st=="pending"?"অনুমোদনের অপেক্ষায়":st=="rejected"?"রিকোয়েস্ট বাতিল হয়েছে":"অনুমতি লাগবে";
-        const act=r?`<span class="pill">${bn(r.score)}/${bn(r.total)}</span>`:st=="approved"?`<button class="go" data-x="${esc(e.id)}" aria-label="শুরু করুন">${ic("go",18)}</button>`:st=="pending"?`<span class="wait">অপেক্ষায়</span>`:`<button class="ask" data-q="${esc(e.id)}">${st=="rejected"?"আবার চান":"অনুমতি চান"}</button>`;
-        return `<div class="c r ex ${r?"done":""}"><div class="grow"><b style="font-size:15px">${esc(e.title)}</b><div class="m">${note}</div></div>${act}</div>`}).join("")).join("")||`<div class="empty" style="margin-top:20px">এখনো কোনো পরীক্ষা নেই।</div>`}</div>`;}
+      <div class="body">${[...new Set(list.map(head))].map(g=>`<h2>${esc(g)}</h2>`+list.filter(e=>head(e)==g).map(e=>{
+        const r=myRes.find(x=>x.examId==e.id);
+        const st=isAd?"approved":myReq[e.id];
+        // প্রথমবার হলে সরাসরি শুরু করতে পারবে; আগে একবার দিয়ে থাকলে প্রতিবার অ্যাডমিন অনুমোদন লাগবে
+        const canStart=isAd || st=="approved" || (!r && st!=="pending");
+        const note=!r
+          ? (st=="approved"?"অনুমোদিত, শুরু করতে পারেন":st=="pending"?"অনুমোদনের অপেক্ষায়":st=="rejected"?"রিকোয়েস্ট বাতিল হয়েছে":"সরাসরি শুরু করতে পারেন")
+          : (st=="approved"?`সর্বশেষ স্কোর: ${bn(r.score)}/${bn(r.total)} · পুনরায় অনুমোদিত`:st=="pending"?`সর্বশেষ স্কোর: ${bn(r.score)}/${bn(r.total)} · অনুমোদনের অপেক্ষায়`:`সর্বশেষ স্কোর: ${bn(r.score)}/${bn(r.total)} · পুনরায় দিতে অনুমতি লাগবে`);
+        const act=canStart
+          ? `<div class="r" style="gap:8px">${r?`<span class="pill">${bn(r.score)}/${bn(r.total)}</span>`:""}<button class="go" data-x="${esc(e.id)}" aria-label="শুরু করুন">${ic("go",18)}</button></div>`
+          : (st=="pending"
+            ? `<div class="r" style="gap:8px">${r?`<span class="pill">${bn(r.score)}/${bn(r.total)}</span>`:""}<span class="wait">অপেক্ষায়</span></div>`
+            : `<div class="r" style="gap:8px">${r?`<span class="pill">${bn(r.score)}/${bn(r.total)}</span>`:""}<button class="ask" data-q="${esc(e.id)}">${st=="rejected"?"আবার চান":"অনুমতি চান"}</button></div>`);
+        return `<div class="c r ex ${r?"done":""}"><div class="grow"><b style="font-size:15px">${esc(e.title)}</b><div class="m">${note}</div></div>${act}</div>`;
+      }).join("")).join("")||`<div class="empty" style="margin-top:20px">এখনো কোনো পরীক্ষা নেই।</div>`}</div>`;}
   if(view=="result") h=`<div class="hd" style="text-align:center"><b style="font-size:19px">আমার ফলাফল</b><div class="ring" data-p="${avg}" style="--p:${avg}"><i data-n="${avg}" data-s="%">${bn(avg)}%</i></div><div style="font-size:13px;opacity:.9">গড় স্কোর · ${bn(tot)}টি পরীক্ষা</div></div>
     <div class="body"><h2>সাম্প্রতিক</h2>${myRes.map(resCard).join("")||`<div class="empty">পরীক্ষা দিলে ফলাফল এখানে দেখা যাবে।</div>`}</div>`;
   if(view=="me") h=`<div class="hd" style="text-align:center;padding-top:32px"><div class="avatar" style="width:78px;height:78px;font-size:30px;margin:auto">${first}</div><div style="font-size:21px;font-weight:700;margin-top:10px">${esc(name)}</div><div style="font-size:13px;opacity:.9">${esc((user.email||"").replace("@examtec.app",""))}</div></div>
@@ -288,15 +299,28 @@ function paint(){
   if($("#lo"))$("#lo").onclick=()=>{view="home";selSub=selChap=null;so()};
 }
 async function runExam(e){
-  const f=demo?{data:()=>({html:`<body style="font-family:sans-serif;padding:24px"><h2>ডেমো পরীক্ষা</h2><p>২ + ২ = ?</p><button onclick='parent.postMessage({type:"examResult",score:1,total:1},"*")'>৪ (জমা দিন)</button>`})}:await getDoc(doc(db,"examFiles",e.id)).catch(()=>null);
+  const f=demo?{data:()=>({html:`<body style="font-family:sans-serif;padding:24px"><h2>ডেমো পরীক্ষা</h2><p>২ + ২ = ?</p><button onclick='parent.postMessage({type:"examResult",score:1,total:1},"*")'>৪ (জমা দিন)</button><button onclick='parent.postMessage({type:"examResult",score:0,total:1},"*")'>৩ (কম স্কোর জমা দিন)</button></body>`})}:await getDoc(doc(db,"examFiles",e.id)).catch(()=>null);
   if(!f||!f.data())return toast("পরীক্ষা খোলা যায়নি। অনুমোদন আছে কিনা দেখুন।");
   app.innerHTML=`<div class="exam"><div class="r"><button class="ghost" id="bk">← বাতিল</button><b class="grow">${esc(e.title)}</b></div><iframe id="fr" sandbox="allow-scripts allow-forms allow-modals"></iframe></div>`;
   $("#fr").srcdoc=f.data().html;$("#bk").onclick=()=>{window.removeEventListener("message",h);studentHome()};
   const h=async ev=>{const d=ev.data;if(ev.source!==$("#fr")?.contentWindow||!d||d.type!=="examResult")return;window.removeEventListener("message",h);
     const newScore=+d.score,newTotal=+d.total,prev=myRes.find(x=>x.examId==e.id);
-    if(prev&&newScore<=prev.score){toast(`আগের স্কোর (${bn(prev.score)}/${bn(prev.total)}) বেশি ছিল, তাই সেটিই রাখা হয়েছে`);return setTimeout(studentHome,1400)}
-    if(demo){DEMO.r=DEMO.r.filter(x=>!(x.uid=="a"&&x.examId==e.id));DEMO.r.push({uid:"a",name:user.displayName||"ডেমো শিক্ষার্থী",title:e.title,subject:e.subject,chapter:e.chapter,score:newScore,total:newTotal,at:Date.now(),examId:e.id});}else try{await setDoc(doc(db,"results",e.id+"_"+user.uid),{uid:user.uid,name:user.displayName||"",contact:(user.email||"").replace("@examtec.app",""),examId:e.id,title:e.title,subject:e.subject,chapter:e.chapter,score:newScore,total:newTotal,at:Date.now()})}catch(err){toast("ফলাফল সংরক্ষণ হয়নি");return setTimeout(studentHome,2000)}
-    toast("ফলাফল সংরক্ষিত ✅");if(+d.score/+d.total>=0.8)confetti();setTimeout(studentHome,1200)};
+    const attempts=(prev?.attempts||0)+1;
+    const payload={uid:user.uid,name:user.displayName||"",contact:(user.email||"").replace("@examtec.app",""),examId:e.id,title:e.title,subject:e.subject,chapter:e.chapter,score:newScore,total:newTotal,attempts,at:Date.now()};
+    if(demo){
+      DEMO.r=DEMO.r.filter(x=>!(x.uid=="a"&&x.examId==e.id));
+      DEMO.r.push({uid:"a",...payload});
+      DEMO.q=DEMO.q.filter(x=>!(x.uid=="a"&&x.examId==e.id));
+      myReq[e.id]="none";
+    }else{
+      try{
+        await setDoc(doc(db,"results",e.id+"_"+user.uid),payload);
+        // পরবর্তী পুনরায় পরীক্ষার জন্য রিকোয়েস্ট স্ট্যাটাস রিসেট করা হলো যাতে আবার রিকোয়েস্ট ও অ্যাপ্রুভাল লাগে
+        await deleteDoc(doc(db,"requests",e.id+"_"+user.uid)).catch(()=>{});
+        myReq[e.id]="none";
+      }catch(err){toast("ফলাফল সংরক্ষণ হয়নি");return setTimeout(studentHome,2000)}
+    }
+    toast("ফলাফল আপডেট হয়েছে ✅");if(newScore/newTotal>=0.8)confetti();setTimeout(studentHome,1200)};
   window.addEventListener("message",h);
 }
 
