@@ -63,6 +63,10 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .ask{background:#fff1f2;color:var(--red);padding:8px 14px;font-size:13px;white-space:nowrap}
 .wait{color:#b45309;background:#fef3c7;border-radius:99px;padding:5px 12px;font-weight:700;font-size:13px;white-space:nowrap}
 .acts{display:flex;flex-direction:column;gap:6px;flex:none}.yes{background:#dcfce7;color:#166534;padding:6px 14px;font-size:14px}
+.ov{position:fixed;inset:0;background:#0f172a99;display:grid;place-items:center;padding:20px;z-index:15}
+.box{background:#fff;border-radius:22px;padding:22px;width:100%;max-width:400px;max-height:85vh;overflow:auto;animation:up .3s ease-out}
+.box h2{margin:8px 0 6px;text-align:center}.box ol{padding-left:20px;margin:10px 0 18px}.box li{margin-bottom:8px}
+.dl{display:block;text-align:center;background:var(--red);color:#fff;border-radius:99px;padding:14px;font-weight:700;text-decoration:none;margin-top:14px}
 </style></head><body>
 <div class="wrap" id="app"></div><div id="msg"></div>
 <script type="module">
@@ -100,6 +104,40 @@ const ic=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="no
 const subIcon=s=>/ict|আইসিটি|তথ্য/i.test(s)?"code":/ফিন|অর্থ|ব্যাংক|finance|bank/i.test(s)?"bank":/ব্যবস্থা|সংগঠন|management|organi/i.test(s)?"brief":"book";
 
 let selSub=null,selChap=null,view="home";
+/* ---------- অ্যাপ ডাউনলোড ও নিয়মাবলী পপ-আপ ---------- */
+const APK="ExamCenter.apk";
+const store={get:(s,k)=>{try{return window[s].getItem(k)}catch(e){return null}},set:(s,k)=>{try{window[s].setItem(k,"1")}catch(e){}}};
+if(document.referrer.startsWith("android-app://"))store.set("sessionStorage","inApp");
+const inApp=()=>!!store.get("sessionStorage","inApp")||matchMedia("(display-mode: standalone)").matches;
+function modal(html,onClose){
+  const m=document.createElement("div");m.className="ov";m.innerHTML=`<div class="box" role="dialog" aria-modal="true">${html}</div>`;
+  document.body.appendChild(m);
+  m.querySelectorAll("[data-close]").forEach(el=>el.addEventListener("click",()=>setTimeout(()=>{m.remove();if(onClose)onClose()},0)));
+}
+function showRules(){
+  modal(`<h2>📋 পরীক্ষার নিয়মাবলী</h2><ol>
+  <li><b>Google</b> বা <b>মোবাইল নম্বর</b> দিয়ে অ্যাকাউন্ট খুলে লগইন করুন।</li>
+  <li><b>পরীক্ষা</b> ট্যাবে গিয়ে পছন্দের পরীক্ষার পাশে <b>অনুমতি চান</b> চাপুন।</li>
+  <li>শিক্ষক অনুমোদন দিলে <b>শুরু</b> বাটন আসবে।</li>
+  <li>প্রতিটি পরীক্ষার ফলাফল <b>একবারই</b> জমা দেওয়া যাবে।</li>
+  <li>পরীক্ষা চলাকালে <b>বাতিল</b> চাপবেন না বা অ্যাপ বন্ধ করবেন না।</li>
+  <li>ইন্টারনেট সংযোগ চালু রাখুন।</li>
+  <li>নিজে পড়ে, সততার সাথে উত্তর দিন।</li></ol>
+  <button class="pri" data-close>বুঝেছি</button>`,()=>store.set("localStorage","rulesSeen"));
+}
+const rulesOnce=()=>{if(!store.get("localStorage","rulesSeen"))showRules()};
+async function welcome(){
+  const android=/Android/i.test(navigator.userAgent);
+  let has=false;
+  if(android&&!inApp()&&!store.get("sessionStorage","apkSeen")){try{has=(await fetch(APK,{method:"HEAD",cache:"no-store"})).ok}catch(e){}}
+  if(!has)return rulesOnce();
+  modal(`<div style="text-align:center"><img src="icon-192.png" alt="" width="72" height="72" style="border-radius:18px"><h2>Exam Center অ্যাপ</h2><p class="m">অ্যাপটি ইনস্টল করলে সহজে পরীক্ষা দিতে পারবেন।</p></div>
+  <a class="dl" href="${APK}" download data-close>⬇️ অ্যাপ ডাউনলোড করুন</a>
+  <p class="m" style="text-align:center">ডাউনলোড হলে ফাইলটি খুলে <b>Install</b> চাপুন। অনুমতি চাইলে চালু করে দিন।</p>
+  <button class="ghost" style="width:100%" data-close>পরে করব</button>`,()=>{store.set("sessionStorage","apkSeen");rulesOnce()});
+}
+welcome();
+
 if(ok)onAuthStateChanged(auth,u=>{user=u;render()});else render();
 window.onhashchange=render;
 
@@ -209,7 +247,7 @@ function paint(){
   if(view=="result") h=`<div class="hd" style="text-align:center"><b style="font-size:19px">আমার ফলাফল</b><div class="ring" data-p="${avg}" style="--p:${avg}"><i data-n="${avg}" data-s="%">${bn(avg)}%</i></div><div style="font-size:13px;opacity:.9">গড় স্কোর · ${bn(tot)}টি পরীক্ষা</div></div>
     <div class="body"><h2>সাম্প্রতিক</h2>${myRes.map(resCard).join("")||`<div class="empty">পরীক্ষা দিলে ফলাফল এখানে দেখা যাবে।</div>`}</div>`;
   if(view=="me") h=`<div class="hd" style="text-align:center;padding-top:32px"><div class="avatar" style="width:78px;height:78px;font-size:30px;margin:auto">${first}</div><div style="font-size:21px;font-weight:700;margin-top:10px">${esc(name)}</div><div style="font-size:13px;opacity:.9">${esc((user.email||"").replace("@examtec.app",""))}</div></div>
-    <div class="body" style="padding-top:8px">${adBtn}<button class="line" id="lo" style="margin-top:14px">লগআউট</button></div>`;
+    <div class="body" style="padding-top:8px">${adBtn}<button class="line" id="rl" style="margin-top:14px">📋 পরীক্ষার নিয়মাবলী</button><button class="line" id="lo" style="margin-top:14px">লগআউট</button></div>`;
   app.innerHTML=h+`<div class="dock">${[["home","home","হোম"],["exam","list","পরীক্ষা"],["result","chart","ফলাফল"],["me","user","প্রোফাইল"]].map(([k,i,n])=>`<button data-v="${k}" class="${view==k?"on":""}" aria-label="${n}">${ic(i,20)}${view==k?n:""}</button>`).join("")}</div>`;
   const moved=lastView!==view+selSub;lastView=view+selSub;
   app.classList.toggle("anim",moved);if(moved)countUp();
@@ -220,6 +258,7 @@ function paint(){
   all("[data-x]",el=>runExam(exams.find(e=>e.id==el.dataset.x)));
   all("[data-q]",el=>{el.disabled=true;askPermission(exams.find(e=>e.id==el.dataset.q))});
   if($("#bk"))$("#bk").onclick=()=>{view="home";selSub=selChap=null;paint()};
+  if($("#rl"))$("#rl").onclick=showRules;
   if($("#ad"))$("#ad").onclick=()=>{location.hash="admin"};
   if($("#lo"))$("#lo").onclick=()=>{view="home";selSub=selChap=null;so()};
 }
