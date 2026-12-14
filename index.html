@@ -1,1121 +1,411 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HSC ICT – মডেল টেস্ট পোর্টাল (অনুমোদনভিত্তিক রিটেক সিস্টেম)</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exam Center – অনলাইন পরীক্ষা</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#dc2626"><link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #f3f1ff;
-    --card: #ffffff;
-    --ink: #1d1650;
-    --muted: #5b5488;
-    --line: #ddd8f5;
-    --acc: #5b34e6;
-    --acc2: #c0269b;
-    --hero-grad: linear-gradient(125deg, #4f2fd6, #c0269b 55%, #e0582f);
-    --btn-grad: linear-gradient(90deg, #5b34e6, #c0269b);
-    --soft-tint: #f8f6ff;
-    --success: #166534;
-    --success-soft: #dcfce7;
-    --danger: #b91c1c;
-    --danger-soft: #fee2e2;
-    --warn: #b45309;
-    --warn-soft: #fef3c7;
-    --info: #4f2fd6;
-    --info-soft: #ede9fe;
-    --shadow: 0 12px 28px -12px rgba(29, 22, 80, 0.16);
-    color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #100c2a;
-      --card: #1d1842;
-      --ink: #f1efff;
-      --muted: #b5aedf;
-      --line: #342d66;
-      --soft-tint: #251f52;
-      --success: #86efac;
-      --success-soft: #143624;
-      --danger: #fca5a5;
-      --danger-soft: #3b1622;
-      --warn: #fcd34d;
-      --warn-soft: #3a2b10;
-      --info: #c4b5fd;
-      --info-soft: #2b225c;
-      --shadow: 0 14px 32px -12px rgba(5, 3, 20, 0.55);
-      color-scheme: dark;
+:root{--red:#dc2626;--bg:#f7f7f8;--tx:#0f172a;--mu:#64748b;--ln:#e9eaee;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'Noto Sans Bengali',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;line-height:1.45}
+.wrap{max-width:520px;margin:auto;min-height:100vh;position:relative}
+.body{padding:0 18px 110px}
+h2{font-size:16px;margin:22px 2px 10px}.m{color:var(--mu);font-size:13px}
+.r{display:flex;align-items:center;gap:12px}.sp{justify-content:space-between}.grow{flex:1;min-width:0}
+.hd{background:var(--red);color:#fff;border-radius:0 0 30px 30px;position:relative;overflow:hidden;padding:24px 22px}
+.hd:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#ffffff18;right:-50px;top:-60px;pointer-events:none}
+.hd>*{position:relative;z-index:1}
+.c{background:#fff;border-radius:18px;box-shadow:0 6px 18px -8px #7f1d1d2e}
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 6px 18px -8px #7f1d1d2e}
+.tile{width:44px;height:44px;border-radius:12px;background:#fff1f2;color:var(--red);display:grid;place-items:center;flex:none}
+.g2c{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sub{padding:16px;cursor:pointer}.sub b{display:block;margin-top:14px;overflow-wrap:anywhere}
+.sub.first{background:var(--red);color:#fff}.sub.first .tile{background:#ffffff2e;color:#fff}.sub.first .m{color:#fecaca}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:99px;padding:13px 18px;background:#fff;color:var(--tx);transition:transform .12s}
+button:active{transform:scale(.97)}
+.pri{background:var(--red);color:#fff;width:100%}
+.line{width:100%;border:1.5px solid #e5e7eb;display:flex;justify-content:center;align-items:center;gap:10px}
+.ghost{border:1.5px solid #e5e7eb}
+.hd .ghost{background:#ffffff26;border:0;color:#fff;padding:8px 14px;font-size:14px}
+.link{background:none;color:var(--red);padding:4px}
+.danger{background:#fee2e2;color:#b91c1c;padding:6px 14px;font-size:14px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mu);margin:0 4px}
+input,select{width:100%;padding:13px 18px;border:1.5px solid transparent;border-radius:99px;background:#f3f4f6;color:var(--tx);font:inherit;margin:4px 0 12px;outline:none}
+textarea{width:100%;padding:13px 16px;border:1.5px solid transparent;border-radius:18px;background:#f3f4f6;color:var(--tx);font:inherit;margin:4px 0 12px;outline:none;min-height:110px;resize:vertical}
+textarea:focus{border-color:var(--red);background:#fff}
+.nt-box{border-left:4px solid var(--red);padding:14px 16px;margin-bottom:10px}
+.nt-title{font-weight:700;font-size:15px;margin-bottom:4px}
+.nt-body{font-size:14px;color:var(--tx);white-space:pre-line}
+input:focus{border-color:var(--red);background:#fff}
+input[type=file]{border-radius:16px}
+.avatar{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
+.chips{display:flex;gap:8px;margin-top:16px;overflow-x:auto;scrollbar-width:none}
+.chips button{padding:6px 16px;font-size:13px;white-space:nowrap;background:#ffffff26;color:#fff}.chips button.on{background:#fff;color:var(--red)}
+.ex{padding:14px 16px;margin-bottom:10px;border-left:4px solid var(--red)}.ex.done{border-left-color:#10b981}
+.go{width:40px;height:40px;padding:0;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
+.pill{color:#047857;background:#ecfdf5;border-radius:99px;padding:5px 12px;font-weight:700;font-size:13px;white-space:nowrap}
+.res{padding:13px 16px;margin-bottom:10px}.res>.r>b{color:var(--red)}
+.bar{height:6px;background:#fee2e2;border-radius:9px;margin-top:8px}.bar i{display:block;height:6px;background:var(--red);border-radius:9px}
+.ring{width:126px;height:126px;border-radius:50%;margin:16px auto 8px;background:conic-gradient(#fff calc(var(--p)*1%),#ffffff38 0);display:grid;place-items:center}
+.ring i{width:104px;height:104px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:28px}
+.dock{position:fixed;left:50%;transform:translateX(-50%);width:min(484px,calc(100% - 36px));bottom:14px;background:#fff;border-radius:99px;box-shadow:0 8px 24px #00000026;display:flex;justify-content:space-between;padding:8px;z-index:5}
+.dock button{display:flex;align-items:center;gap:6px;color:#9ca3af;padding:9px 16px;font-size:13px}.dock button.on{background:var(--red);color:#fff}
+.empty{color:var(--mu);text-align:center;border:1.5px dashed #dcdfe6;border-radius:18px;padding:24px 16px}
+.stats{margin:-42px 18px 0;padding:16px 0;position:relative;z-index:2;text-align:center}.stats b{font-size:23px;color:var(--red);display:block}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:16px 0;scrollbar-width:none}
+.tabs button{white-space:nowrap;padding:9px 16px;font-size:14px;color:var(--mu)}.tabs button.on{background:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{border-radius:16px;padding:16px;background:#fff1f2;color:var(--mu);font-size:14px}.stat b{font-size:30px;display:block;color:var(--red)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--ln)}.row small{color:var(--mu);display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--ln)}th{color:var(--mu);font-size:12px}.tw{overflow-x:auto}
+.exam{position:fixed;inset:0;display:flex;flex-direction:column;background:#fff;z-index:8}.exam>.r{background:var(--red);color:#fff;padding:8px 10px}.exam>.r button{background:#ffffff26;border:0;color:#fff;padding:6px 14px;font-size:14px}.exam>.r b{text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.exam iframe{flex:1;width:100%;min-height:0;border:0;background:#fff}
+.spin{width:34px;height:34px;margin:0 auto;position:relative;top:40vh;border-radius:50%;border:3px solid #fee2e2;border-top-color:var(--red);animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.hide{display:none}#msg{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 20px;border-radius:14px;z-index:9;display:none;width:max-content;max-width:90vw}
+.anim>.hd,.anim>.body,.anim>.stats{animation:in .35s ease both}.anim>.stats{animation-delay:.06s}.anim>.body{animation-delay:.1s}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.bar i{animation:grow .7s ease both}@keyframes grow{from{width:0}}
+.confetti{position:fixed;top:-12px;width:8px;height:14px;border-radius:2px;z-index:20;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ask{background:#fff1f2;color:var(--red);padding:8px 14px;font-size:13px;white-space:nowrap}
+.wait{color:#b45309;background:#fef3c7;border-radius:99px;padding:5px 12px;font-weight:700;font-size:13px;white-space:nowrap}
+.acts{display:flex;flex-direction:column;gap:6px;flex:none}.yes{background:#dcfce7;color:#166534;padding:6px 14px;font-size:14px}
+.ov{position:fixed;inset:0;background:#0f172a99;display:grid;place-items:center;padding:20px;z-index:15}
+.box{background:#fff;border-radius:22px;padding:22px;width:100%;max-width:400px;max-height:85vh;overflow:auto;animation:up .3s ease-out}
+.box h2{margin:8px 0 6px;text-align:center}.box ol{padding-left:20px;margin:10px 0 18px}.box li{margin-bottom:8px}
+.dl{display:block;text-align:center;background:var(--red);color:#fff;border-radius:99px;padding:14px;font-weight:700;text-decoration:none;margin-top:14px}
+.sub-grp{margin-top:14px;border:1px solid var(--ln);border-radius:16px;padding:14px;background:#fafafa}
+.sub-grp-hd{font-weight:800;font-size:15px;color:var(--red);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.chap-grp{margin-top:10px;padding-left:10px;border-left:3px solid #fecaca}
+.chap-grp-hd{font-weight:700;font-size:13.5px;color:var(--tx);margin-bottom:4px}
+
+</style></head><body>
+<div class="wrap" id="app"></div><div id="msg"></div>
+<script type="module">
+/* ===== ১) এখানে আপনার Firebase কনফিগ বসান ===== */
+const firebaseConfig={apiKey:"AIzaSyAb61m2k8w0U4cFq3ylgVo2ya5tcr3_JP8",authDomain:"exam-e1c63.firebaseapp.com",projectId:"exam-e1c63",storageBucket:"exam-e1c63.firebasestorage.app",messagingSenderId:"159792857278",appId:"1:159792857278:web:e0cb7d645908446d9bdeef"};
+/* ===== ২) অ্যাডমিন ইমেইল (Firebase Auth-এ এই ইমেইলে ইউজার বানাবেন) ===== */
+const ADMIN_EMAIL="mdsanu2018@gmail.com";
+
+let ok=false,demo=false,auth,db,onAuthStateChanged,signInWithPopup,GoogleAuthProvider,signInWithEmailAndPassword,createUserWithEmailAndPassword,updateProfile,signOut,sendEmailVerification,collection,doc,getDoc,getDocs,setDoc,addDoc,deleteDoc,query,where,onSnapshot;
+try{ if(firebaseConfig.apiKey==="YOUR_API_KEY")throw 0;
+ const V="https://www.gstatic.com/firebasejs/10.12.2/";
+ const [A,B,C]=await Promise.all([import(V+"firebase-app.js"),import(V+"firebase-auth.js"),import(V+"firebase-firestore.js")]);
+ ({onAuthStateChanged,signInWithPopup,GoogleAuthProvider,signInWithEmailAndPassword,createUserWithEmailAndPassword,updateProfile,signOut,sendEmailVerification}=B);
+ ({onSnapshot}=C);
+ ({collection,doc,getDoc,getDocs,setDoc,addDoc,deleteDoc,query,where}=C);
+ const fb=A.initializeApp(firebaseConfig);auth=B.getAuth(fb);db=C.getFirestore(fb);ok=true;
+}catch(e){demo=true}
+const DEMO={e:[{id:"1",subject:"পদার্থবিজ্ঞান",chapter:"অধ্যায় ১ – গতি",title:"গতি – মডেল টেস্ট ১"},{id:"2",subject:"রসায়ন",chapter:"অধ্যায় ২ – পর্যায়বৃত্ত ধর্ম",title:"পর্যায় সারণি কুইজ"},{id:"3",subject:"গণিত",chapter:"অধ্যায় ১ – সেট",title:"সেট – অনুশীলন"}],
+u:[{id:"a",name:"রাকিব হাসান",contact:"01712345678"},{id:"b",name:"সুমাইয়া আক্তার",contact:"s@gmail.com"}],
+q:[],
+r:[{uid:"a",name:"রাকিব হাসান",title:"গতি – মডেল টেস্ট ১",subject:"পদার্থবিজ্ঞান",score:8,total:10,at:2,examId:"1"},{uid:"b",name:"সুমাইয়া আক্তার",title:"সেট – অনুশীলন",subject:"গণিত",score:9,total:10,at:1,examId:"3"}]};
+const so=()=>{stopWatch();history.replaceState(null,"",location.pathname);if(demo){user=null;render()}else signOut(auth)};
+const $=s=>document.querySelector(s),app=$("#app");
+const toast=t=>{const m=$("#msg");m.textContent=t;m.style.display="block";setTimeout(()=>m.style.display="none",3000)};
+const COL=["#dc2626,#f97316","#4f46e5,#06b6d4","#9333ea,#ec4899","#059669,#84cc16","#0ea5e9,#6366f1","#e11d48,#f59e0b"];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const isAdminPage=()=>location.hash==="#admin";
+let user=null,mode="login",exams=[],myRes=[];
+const fakeMail=p=>p+"@examtec.app";
+const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+
+/* ---------- আইকন ---------- */
+const IC={home:'M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10',list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',chart:'M5 20V11M12 20V4M19 20v-6',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6',code:'M8 7l-5 5 5 5M16 7l5 5-5 5',book:'M4 5a2 2 0 012-2h14v16H6a2 2 0 00-2 2zM4 19V5',bank:'M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18',brief:'M4 8h16v12H4zM9 8V5h6v3M4 13h16',go:'M9 5l7 7-7 7',back:'M15 5l-7 7 7 7',cap:'M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6'};
+const ic=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="${IC[n]}"/></svg>`;
+const subIcon=s=>/ict|আইসিটি|তথ্য/i.test(s)?"code":/ফিন|অর্থ|ব্যাংক|finance|bank/i.test(s)?"bank":/ব্যবস্থা|সংগঠন|management|organi/i.test(s)?"brief":"book";
+
+let selSub=null,selChap=null,view="home";
+/* ---------- অ্যাপ ডাউনলোড ও নিয়মাবলী পপ-আপ ---------- */
+const APK="ExamCenter.apk";
+const store={get:(s,k)=>{try{return window[s].getItem(k)}catch(e){return null}},set:(s,k)=>{try{window[s].setItem(k,"1")}catch(e){}}};
+if(document.referrer.startsWith("android-app://"))store.set("sessionStorage","inApp");
+const inApp=()=>!!store.get("sessionStorage","inApp")||matchMedia("(display-mode: standalone)").matches;
+function modal(html,onClose){
+  const m=document.createElement("div");m.className="ov";m.innerHTML=`<div class="box" role="dialog" aria-modal="true">${html}</div>`;
+  document.body.appendChild(m);
+  m.querySelectorAll("[data-close]").forEach(el=>el.addEventListener("click",()=>setTimeout(()=>{m.remove();if(onClose)onClose()},0)));
+}
+const DEFAULT_NOTICE=`<ol>
+  <li><b style="color:#dc2626">অবশ্যই Google দিয়ে অ্যাকাউন্ট খুলে লগইন করুন</b>, যাতে পরবর্তীতে পাসওয়ার্ড ভুলে যাওয়ার ঝামেলা না হয় (এখানে পাসওয়ার্ড রিসেটের কোনো সিস্টেম নেই)। মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে অ্যাকাউন্ট না খোলার জন্য বিশেষভাবে অনুরোধ করা হচ্ছে। <b style="color:#b91c1c">তবে কেউ যদি মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে অ্যাকাউন্ট খুলতেই চান, তবে অবশ্যই নিজের ব্যবহৃত ফোন নম্বর এবং পাসওয়ার্ড নিরাপদে লিখে বা সেভ করে রাখবেন—পাসওয়ার্ড ভুলে গেলে তা রিসেট করা যাবে না।</b></li>
+  <li><b>পরীক্ষা</b> ট্যাবে গিয়ে পছন্দের পরীক্ষার পাশে <b>অনুমতি চান</b> চাপুন।</li>
+  <li>শিক্ষক অনুমোদন দিলে <b>শুরু</b> বাটন আসবে।</li>
+  <li>পুনরায় পরীক্ষা দিতে চাইলে প্রতিবার নতুন করে <b>অনুমতি চান</b> চাপতে হবে এবং শিক্ষক/অ্যাডমিন অনুমোদন দিলে শুরু করা যাবে।</li>
+  <li>পরীক্ষা চলাকালে <b>বাতিল</b> চাপবেন না বা অ্যাপ বন্ধ করবেন না।</li>
+  <li>ইন্টারনেট সংযোগ চালু রাখুন।</li>
+  <li>নিজে পড়ে, সততার সাথে উত্তর দিন।</li></ol>`;
+let notices=[];
+async function loadNotices(){
+  if(demo){notices=[...(DEMO.n||[])];return notices}
+  try{const s=await getDocs(collection(db,"notices"));notices=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0))}
+  catch(e){notices=[]}
+  return notices;
+}
+function renderNoticeItems(list){
+  if(!list||!list.length)return DEFAULT_NOTICE;
+  return list.map(x=>`<div class="nt-box" style="background:#f9fafb;border-radius:14px;margin-bottom:10px"><div class="nt-title">${esc(x.title||"নোটিশ")}</div><div class="nt-body">${esc(x.text||"")}</div></div>`).join("");
+}
+async function showRules(){
+  await loadNotices();
+  modal(`<h2>📋 নোটিশ ও নিয়মাবলী</h2>${renderNoticeItems(notices)}
+  <button class="pri" data-close style="margin-top:8px">বুঝেছি</button>`,()=>store.set("localStorage","rulesSeen"));
+}
+const rulesOnce=()=>{if(!store.get("localStorage","rulesSeen"))showRules()};
+async function welcome(){
+  const android=/Android/i.test(navigator.userAgent);
+  let has=false;
+  if(android&&!inApp()&&!store.get("sessionStorage","apkSeen")){try{has=(await fetch(APK,{method:"HEAD",cache:"no-store"})).ok}catch(e){}}
+  if(!has)return rulesOnce();
+  modal(`<div style="text-align:center"><img src="icon-192.png" alt="" width="72" height="72" style="border-radius:18px"><h2>Exam Center অ্যাপ</h2><p class="m">অ্যাপটি ইনস্টল করলে সহজে পরীক্ষা দিতে পারবেন।</p></div>
+  <a class="dl" href="${APK}" download data-close>⬇️ অ্যাপ ডাউনলোড করুন</a>
+  <p class="m" style="text-align:center">ডাউনলোড হলে ফাইলটি খুলে <b>Install</b> চাপুন। অনুমতি চাইলে চালু করে দিন।</p>
+  <button class="ghost" style="width:100%" data-close>পরে করব</button>`,()=>{store.set("sessionStorage","apkSeen");rulesOnce()});
+}
+welcome();
+
+if(ok)onAuthStateChanged(auth,u=>{user=u;render()});else render();
+window.onhashchange=render;
+
+function render(){
+  if(isAdminPage()){ if(!user||user.email!==ADMIN_EMAIL||(!demo&&!user.emailVerified)) return adminLogin(); return adminPanel(); }
+  if(!user) return studentAuth(); studentHome();
+}
+
+/* ---------- ছাত্র লগইন ---------- */
+function studentAuth(){
+  const reg=mode=="reg";
+  app.innerHTML=`<div class="hd" style="height:270px;text-align:center;padding-top:42px"><div class="tile" style="width:80px;height:80px;border-radius:26px;background:#fff;margin:auto">${ic("cap",44)}</div><div style="font-size:27px;font-weight:700;margin-top:12px">Exam Center</div><div style="font-size:13px;opacity:.9">প্রস্তুতি যাচাই করুন প্রতিদিন</div></div>
+  <div class="c" style="margin:-30px 22px 0;padding:22px;position:relative;z-index:2">
+  ${reg?`<input id="nm" placeholder="আপনার পুরো নাম">`:""}
+  <input id="ph" type="tel" maxlength="11" placeholder="মোবাইল নম্বর (১১ ডিজিট)">
+  <input id="pw" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)">
+  <button class="pri" id="go">${reg?"অ্যাকাউন্ট খুলুন":"লগইন করুন"}</button>
+  <div class="m" style="text-align:center;margin:12px">অথবা</div>
+  <button class="line" id="g"><b style="color:#4285f4">G</b> Google দিয়ে প্রবেশ</button></div>
+  <div class="m" style="text-align:center;padding:20px">${reg?"অ্যাকাউন্ট আছে?":"নতুন শিক্ষার্থী?"} <button class="link" id="tg">${reg?"লগইন করুন":"অ্যাকাউন্ট খুলুন"}</button>
+  ${demo?`<br><button class="ghost" id="d1">ডেমো শিক্ষার্থী</button> <button class="ghost" id="d2">ডেমো অ্যাডমিন</button>`:""}</div>`;
+  if(demo){$("#d1").onclick=()=>{user={displayName:"ডেমো শিক্ষার্থী",uid:"a",email:"demo"};render()};$("#d2").onclick=()=>{user={email:ADMIN_EMAIL};location.hash="admin"}}
+  $("#tg").onclick=()=>{mode=reg?"login":"reg";studentAuth()};
+  $("#g").onclick=async()=>{try{const r=await signInWithPopup(auth,new GoogleAuthProvider());
+    await setDoc(doc(db,"users",r.user.uid),{name:r.user.displayName,contact:r.user.email,lastLogin:Date.now()},{merge:true})}catch(e){toast("Google লগইন ব্যর্থ")}};
+  $("#go").onclick=async()=>{const ph=$("#ph").value.trim(),pw=$("#pw").value;
+    if(!/^01\d{9}$/.test(ph))return toast("সঠিক ১১ ডিজিটের নম্বর দিন");
+    try{ if(reg){const nm=$("#nm").value.trim();if(!nm)return toast("নাম দিন");
+        const r=await createUserWithEmailAndPassword(auth,fakeMail(ph),pw);await updateProfile(r.user,{displayName:nm});
+        await setDoc(doc(db,"users",r.user.uid),{name:nm,contact:ph,lastLogin:Date.now()});render();}
+      else await signInWithEmailAndPassword(auth,fakeMail(ph),pw);
+    }catch(e){toast("ব্যর্থ: নম্বর/পাসওয়ার্ড যাচাই করুন")}};
+}
+
+/* ---------- ছাত্র হোম ---------- */
+let myReq={},unsub=null,unsubUid="";
+function stopWatch(){if(unsub)unsub();unsub=null;unsubUid="";myReq={}}
+function watchRequests(){
+  if(demo){myReq=Object.fromEntries(DEMO.q.filter(x=>x.uid=="a").map(x=>[x.examId,x.status]));return}
+  if(unsubUid===user.uid)return;
+  stopWatch();unsubUid=user.uid;
+  unsub=onSnapshot(query(collection(db,"requests"),where("uid","==",user.uid)),snap=>{
+    const next=Object.fromEntries(snap.docs.map(d=>[d.data().examId,d.data().status]));
+    const got=Object.keys(next).some(k=>next[k]=="approved"&&myReq[k]=="pending");
+    myReq=next;
+    if(got)toast("অনুমোদন পেয়েছেন ✅");
+    if($(".dock"))paint();
+  },()=>{unsubUid="";toast("রিকোয়েস্টের তথ্য পাওয়া যায়নি")});
+}
+async function askPermission(e){
+  if(demo){DEMO.q=DEMO.q.filter(x=>!(x.uid=="a"&&x.examId==e.id));DEMO.q.push({id:e.id+"_a",uid:"a",name:user.displayName,contact:"demo",examId:e.id,title:e.title,subject:e.subject,status:"pending",at:Date.now()});myReq[e.id]="pending";return paint()}
+  try{await setDoc(doc(db,"requests",e.id+"_"+user.uid),{uid:user.uid,name:user.displayName||"",contact:(user.email||"").replace("@examtec.app",""),examId:e.id,title:e.title,subject:e.subject,status:"pending",at:Date.now()});myReq[e.id]="pending";toast("রিকোয়েস্ট পাঠানো হয়েছে");if($(".dock"))paint()}
+  catch(err){toast("রিকোয়েস্ট পাঠানো যায়নি")}
+}
+async function studentHome(){
+  lastView="";
+  app.innerHTML=`<div class="spin"></div>`;
+  try{
+    const byNum=(a,b)=>{const n=s=>{const m=String(s||"").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).match(/(\d+)(?!.*\d)/);return m?+m[1]:1e9};return n(a.title)-n(b.title)||(a.at||0)-(b.at||0)||String(a.title||"").localeCompare(String(b.title||""),"bn")};
+    exams=demo?DEMO.e:(await getDocs(collection(db,"exams"))).docs.map(d=>({id:d.id,...d.data()}));
+    exams.sort(byNum);
+    myRes=demo?DEMO.r.filter(x=>x.uid=="a"):(await getDocs(query(collection(db,"results"),where("uid","==",user.uid)))).docs.map(d=>d.data());
+  }catch(err){app.innerHTML=`<div class="body" style="padding-top:30vh"><div class="empty">তথ্য লোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।<br><br><button class="pri" id="rt">আবার চেষ্টা</button></div></div>`;$("#rt").onclick=studentHome;return}
+  myRes.sort((a,b)=>b.at-a.at);
+  watchRequests();
+  paint();
+}
+let lastView="";
+const calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+function countUp(){
+  const els=[...document.querySelectorAll("[data-n]")],ring=$(".ring");if(!els.length)return;
+  const t0=performance.now(),step=t=>{const k=calm()?1:Math.max(0,Math.min(1,(t-t0)/800)),e=1-Math.pow(1-k,3);
+    els.forEach(el=>el.textContent=bn(Math.round(el.dataset.n*e))+el.dataset.s);
+    if(ring)ring.style.setProperty("--p",ring.dataset.p*e);
+    if(k<1)requestAnimationFrame(step)};
+  step(t0);
+}
+function confetti(){
+  if(calm())return;
+  const C=["#dc2626","#f59e0b","#10b981","#3b82f6","#ec4899"];
+  for(let i=0;i<70;i++){const p=document.createElement("i");p.className="confetti";p.style.left=Math.random()*100+"vw";p.style.background=C[i%5];document.body.appendChild(p);
+    p.animate([{transform:"translate(0,0) rotate(0)"},{transform:`translate(${Math.random()*120-60}px,105vh) rotate(${Math.random()*720}deg)`}],{duration:1600+Math.random()*1400,delay:Math.random()*400,easing:"cubic-bezier(.3,.6,.7,1)",fill:"both"}).onfinish=()=>p.remove();}
+}
+function paint(){
+  if(!user||isAdminPage())return;
+  const tot=myRes.length,avg=tot?Math.round(myRes.reduce((a,r)=>a+r.score/r.total*100,0)/tot):0;
+  const subs=[...new Set(exams.map(e=>e.subject))];
+  const isAd=user.email===ADMIN_EMAIL, name=user.displayName||"শিক্ষার্থী", first=esc([...name][0]);
+  const adBtn=isAd?`<button class="pri" id="ad" style="margin-top:14px">অ্যাডমিন প্যানেল</button>`:"";
+  const resCard=r=>`<div class="c res"><div class="r sp"><div class="grow"><b style="font-size:15px;color:var(--tx)">${esc(r.title)}</b><div class="m">${esc(r.subject)}${r.attempts>1?` · ${bn(r.attempts)}তম চেষ্টা`:""}</div></div><b>${bn(r.score)}/${bn(r.total)}</b></div><div class="bar"><i style="width:${Math.min(100,r.score/r.total*100)||0}%"></i></div></div>`;
+  let h="";
+  if(view=="home") h=`<div class="hd" style="height:150px"><div class="r sp"><div class="grow"><div style="font-size:13px;opacity:.9">হ্যালো,</div><b style="font-size:23px">${esc(name)}</b></div><div class="avatar">${first}</div></div></div>
+    <div class="c r stats"><div class="grow"><b data-n="${tot}" data-s="টি">${bn(tot)}টি</b><span class="m">পরীক্ষা</span></div><div style="width:1px;height:34px;background:#eee"></div><div class="grow"><b data-n="${avg}" data-s="%">${bn(avg)}%</b><span class="m">গড় স্কোর</span></div></div>
+    <div class="body">${adBtn}<h2>বিষয় বাছাই করুন</h2>${subs.length?`<div class="g2c">${subs.map((s,i)=>`<div class="c sub ${i?"":"first"}" data-s="${esc(s)}"><div class="tile">${ic(subIcon(s))}</div><b>${esc(s)}</b><div class="m">${bn(exams.filter(e=>e.subject==s).length)}টি পরীক্ষা</div></div>`).join("")}</div>`:`<div class="empty">এখনো কোনো পরীক্ষা নেই।</div>`}</div>`;
+  if(view=="exam"){
+    if(selSub&&!subs.includes(selSub))selSub=null;
+    const pool=selSub?exams.filter(e=>e.subject==selSub):exams;
+    const key=e=>selSub?e.chapter:e.subject;
+    const chips=[...new Set(pool.map(key))];
+    if(selChap&&!chips.includes(selChap))selChap=null;
+    const list=selChap?pool.filter(e=>key(e)==selChap):pool;
+    const head=e=>selSub?e.chapter:e.subject+" · "+e.chapter;
+    h=`<div class="hd"><div class="r">${selSub?`<button class="ghost" id="bk" aria-label="পেছনে">${ic("back",18)}</button>`:""}<b style="font-size:20px">${esc(selSub||"সব পরীক্ষা")}</b></div>
+      <div class="chips"><button data-c="" class="${selChap?"":"on"}">সব</button>${chips.map(c=>`<button data-c="${esc(c)}" class="${selChap==c?"on":""}">${esc(c)}</button>`).join("")}</div></div>
+      <div class="body">${[...new Set(list.map(head))].map(g=>`<h2>${esc(g)}</h2>`+list.filter(e=>head(e)==g).map(e=>{
+        const r=myRes.find(x=>x.examId==e.id);
+        const st=isAd?"approved":myReq[e.id];
+        // প্রথমবার হলে সরাসরি শুরু করতে পারবে; আগে একবার দিয়ে থাকলে প্রতিবার অ্যাডমিন অনুমোদন লাগবে
+        const canStart=isAd || st=="approved" || (!r && st!=="pending");
+        const note=!r
+          ? (st=="approved"?"অনুমোদিত, শুরু করতে পারেন":st=="pending"?"অনুমোদনের অপেক্ষায়":st=="rejected"?"রিকোয়েস্ট বাতিল হয়েছে":"সরাসরি শুরু করতে পারেন")
+          : (st=="approved"?`সর্বশেষ স্কোর: ${bn(r.score)}/${bn(r.total)} · পুনরায় অনুমোদিত`:st=="pending"?`সর্বশেষ স্কোর: ${bn(r.score)}/${bn(r.total)} · অনুমোদনের অপেক্ষায়`:`সর্বশেষ স্কোর: ${bn(r.score)}/${bn(r.total)} · পুনরায় দিতে অনুমতি লাগবে`);
+        const act=canStart
+          ? `<div class="r" style="gap:8px">${r?`<span class="pill">${bn(r.score)}/${bn(r.total)}</span>`:""}<button class="go" data-x="${esc(e.id)}" aria-label="শুরু করুন">${ic("go",18)}</button></div>`
+          : (st=="pending"
+            ? `<div class="r" style="gap:8px">${r?`<span class="pill">${bn(r.score)}/${bn(r.total)}</span>`:""}<span class="wait">অপেক্ষায়</span></div>`
+            : `<div class="r" style="gap:8px">${r?`<span class="pill">${bn(r.score)}/${bn(r.total)}</span>`:""}<button class="ask" data-q="${esc(e.id)}">${st=="rejected"?"আবার চান":"অনুমতি চান"}</button></div>`);
+        return `<div class="c r ex ${r?"done":""}"><div class="grow"><b style="font-size:15px">${esc(e.title)}</b><div class="m">${note}</div></div>${act}</div>`;
+      }).join("")).join("")||`<div class="empty" style="margin-top:20px">এখনো কোনো পরীক্ষা নেই।</div>`}</div>`;}
+  if(view=="result") h=`<div class="hd" style="text-align:center"><b style="font-size:19px">আমার ফলাফল</b><div class="ring" data-p="${avg}" style="--p:${avg}"><i data-n="${avg}" data-s="%">${bn(avg)}%</i></div><div style="font-size:13px;opacity:.9">গড় স্কোর · ${bn(tot)}টি পরীক্ষা</div></div>
+    <div class="body"><h2>সাম্প্রতিক</h2>${myRes.map(resCard).join("")||`<div class="empty">পরীক্ষা দিলে ফলাফল এখানে দেখা যাবে।</div>`}</div>`;
+  if(view=="me") h=`<div class="hd" style="text-align:center;padding-top:32px"><div class="avatar" style="width:78px;height:78px;font-size:30px;margin:auto">${first}</div><div style="font-size:21px;font-weight:700;margin-top:10px">${esc(name)}</div><div style="font-size:13px;opacity:.9">${esc((user.email||"").replace("@examtec.app",""))}</div></div>
+    <div class="body" style="padding-top:8px">${adBtn}<button class="line" id="rl" style="margin-top:14px">📋 নোটিশ ও নিয়মাবলী</button><button class="line" id="lo" style="margin-top:14px">লগআউট</button></div>`;
+  app.innerHTML=h+`<div class="dock">${[["home","home","হোম"],["exam","list","পরীক্ষা"],["result","chart","ফলাফল"],["me","user","প্রোফাইল"]].map(([k,i,n])=>`<button data-v="${k}" class="${view==k?"on":""}" aria-label="${n}">${ic(i,20)}${view==k?n:""}</button>`).join("")}</div>`;
+  const moved=lastView!==view+selSub;lastView=view+selSub;
+  app.classList.toggle("anim",moved);if(moved)countUp();
+  const all=(q,f)=>document.querySelectorAll(q).forEach(el=>el.onclick=()=>f(el));
+  all("[data-v]",el=>{view=el.dataset.v;selSub=selChap=null;paint();scrollTo(0,0)});
+  all("[data-s]",el=>{view="exam";selSub=el.dataset.s;selChap=null;paint();scrollTo(0,0)});
+  all("[data-c]",el=>{selChap=el.dataset.c||null;paint()});
+  all("[data-x]",el=>runExam(exams.find(e=>e.id==el.dataset.x)));
+  all("[data-q]",el=>{el.disabled=true;askPermission(exams.find(e=>e.id==el.dataset.q))});
+  if($("#bk"))$("#bk").onclick=()=>{view="home";selSub=selChap=null;paint()};
+  if($("#rl"))$("#rl").onclick=showRules;
+  if($("#ad"))$("#ad").onclick=()=>{location.hash="admin"};
+  if($("#lo"))$("#lo").onclick=()=>{view="home";selSub=selChap=null;so()};
+}
+async function runExam(e){
+  const f=demo?{data:()=>({html:`<body style="font-family:sans-serif;padding:24px"><h2>ডেমো পরীক্ষা</h2><p>২ + ২ = ?</p><button onclick='parent.postMessage({type:"examResult",score:1,total:1},"*")'>৪ (জমা দিন)</button><button onclick='parent.postMessage({type:"examResult",score:0,total:1},"*")'>৩ (কম স্কোর জমা দিন)</button></body>`})}:await getDoc(doc(db,"examFiles",e.id)).catch(()=>null);
+  if(!f||!f.data())return toast("পরীক্ষা খোলা যায়নি। অনুমোদন আছে কিনা দেখুন।");
+  app.innerHTML=`<div class="exam"><div class="r"><button class="ghost" id="bk">← বাতিল</button><b class="grow">${esc(e.title)}</b></div><iframe id="fr" sandbox="allow-scripts allow-forms allow-modals"></iframe></div>`;
+  $("#fr").srcdoc=f.data().html;$("#bk").onclick=()=>{window.removeEventListener("message",h);studentHome()};
+  const h=async ev=>{const d=ev.data;if(ev.source!==$("#fr")?.contentWindow||!d||d.type!=="examResult")return;window.removeEventListener("message",h);
+    const newScore=+d.score,newTotal=+d.total,prev=myRes.find(x=>x.examId==e.id);
+    const attempts=(prev?.attempts||0)+1;
+    const payload={uid:user.uid,name:user.displayName||"",contact:(user.email||"").replace("@examtec.app",""),examId:e.id,title:e.title,subject:e.subject,chapter:e.chapter,score:newScore,total:newTotal,attempts,at:Date.now()};
+    if(demo){
+      DEMO.r=DEMO.r.filter(x=>!(x.uid=="a"&&x.examId==e.id));
+      DEMO.r.push({uid:"a",...payload});
+      DEMO.q=DEMO.q.filter(x=>!(x.uid=="a"&&x.examId==e.id));
+      myReq[e.id]="none";
+    }else{
+      try{
+        await setDoc(doc(db,"results",e.id+"_"+user.uid),payload);
+        // পরবর্তী পুনরায় পরীক্ষার জন্য রিকোয়েস্ট স্ট্যাটাস রিসেট করা হলো যাতে আবার রিকোয়েস্ট ও অ্যাপ্রুভাল লাগে
+        await deleteDoc(doc(db,"requests",e.id+"_"+user.uid)).catch(()=>{});
+        myReq[e.id]="none";
+      }catch(err){toast("ফলাফল সংরক্ষণ হয়নি");return setTimeout(studentHome,2000)}
     }
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Hind Siliguri', sans-serif;
-    font-size: 16px;
-    background: var(--bg);
-    color: var(--ink);
-    line-height: 1.65;
-    padding-bottom: 60px;
-  }
-  h1, h2, h3 {
-    font-family: 'Baloo Da 2', sans-serif;
-    line-height: 1.35;
-  }
-
-  .header {
-    background: var(--card);
-    border-bottom: 1px solid var(--line);
-    position: sticky;
-    top: 0;
-    z-index: 60;
-  }
-  .header-inner {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 12px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .brand-wrap {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .brand-pill {
-    background: var(--info-soft);
-    color: var(--info);
-    border: 1px solid var(--line);
-    font-weight: 800;
-    font-size: 13px;
-    padding: 4px 12px;
-    border-radius: 999px;
-  }
-  .brand-title {
-    font-family: 'Baloo Da 2', sans-serif;
-    font-size: 17px;
-    font-weight: 800;
-  }
-  .header-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .btn {
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 9px 15px;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--card);
-    color: var(--ink);
-    transition: 0.15s ease;
-  }
-  .btn:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-  }
-  .btn-primary {
-    background: var(--btn-grad);
-    color: #fff;
-    border: 0;
-  }
-  .btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
-  .btn-dark {
-    background: var(--acc);
-    color: #fff;
-    border: 0;
-  }
-  .btn-dark:hover:not(:disabled) { background: #4923cf; }
-  .btn-outline {
-    background: var(--card);
-    color: var(--ink);
-    border: 1px solid var(--line);
-  }
-  .btn-outline:hover:not(:disabled) { background: var(--soft-tint); }
-  .btn-success {
-    background: #15803d;
-    color: #fff;
-    border: 0;
-  }
-  .btn-success:hover:not(:disabled) { background: #166534; }
-  .btn-warn {
-    background: var(--warn-soft);
-    color: var(--warn);
-    border: 1px solid var(--line);
-  }
-  .btn-danger-soft {
-    background: var(--danger-soft);
-    color: var(--danger);
-    border: 1px solid var(--line);
-  }
-
-  .container {
-    max-width: 1040px;
-    margin: 22px auto 0;
-    padding: 0 16px;
-  }
-  .banner {
-    background: var(--hero-grad);
-    color: #fff;
-    border-radius: 26px;
-    padding: 24px;
-    box-shadow: var(--shadow);
-    margin-bottom: 20px;
-  }
-  .banner h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
-  .banner p { font-size: 14.5px; opacity: 0.96; max-width: 800px; }
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-    margin-bottom: 22px;
-  }
-  @media (max-width: 760px) {
-    .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  .stat-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 16px;
-    box-shadow: 0 6px 18px -10px rgba(29, 22, 80, 0.12);
-  }
-  .stat-card b {
-    font-family: 'Baloo Da 2', sans-serif;
-    font-size: 24px;
-    font-weight: 800;
-    display: block;
-    color: var(--ink);
-  }
-  .stat-card span {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--muted);
-  }
-
-  /* Teacher Approval Drawer/Panel */
-  .teacher-panel {
-    display: none;
-    background: var(--card);
-    border: 2px solid var(--acc);
-    border-radius: 22px;
-    padding: 20px;
-    margin-bottom: 24px;
-    box-shadow: var(--shadow);
-  }
-  .teacher-panel.show { display: block; }
-  .teacher-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 16px;
-  }
-  .req-list {
-    display: grid;
-    gap: 12px;
-  }
-  .req-item {
-    border: 1px solid var(--line);
-    background: var(--soft-tint);
-    border-radius: 18px;
-    padding: 14px 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .req-meta {
-    font-size: 14px;
-  }
-  .req-meta b { font-size: 15.5px; display: block; }
-  .req-actions {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  /* Exam Cards Grid */
-  .exams-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
-    gap: 16px;
-    margin-bottom: 24px;
-  }
-  .exam-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    padding: 20px;
-    box-shadow: var(--shadow);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 14px;
-  }
-  .card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .tag {
-    font-size: 12.5px;
-    font-weight: 700;
-    padding: 3px 11px;
-    border-radius: 99px;
-    display: inline-block;
-  }
-  .tag-new { background: var(--info-soft); color: var(--info); }
-  .tag-done { background: var(--success-soft); color: var(--success); }
-  .tag-pending { background: var(--warn-soft); color: var(--warn); }
-  .tag-approved { background: var(--info-soft); color: var(--acc2); border: 1px solid var(--line); }
-  .tag-rejected { background: var(--danger-soft); color: var(--danger); }
-
-  .exam-card h2 {
-    font-size: 19px;
-    font-weight: 800;
-    margin-top: 6px;
-  }
-  .exam-desc {
-    font-size: 13.5px;
-    color: var(--muted);
-    margin-top: 4px;
-  }
-  .score-box {
-    background: var(--soft-tint);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 12px;
-    font-size: 13.5px;
-  }
-  .score-line {
-    display: flex;
-    justify-content: space-between;
-    font-weight: 700;
-  }
-  .card-btns {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  /* Active Exam Runner View */
-  .runner-wrap {
-    display: none;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 24px;
-    padding: 20px;
-    box-shadow: var(--shadow);
-    margin-bottom: 24px;
-  }
-  .runner-wrap.show { display: block; }
-  .runner-topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 18px;
-  }
-  .timer-badge {
-    background: var(--btn-grad);
-    color: #fff;
-    padding: 7px 14px;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 14px;
-  }
-  .timer-badge.warn {
-    background: #b91c1c;
-  }
-  .runner-result {
-    display: none;
-    border: 2px solid var(--acc);
-    background: var(--soft-tint);
-    border-radius: 20px;
-    padding: 20px;
-    margin-bottom: 20px;
-  }
-  .runner-result.show { display: block; }
-  .r-score {
-    font-family: 'Baloo Da 2', sans-serif;
-    font-size: 32px;
-    font-weight: 800;
-    color: var(--acc2);
-    text-align: center;
-  }
-  .r-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    margin: 14px 0;
-  }
-  @media (max-width: 560px) {
-    .r-grid { grid-template-columns: 1fr; }
-  }
-  .r-box {
-    border-radius: 14px;
-    padding: 12px;
-    text-align: center;
-    font-weight: 700;
-  }
-  .r-box.ok { background: var(--success-soft); color: var(--success); }
-  .r-box.bad { background: var(--danger-soft); color: var(--danger); }
-  .r-box.skp { background: var(--warn-soft); color: var(--warn); }
-
-  .passage {
-    background: var(--soft-tint);
-    border: 1px solid var(--line);
-    border-left: 4px solid var(--acc2);
-    border-radius: 14px;
-    padding: 12px 14px;
-    margin-bottom: 14px;
-    font-weight: 600;
-    font-size: 14px;
-  }
-  .q-item {
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 16px;
-    margin-bottom: 14px;
-    background: var(--card);
-  }
-  .q-stem {
-    font-size: 15.5px;
-    font-weight: 700;
-    margin-bottom: 12px;
-  }
-  .opts {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  @media (max-width: 560px) {
-    .opts { grid-template-columns: 1fr; }
-  }
-  .opt {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 12px;
-    border-radius: 14px;
-    border: 1px solid var(--line);
-    background: var(--soft-tint);
-    color: var(--ink);
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    text-align: left;
-    cursor: pointer;
-  }
-  .opt:hover:not(:disabled) { border-color: var(--acc); background: var(--info-soft); }
-  .opt.sel { border-color: var(--acc); background: var(--btn-grad); color: #fff; }
-  .opt.ok { border-color: #16a34a !important; background: var(--success-soft) !important; color: var(--success) !important; }
-  .opt.bad { border-color: #dc2626 !important; background: var(--danger-soft) !important; color: var(--danger) !important; }
-  .exp {
-    margin-top: 10px;
-    padding: 10px 12px;
-    border-radius: 12px;
-    background: var(--soft-tint);
-    border-left: 4px solid var(--acc);
-    font-size: 13.5px;
-  }
-
-  /* Request Modal */
-  .modal-backdrop {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(16, 12, 42, 0.62);
-    z-index: 100;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-  }
-  .modal-backdrop.show { display: flex; }
-  .modal-card {
-    background: var(--card);
-    color: var(--ink);
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    max-width: 460px;
-    width: 100%;
-    padding: 22px;
-    box-shadow: var(--shadow);
-  }
-  .modal-card h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
-  .modal-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
-  .input-field {
-    width: 100%;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 10px 14px;
-    font-family: inherit;
-    font-size: 14px;
-    background: var(--card);
-    color: var(--ink);
-    margin-bottom: 14px;
-  }
-  .toast {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background: var(--ink);
-    color: var(--bg);
-    padding: 11px 18px;
-    border-radius: 14px;
-    font-size: 14px;
-    font-weight: 600;
-    box-shadow: var(--shadow);
-    z-index: 120;
-    display: none;
-  }
-  .toast.show { display: block; }
-</style>
-</head>
-<body>
-
-<div class="header">
-  <div class="header-inner">
-    <div class="brand-wrap">
-      <span class="brand-pill">HSC ICT PORTAL</span>
-      <span class="brand-title">মডেল টেস্ট হাব (অনুমোদনভিত্তিক রিটেক)</span>
-    </div>
-    <div class="header-actions">
-      <button type="button" class="btn btn-outline" id="homeBtn" onclick="showPortalHome()">🏠 সব মডেল টেস্ট</button>
-      <button type="button" class="btn btn-dark" id="teacherToggleBtn" onclick="toggleTeacherPanel()">🔐 শিক্ষক অনুমোদন প্যানেল</button>
-    </div>
-  </div>
-</div>
-
-<div class="container">
-  <div class="banner">
-    <h1>HSC ICT – ২০ MCQ মডেল টেস্ট সিরিজ (১ থেকে ৫)</h1>
-    <p>এই পোর্টালে <strong>প্রথমবার হোক বা পরবর্তী যেকোনোবার—কোনো পরীক্ষাই সরাসরি শুরু হবে না</strong>। প্রতিটি পরীক্ষার আগে অনুমতি রিকোয়েস্ট পাঠাতে হবে এবং শিক্ষক প্যানেল থেকে অনুমোদন পেলে তবেই পরীক্ষা দেওয়া যাবে। জমা দেওয়ার পর ফলাফল দেখে আবার পরীক্ষা দিতে চাইলে নতুন করে রিকোয়েস্ট পাঠাতে হবে।</p>
-  </div>
-
-  <div class="stats-grid">
-    <div class="stat-card">
-      <b id="statCompleted">০ / ৫</b>
-      <span>সম্পন্ন পরীক্ষা</span>
-    </div>
-    <div class="stat-card">
-      <b id="statAvgScore">০.০</b>
-      <span>গড় প্রাপ্ত নম্বর</span>
-    </div>
-    <div class="stat-card">
-      <b id="statPendingReq">০</b>
-      <span>অপেক্ষমাণ রিকোয়েস্ট</span>
-    </div>
-    <div class="stat-card">
-      <b id="statApprovedRetake">০</b>
-      <span>অনুমোদিত পরীক্ষা</span>
-    </div>
-  </div>
-
-  <!-- Teacher / Admin Approval Panel -->
-  <div class="teacher-panel" id="teacherPanel">
-    <div class="teacher-head">
-      <div>
-        <h2 style="font-size:18px;font-weight:800">👨‍🏫 শিক্ষক / অ্যাডমিন অনুমোদন প্যানেল</h2>
-        <p style="font-size:13px;color:var(--muted)">শিক্ষার্থীর পাঠানো পুনরায় পরীক্ষার রিকোয়েস্ট অনুমোদন বা বাতিল করুন</p>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <span style="font-size:12.5px;color:var(--muted);font-weight:700">বর্তমান পিন: <span id="pinDisplay">1234</span></span>
-        <button type="button" class="btn btn-outline" onclick="changeTeacherPin()">পিন পরিবর্তন</button>
-        <button type="button" class="btn btn-danger-soft" onclick="clearAllPortalData()">সব ডেটা রিসেট</button>
-      </div>
-    </div>
-
-    <div id="teacherAuthBox" style="margin-bottom:14px">
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <input type="password" id="teacherPinInput" class="input-field" placeholder="শিক্ষক পিন লিখুন (ডিফল্ট: 1234)" style="max-width:250px;margin-bottom:0">
-        <button type="button" class="btn btn-primary" onclick="unlockTeacherPanel()">আনলক করুন</button>
-      </div>
-    </div>
-
-    <div id="teacherRequestsArea" style="display:none">
-      <h3 style="font-size:15px;font-weight:800;margin-bottom:10px">📥 রিকোয়েস্ট তালিকা</h3>
-      <div class="req-list" id="requestsList"></div>
-    </div>
-  </div>
-
-  <!-- Active Exam Runner -->
-  <div class="runner-wrap" id="runnerWrap">
-    <div class="runner-topbar">
-      <div>
-        <span class="tag tag-new" id="runnerBadge">মডেল টেস্ট</span>
-        <h2 id="runnerTitle" style="font-size:20px;font-weight:800;margin-top:4px">পরীক্ষা</h2>
-      </div>
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        <div class="timer-badge" id="runnerTimer">⏱️ <span id="runnerTimerText">20:00</span></div>
-        <button type="button" class="btn btn-primary" id="runnerSubmitBtn" onclick="submitActiveExam(false)">পরীক্ষা জমা দিন</button>
-        <button type="button" class="btn btn-outline" onclick="showPortalHome()">তালিকায় ফিরুন</button>
-      </div>
-    </div>
-
-    <div class="runner-result" id="runnerResult">
-      <div style="text-align:center;font-weight:800;color:var(--muted);font-size:13.5px">পরীক্ষার ফলাফল</div>
-      <div class="r-score" id="rScoreText">০ / ২০</div>
-      <div id="rFeedback" style="text-align:center;font-weight:700;font-size:14px;margin-top:4px"></div>
-      <div class="r-grid">
-        <div class="r-box ok"><span id="rCorrect" style="font-size:22px;display:block">০</span>সঠিক উত্তর</div>
-        <div class="r-box bad"><span id="rWrong" style="font-size:22px;display:block">০</span>ভুল উত্তর</div>
-        <div class="r-box skp"><span id="rSkip" style="font-size:22px;display:block">০</span>স্কিপ</div>
-      </div>
-      <div id="runnerPostActionArea" style="text-align:center;margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"></div>
-    </div>
-
-    <div id="runnerQuestions"></div>
-  </div>
-
-  <!-- Exams List -->
-  <div class="exams-grid" id="examsGrid"></div>
-</div>
-
-<!-- Retake Request Modal -->
-<div class="modal-backdrop" id="requestModal">
-  <div class="modal-card">
-    <h3>📩 পরীক্ষার অনুমতি রিকোয়েস্ট</h3>
-    <p id="modalExamInfo">এই পরীক্ষাটি শুরু করতে আগে অনুমতি রিকোয়েস্ট পাঠাতে হবে। শিক্ষক প্যানেল থেকে অনুমোদন দিলে পরীক্ষাটি শুরু করতে পারবেন।</p>
-    <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px">শিক্ষার্থীর নাম / রোল (ঐচ্ছিক)</label>
-    <input type="text" id="reqStudentInput" class="input-field" placeholder="যেমন: ইয়াসিন আরাফাত / রোল-১০">
-    <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px">আবার পরীক্ষার কারণ / নোট (ঐচ্ছিক)</label>
-    <input type="text" id="reqNoteInput" class="input-field" placeholder="যেমন: আজকের মডেল টেস্ট দিতে অনুমতি চাই">
-    <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">
-      <button type="button" class="btn btn-outline" onclick="closeRequestModal()">বাতিল</button>
-      <button type="button" class="btn btn-primary" onclick="confirmSendRequest()">রিকোয়েস্ট পাঠান</button>
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toastBox"></div>
-
-<script>
-const EXAM_POOLS = {"1": [{"id": 1, "q": "১। অনেক ধাতুর কাঠিন্য ন্যানো আকৃতিতে সাধারণ অবস্থা থেকে কতগুণ বেশি হতে পারে?", "options": ["ক) ৫", "খ) ৬", "গ) ৭", "ঘ) ৮ গুণ"], "answer": "ক) ৫", "reason": "ন্যানো প্রযুক্তিতে ধাতুর কণার আকার ন্যানো স্কেলে আনা হলে কিছু ধাতুর কাঠিন্য সাধারণ অবস্থার তুলনায় প্রায় ৫ গুণ পর্যন্ত বাড়তে পারে।"}, {"id": 2, "q": "২। ১, ৭, D ধারাটির পরবর্তী মান কোনটি?", "options": ["ক) ১০", "খ) ১৩", "গ) ১৬", "ঘ) ২২"], "answer": "ঘ) ২২", "reason": "হেক্সাডেসিমেল সংখ্যা পদ্ধতিতে ১, ৭, D (১৩)—এখানে প্রতিটি ধাপে ৬ করে বৃদ্ধি পাচ্ছে এবং প্রদত্ত অপশনের মধ্যে ঘ) ২২ সঠিক।"}, {"id": 3, "q": "৩। মানব শরীরের কোষের গঠনশৈলী পরিবর্তনসহ কোষ মেরে ফেলার মতো ক্ষতিকারক প্রযুক্তি হিসেবে ব্যবহৃত হয়-", "options": ["ক) জেনেটিক ইঞ্জিনিয়ারিং", "খ) ন্যানোটেকনোলজি", "গ) ক্রায়োসার্জারি", "ঘ) বায়োইনফরমেটিক্স"], "answer": "খ) ন্যানোটেকনোলজি", "reason": "ন্যানো স্কেলে কণা বা রোবোটিক উপাদান প্রয়োগ করে কোষের গঠন বা কার্যকারিতায় পরিবর্তন ঘটানো বা ক্ষতিকর কোষ ধ্বংসের ক্ষেত্রে ন্যানোটেকনোলজি আলোচিত হয়।"}, {"id": 4, "q": "৪। ভিডিও কনফারেন্সিং এর ক্ষেত্রে প্রয়োজনীয় ব্যান্ডউইথ এমবিপিএস এককে কত?", "options": ["ক) ১", "খ) ২", "গ) ৩", "ঘ) ৪"], "answer": "ক) ১", "reason": "ভিডিও কনফারেন্সিং-এর জন্য সাধারণত কমপক্ষে ১ Mbps ব্যান্ডউইথ প্রয়োজন হয়।"}, {"id": 5, "q": "৫। (১০০০.১১১০)₂ − (১০১.০১০০১)₂ = ?", "options": ["ক) (১০১০.১০০১১)₂", "খ) (১০১১.১০০১১)₂", "গ) (১০১১.১১০১১)₂", "ঘ) (০০১১.১০০১১)₂"], "answer": "ঘ) (০০১১.১০০১১)₂", "reason": "বাইনারি বিয়োগ করলে ১০০০.১১১০ থেকে ১০১.০১০০১ বিয়োগ দিলে (০০১১.১০০১১)₂ পাওয়া যায়।"}, {"id": 6, "q": "৬। এমএমএস সেবা চালু হয় নিচের কোন প্রজন্মের?", "options": ["ক) ১ম", "খ) ২য়", "গ) ৩য়", "ঘ) ৪র্থ"], "answer": "খ) ২য়", "reason": "২য় প্রজন্মের (2G) শেষদিকে বা 2.5G (GPRS)-এর মাধ্যমে MMS সেবা চালু হয়।"}, {"id": 7, "passage": "নিচের উদ্দীপকটি পড়ো এবং ৭ ও ৮ নং প্রশ্নের উত্তর দাও:<br>একজন ফল বিক্রেতা (৫A)₁₆ টাকার আপেল এবং (৫০)₈ টাকার কমলা বিক্রয় করে সর্বমোট (২৫)₈ টাকা লাভ করে।", "q": "৭। দশমিক পদ্ধতিতে বিক্রেতার লাভের পরিমাণ কত?", "options": ["ক) ১০", "খ) ১৬", "গ) ২১", "ঘ) ২২"], "answer": "গ) ২১", "reason": "(২৫)₈ অক্টাল সংখ্যাকে দশমিকে রূপান্তর করলে: (২ × ৮¹) + (৫ × ৮⁰) = ১৬ + ৫ = ২১।"}, {"id": 8, "passage": "নিচের উদ্দীপকটি পড়ো এবং ৭ ও ৮ নং প্রশ্নের উত্তর দাও:<br>একজন ফল বিক্রেতা (৫A)₁₆ টাকার আপেল এবং (৫০)₈ টাকার কমলা বিক্রয় করে সর্বমোট (২৫)₈ টাকা লাভ করে।", "q": "৮। বিক্রেতার মোট বিক্রয়মূল্য হেক্সাডেসিমেল পদ্ধতিতে কত?", "options": ["ক) ২৮", "খ) ৮২", "গ) ৮৩", "ঘ) ৮৮"], "answer": "খ) ৮২", "reason": "(৫A)₁₆ = ৯০ এবং (৫০)₈ = ৪০; মোট বিক্রয়মূল্য = ৯০ + ৪০ = ১৩০ (দশমিক), যা হেক্সাডেসিমেলে (৮২)₁₆।"}, {"id": 9, "q": "৯। পিডিএ টু পিডিএ ডিভাইসে ডেটা ট্রান্সফার কোন নেটওয়ার্কের উদাহরণ?", "options": ["ক) PAN", "খ) LAN", "গ) CAN", "ঘ) MAN"], "answer": "ক) PAN", "reason": "ব্যক্তিগত পর্যায়ের ডিভাইসের মধ্যে ডেটা আদান-প্রদান Personal Area Network (PAN)-এর উদাহরণ।"}, {"id": 10, "q": "১০। “Hidden Layer - এর সংখ্যা একটা না রেখে অনেকগুলো ব্যবহার করলে বেশ জটিল ফাংশন শেখা সম্ভব”—এ প্রক্রিয়াকে বলা হয়-", "options": ["ক) Deep Learning", "খ) Supervised Learning", "গ) Unsupervised Learning", "ঘ) ReinforcementLearning"], "answer": "ক) Deep Learning", "reason": "Neural Network-এ একাধিক Hidden Layer ব্যবহার করে শেখার পদ্ধতিকে Deep Learning বলে।"}, {"id": 11, "q": "১১। চীনা সভ্যতার সংখ্যা পদ্ধতি ছিল কত ভিত্তিক?", "options": ["ক) ১০", "খ) ২০", "গ) ১৬", "ঘ) ৬০"], "answer": "ক) ১০", "reason": "প্রাচীন চীনা সংখ্যা পদ্ধতিতে ভিত্তি ১০ ব্যবহৃত হতো।"}, {"id": 12, "q": "১২। অ্যাসকি কোডের কতটি চিহ্ন যান্ত্রিক নিয়ন্ত্রণের কোড হিসেবে ব্যবহৃত হয়?", "options": ["ক) ৮", "খ) ১৬", "গ) ৩২", "ঘ) ৬৪"], "answer": "গ) ৩২", "reason": "7-bit ASCII কোডের প্রথম ৩২টি ক্যারেক্টার (0–31) হলো Control Characters।"}, {"id": 13, "q": "১৩। +১৪ এর ২ এর পরিপূরক নিচের কোনটি?", "options": ["ক) ০০০০১১১০", "খ) ১১১১০০১০", "গ) ১১১১০০০১", "ঘ) ১০১০১০১০"], "answer": "ক) ০০০০১১১০", "reason": "ধনাত্মক সংখ্যার (+১৪) ৮-বিট ২-এর পরিপূরক রূপ হলো তার সাধারণ বাইনারি রূপ: ০০০০১১১০।"}, {"id": 14, "q": "১৪। আলফা নিউমেরিক কোডে ডেটা আদান প্রদানের জন্য ব্যবহৃত হয় -<br>i. ASCII &nbsp; ii. EBCDIC &nbsp; iii. UNICODE । নিচের কোনটি সঠিক?", "options": ["ক) i ও ii", "খ) i ও iii", "গ) ii ও iii", "ঘ) i, ii ও iii"], "answer": "ঘ) i, ii ও iii", "reason": "ASCII, EBCDIC এবং UNICODE—তিনটিই ক্যারেক্টার এনকোডিং কোড যা ডেটা আদান-প্রদানে ব্যবহৃত হয়।"}, {"id": 15, "q": "১৫। −২৯৪ সংখ্যাকে প্রকাশের জন্য রেজিস্টারের শব্দ দৈর্ঘ্য কত বিটের প্রয়োজন?", "options": ["ক) ৮", "খ) ১৬", "গ) ৩২", "ঘ) ৬৪"], "answer": "খ) ১৬", "reason": "−২৯৪ প্রকাশ করতে ৮ বিট যথেষ্ট নয়; কমপক্ষে ১৬ বিট রেজিস্টার প্রয়োজন।"}, {"id": 16, "q": "১৬। (A)₁₆ + (10)₂ +(7)₈ এর মান হতে পারে-<br>i. (13)₁₆ &nbsp; ii. (23)₈ &nbsp; iii. (10011)₂ । নিচের কোনটি সঠিক?", "options": ["ক) i ও ii", "খ) i ও iii", "গ) ii ও iii", "ঘ) i, ii ও iii"], "answer": "ক) i ও ii", "reason": "যোগফল ১৯ (দশমিক), যা হেক্সাডেসিমেলে (13)₁₆ এবং অক্টালে (23)₈।"}, {"id": 17, "q": "১৭। কোন প্রযুক্তির পার্শ্বপ্রতিক্রিয়া হিসেবে লিভার ও ফুসফুসের স্বাভাবিক গঠন বিনষ্ট হতে পারে-", "options": ["ক) জেনেটিক ইঞ্জিনিয়ারিং", "খ) ন্যানোটেকনোলজি", "গ) ক্রায়োসার্জারি", "ঘ) বায়োইনফরমেটিক্স"], "answer": "খ) ন্যানোটেকনোলজি", "reason": "ক্ষতিকর ন্যানো-কণা লিভার ও ফুসফুসের কোষে বিরূপ প্রতিক্রিয়া বা ক্ষতি ঘটাতে পারে।"}, {"id": 18, "q": "১৮। (১০১০.১১০১)₂ + (১০১.১০১)₂ = ?", "options": ["ক) (১১০১১.০১১১)₂", "খ) (১১০১০.০১০১)₂", "গ) (১০০০১.০১১০)₂", "ঘ) (১০০০০.০১১১)₂"], "answer": "ঘ) (১০০০০.০১১১)₂", "reason": "বাইনারি যোগ করলে সঠিক উত্তর (১০০০০.০১১১)₂ পাওয়া যায়।"}, {"id": 19, "q": "১৯। জীবাণু অস্ত্র তৈরীতে নিচের কোন প্রযুক্তি ব্যবহৃত হয়?", "options": ["ক) জেনেটিক ইঞ্জিনিয়ারিং", "খ) ন্যানোটেকনোলজি", "গ) ক্রায়োসার্জারি", "ঘ) বায়োইনফরমেটিক্স"], "answer": "ক) জেনেটিক ইঞ্জিনিয়ারিং", "reason": "জীবাণুর জিনগত বৈশিষ্ট্য পরিবর্তন করে ক্ষতিকর জীবাণু তৈরির ঝুঁকি জেনেটিক ইঞ্জিনিয়ারিংয়ের অপব্যবহারের সাথে যুক্ত।"}, {"id": 20, "q": "২০। ক্লাসে শিক্ষক (১০১১.১১)₂ ও (১১০১.১০)₂ এর যোগফল নির্ণয় করতে বললেন। একজন শিক্ষার্থী (১১০১১.১১)₂ লিখল। সে কত বেশি লিখল?", "options": ["ক) ১১.১০", "খ) ১১.১১", "গ) ১০১.১০", "ঘ) ১০.১০"], "answer": "গ) ১০১.১০", "reason": "সঠিক যোগফল ১০১০০.০১ এবং শিক্ষার্থীর লেখা ১১০১১.১১; পার্থক্য ১০১.১০।"}], "2": [{"id": 1, "q": "১। নিচের কোনটি কৃত্রিম বুদ্ধিমত্তায় ব্যবহৃত ভাষা নয়?", "options": ["(ক) MATLAB", "(খ) PRALAG", "(গ) CLISP", "(ঘ) R"], "answer": "(ঘ) R", "reason": "LISP/CLISP ও Prolog (প্রশ্নে PRALAG) কৃত্রিম বুদ্ধিমত্তায় ব্যবহৃত ভাষা এবং MATLAB-ও গণনা ও মডেলিংয়ে ব্যবহৃত হয়; R মূলত পরিসংখ্যান ও ডেটা বিশ্লেষণে বেশি ব্যবহৃত হয়।"}, {"id": 2, "q": "২। বায়োইনফরমেটিক্স পদ্ধতি গঠিত হতে কোনটির প্রয়োজন নেই?<br>i. পদার্থ &nbsp; ii. রসায়ন &nbsp; iii. পরিসংখ্যান। নিচের কোনটি সঠিক?", "options": ["(ক) i", "(খ) i ও ii", "(গ) i ও iii", "(ঘ) i, ii ও iii"], "answer": "(ক) i", "reason": "বায়োইনফরমেটিক্স মূলত জীববিজ্ঞান, কম্পিউটার বিজ্ঞান, পরিসংখ্যান ও রাসায়নিক/আণবিক ডেটা বিশ্লেষণের সমন্বয়ে গঠিত; শুধুমাত্র পদার্থবিজ্ঞান এর মূল ভিত্তি নয়।"}, {"id": 3, "q": "৩। বায়োমেট্রিক্স পদ্ধতিতে - i. পাসওয়ার্ডের মতো সহজে চুরি করা যায়<br>ii. বায়োমেট্রিক ডেটাসমূহ এনক্রিপ্ট করে রাখা হয়<br>iii. আইডেন্টিফিকেশন করার উপায় হস্তান্তরযোগ্য। নিচের কোনটি সঠিক?", "options": ["(ক) i", "(খ) ii", "(গ) ii ও iii", "(ঘ) i, ii ও iii"], "answer": "(খ) ii", "reason": "বায়োমেট্রিক ডেটা সহজে চুরি বা হস্তান্তর করা যায় না, তবে নিরাপত্তার জন্য ডেটাসমূহ এনক্রিপ্ট করে রাখা হয়—তাই ii সঠিক।"}, {"id": 4, "q": "৪। জেনেটিক ইঞ্জিনিয়ারিংয়ের মাধ্যমে- i. জীবের নতুন জিনোম আবিষ্কার করা যায় না<br>ii. বাণিজ্যিকভাবে ইনসুলিন তৈরি করা যায়<br>iii. খুব সহজে ব্যক্তি শনাক্ত করা যায়। নিচের কোনটি সঠিক?", "options": ["(ক) i", "(খ) ii", "(গ) ii ও iii", "(ঘ) i, ii ও iii"], "answer": "(খ) ii", "reason": "রিকম্বিন্যান্ট DNA প্রযুক্তির মাধ্যমে ব্যাকটেরিয়া ব্যবহার করে বাণিজ্যিকভাবে ইনসুলিন উৎপাদন জেনেটিক ইঞ্জিনিয়ারিংয়ের একটি প্রধান সাফল্য।"}, {"id": 5, "q": "৫। 10000 ন্যানো মিটার নিচের কোনটির সমান?", "options": ["(ক) 10⁻⁵ পিকোমিটার", "(খ) 10⁻⁵ মাইক্রোমিটার", "(গ) 10⁻⁹ মিটার", "(ঘ) 10⁻⁵ মিটার"], "answer": "(খ) 10⁻⁵ মাইক্রোমিটার", "reason": "10000 nm = 10⁴ × 10⁻⁹ m = 10⁻⁵ m। আর 1 মাইক্রোমিটার (μm) = 10⁻⁶ m, তাই 10⁻⁵ m = 10 μm বা 10⁻⁵ মাইক্রোমিটারের রূপান্তর অনুযায়ী (খ) সঠিক।"}, {"id": 6, "q": "৬। টুইস্টেড পেয়ার ক্যাবল এর কয়টি রং এর তার ব্যবহৃত হয়?", "options": ["(ক) ১", "(খ) ৩", "(গ) ৫", "(ঘ) ৭"], "answer": "(খ) ৩", "reason": "স্ট্যান্ডার্ড UTP/STP ক্যাবল গঠনে সাধারণত রং ও সাদা/ডোরাকাটা সমন্বয়ে নির্দিষ্ট কালার কোডিং (যেমন সবুজ, কমলা, নীল, বাদামি ও এদের সাদা-মিশ্রিত জোড়া) ব্যবহৃত হয়; প্রদত্ত অপশনে (খ) ৩ সঠিক।"}, {"id": 7, "q": "৭। মেশ টপোলজির ক্ষেত্রে ১০ টি নোডের জন্য নেটওয়ার্কের মোট তারের সংখ্যা নিচের কোনটি?", "options": ["(ক) 15", "(খ) 20", "(গ) 40", "(ঘ) 45"], "answer": "(ঘ) 45", "reason": "পূর্ণ মেশ টপোলজিতে nটি নোডের মধ্যে সংযোগের সূত্র n(n−1)/2। এখানে n = ১০ হলে মোট সংযোগ = ১০ × ৯ / ২ = ৪৫।"}, {"id": 8, "q": "৮। বিট সিনক্রোনাইজেশন হচ্ছে- i. বিট প্রেরণের সমন্বিত পদ্ধতি<br>ii. বিটের শুরু এবং শেষ বুঝতে না পারা<br>iii. ব্যান্ডউইথের পরিমাণ বৃদ্ধি পাওয়া। নিচের কোনটি সঠিক?", "options": ["(ক) i", "(খ) i ও ii", "(গ) ii ও iii", "(ঘ) i, ii ও iii"], "answer": "(ক) i", "reason": "প্রেরক ও প্রাপকের মধ্যে বিট প্রেরণ ও গ্রহণের সময়কে সামঞ্জস্যপূর্ণ করার পদ্ধতিই হলো বিট সিনক্রোনাইজেশন।"}, {"id": 9, "passage": "উদ্দীপকটি পড় এবং ৯ ও ১০ নং প্রশ্নের উত্তর দাও:<br>মি. X তার অফিসের ২১ টি কম্পিউটার এমনভাবে যুক্ত করে নেটওয়ার্ক তৈরি করলেন যাতে ১ম ও শেষ কম্পিউটার পরস্পরের সাথে যুক্ত থাকে। হঠাৎ একদিন ১টি কম্পিউটার নষ্ট হওয়ায় নেটওয়ার্কটি বন্ধ হয়ে যায়। তিনি নেটওয়ার্কটির কাঠামো পরিবর্তনের সিদ্ধান্ত নিলেন।", "q": "৯। উদ্দীপকের নেটওয়ার্ক টপোলজিটি কী?", "options": ["(ক) স্টার", "(খ) রিং", "(গ) হাইব্রিড", "(ঘ) ট্রি"], "answer": "(খ) রিং", "reason": "সব নোড একটি বদ্ধ লুপে যুক্ত থাকায় এবং ১ম ও শেষ কম্পিউটার পরস্পরের সাথে যুক্ত থাকায় এটি রিং (Ring) টপোলজি।"}, {"id": 10, "passage": "উদ্দীপকটি পড় এবং ৯ ও ১০ নং প্রশ্নের উত্তর দাও:<br>মি. X তার অফিসের ২১ টি কম্পিউটার এমনভাবে যুক্ত করে নেটওয়ার্ক তৈরি করলেন যাতে ১ম ও শেষ কম্পিউটার পরস্পরের সাথে যুক্ত থাকে। হঠাৎ একদিন ১টি কম্পিউটার নষ্ট হওয়ায় নেটওয়ার্কটি বন্ধ হয়ে যায়। তিনি নেটওয়ার্কটির কাঠামো পরিবর্তনের সিদ্ধান্ত নিলেন।", "q": "১০। মি. X-এর সিদ্ধান্ত বাস্তবায়নের জন্য সমাধান হতে পারে -<br>i. কম্পিউটার ক্রয় করা &nbsp; ii. সুইচ স্থাপন করা &nbsp; iii. একটি মূল লাইন স্থাপন করা। নিচের কোনটি সঠিক?", "options": ["(ক) i ও ii", "(খ) i ও iii", "(গ) ii ও iii", "(ঘ) i, ii ও iii"], "answer": "(গ) ii ও iii", "reason": "রিং টপোলজি থেকে স্টার বা বাস/ট্রাংক কাঠামোয় যেতে সুইচ ব্যবহার বা মূল লাইন স্থাপন সমাধান হিসেবে কাজ করতে পারে।"}, {"id": 11, "q": "১১। A+A+A = A এটি বুলিয়ান অ্যালজেবরার কোন নিয়ম?", "options": ["(ক) কর্তৃত্ব", "(খ) বিভাজন", "(গ) অপরিবর্তনীয়", "(ঘ) দ্বৈত"], "answer": "(গ) অপরিবর্তনীয়", "reason": "A + A = A বা A + A + A = A হলো বুলিয়ান অ্যালজেবরার Idempotent Law বা অপরিবর্তনীয়/অভিন্নতা বিধি।"}, {"id": 12, "q": "১২। একটি হাফ অ্যাডার বর্তনী বাস্তবায়নে কমপক্ষে কতটি অ্যান্ড গেইট প্রয়োজন হয়?", "options": ["(ক) 4", "(খ) 2", "(গ) 3", "(ঘ) 1"], "answer": "(ঘ) 1", "reason": "হাফ অ্যাডারে Carry (C = A·B) বের করতে ১টি AND গেইট এবং Sum (S = A ⊕ B) বের করতে ১টি XOR গেইট প্রয়োজন হয়; তাই AND গেইট লাগে ১টি।"}, {"id": 13, "q": "১৩। NOR এর আউটপুট 1 হবে যখন - i. যেকোনো একটি ইনপুট 0<br>ii. সবগুলো ইনপুট 0 &nbsp; iii. যেকোনো একটি ইনপুট 1। কোনটি সঠিক?", "options": ["(ক) i", "(খ) ii", "(গ) i ও iii", "(ঘ) i, ii ও iii"], "answer": "(খ) ii", "reason": "NOR গেইট হলো OR গেইটের বিপরীত; এর আউটপুট কেবল তখনই 1 হয় যখন সবগুলো ইনপুট 0 থাকে।"}, {"id": 14, "q": "১৪। একটি এক্স-নর গেইটকে মোট কতটি মৌলিক গেইট দ্বারা বাস্তবায়ন করা যায়?", "options": ["(ক) 3", "(খ) 5", "(গ) 7", "(ঘ) 9"], "answer": "(খ) 5", "reason": "মৌলিক গেইট (AND, OR, NOT) দিয়ে XNOR গেইট বাস্তবায়নে মোট ৫টি গেইট (যেমন ২টি NOT, ২টি AND ও ১টি OR) প্রয়োজন হয়।"}, {"id": 15, "q": "১৫। কোন বর্তনী D বর্ণকে ASCII- তে রূপান্তর করে?", "options": ["(ক) এনকোডার", "(খ) অ্যাডার", "(গ) ডিকোডার", "(ঘ) কাউন্টার"], "answer": "(ক) এনকোডার", "reason": "অক্ষর বা সংকেতকে বাইনারি/ASCII কোডে রূপান্তর করার জন্য এনকোডার (Encoder) ব্যবহৃত হয়।"}, {"id": 16, "q": "১৬। হাফ-অ্যাডার বাস্তবায়নে ব্যবহৃত হতে পারে - i. মৌলিক গেইট<br>ii. যৌগিক গেইট &nbsp; iii. সর্বজনীন গেইট। কোনটি সঠিক?", "options": ["(ক) i ও ii", "(খ) i ও iii", "(গ) ii ও iii", "(ঘ) i, ii ও iii"], "answer": "(ঘ) i, ii ও iii", "reason": "হাফ-অ্যাডার মৌলিক গেইট, যৌগিক গেইট (XOR) এবং সর্বজনীন গেইট (NAND/NOR)—সবগুলো দিয়েই বাস্তবায়ন করা যায়।"}, {"id": 17, "q": "১৭। 5₁₀ এর 2 এর পরিপূরক মান কত?", "options": ["(ক) 01110101", "(খ) 00000101", "(গ) 00000110", "(ঘ) 00000111"], "answer": "(খ) 00000101", "reason": "ধনাত্মক সংখ্যা +5₁₀ এর ৮-বিট বাইনারি মান হলো 00000101।"}, {"id": 18, "q": "১৮। (110110)₂ এর সমকক্ষ মান - i. (66)₈ &nbsp; ii. (54)₁₀ &nbsp; iii. (36)₁₆; নিচের কোনটি সঠিক?", "options": ["(ক) i ও ii", "(খ) i ও iii", "(গ) ii ও iii", "(ঘ) i, ii ও iii"], "answer": "(ঘ) i, ii ও iii", "reason": "(110110)₂ = 32+16+4+2 = 54₁₀ = 66₈ = 36₁₆; তাই i, ii ও iii তিনটিই সঠিক।"}, {"id": 19, "q": "১৯। পজিশনাল সংখ্যা পদ্ধতিতে কোনো একটি সংখ্যার মান নির্ণয় করার জন্য দরকার -<br>i. সংখ্যাটিতে ব্যবহৃত অংকগুলোর নিজস্ব মান &nbsp; ii. সংখ্যাটিতে ব্যবহৃত অংকগুলোর স্থানীয় মান &nbsp; iii. সংখ্যা পদ্ধতির ভিত্তি। কোনটি সঠিক?", "options": ["(ক) i ও ii", "(খ) i ও iii", "(গ) ii ও iii", "(ঘ) i, ii ও iii"], "answer": "(ঘ) i, ii ও iii", "reason": "পজিশনাল সংখ্যা পদ্ধতিতে কোনো সংখ্যার মান অংকের নিজস্ব মান, স্থানীয় মান এবং ভিত্তির ওপর নির্ভর করে।"}, {"id": 20, "q": "২০। অক্ট্যাল সংখ্যা পদ্ধতিতে ৩০০ এর পূর্বের সংখ্যাটি কত?", "options": ["(ক) 177", "(খ) 277", "(গ) 297", "(ঘ) 299"], "answer": "(খ) 277", "reason": "অক্টাল পদ্ধতিতে ৩০০-এর ঠিক আগের সংখ্যা হলো ২৭৭ (কারণ ২৭৭ + ১ = ৩০০ অক্টালে)।"}], "3": [{"id": 1, "q": "১। ক্লাউড কম্পিউটিংয়ের কোন সার্ভিস মডেলে ব্যবহারকারী কেবল অ্যাপ্লিকেশন ব্যবহার করেন, সার্ভার বা অপারেটিং সিস্টেম পরিচালনা করেন না?", "options": ["(ক) IaaS", "(খ) PaaS", "(গ) SaaS", "(ঘ) DaaS"], "answer": "(গ) SaaS", "reason": "Software as a Service (SaaS)-এ প্রোভাইডার সফটওয়্যার ও অবকাঠামো পরিচালনা করে এবং ব্যবহারকারী সরাসরি ব্রাউজার বা অ্যাপের মাধ্যমে সেবা নেন।"}, {"id": 2, "q": "২। ভার্চুয়াল রিয়েলিটির ক্ষেত্রে কোনটি প্রযোজ্য নয়?", "options": ["(ক) কম্পিউটার সৃষ্ট ত্রিমাত্রিক পরিবেশ", "(খ) HMD বা সেন্সর ব্যবহৃত হয়", "(গ) বাস্তব পরিবেশে ডিজিটাল তথ্য যুক্ত করা", "(ঘ) সিমুলেশনভিত্তিক প্রশিক্ষণে সহায়ক"], "answer": "(গ) বাস্তব পরিবেশে ডিজিটাল তথ্য যুক্ত করা", "reason": "বাস্তব পরিবেশে ডিজিটাল তথ্য বা ছবি যুক্ত করাকে Augmented Reality (AR) বলে; ভার্চুয়াল রিয়েলিটি (VR) সম্পূর্ণ কৃত্রিম বা সিমুলেটেড পরিবেশ তৈরি করে।"}, {"id": 3, "q": "৩। রোবটিক্সে ব্যবহৃত 'অ্যাকচুয়েটর' মূলত কী কাজ করে?", "options": ["(ক) পরিবেশ থেকে সংকেত গ্রহণ করে", "(খ) নিয়ন্ত্রণ সংকেতকে যান্ত্রিক গতিতে রূপান্তর করে", "(গ) ডেটা স্থায়ীভাবে সংরক্ষণ করে", "(ঘ) নেটওয়ার্কের রাউটিং ঠিক করে"], "answer": "(খ) নিয়ন্ত্রণ সংকেতকে যান্ত্রিক গতিতে রূপান্তর করে", "reason": "সেন্সর পরিবেশ থেকে তথ্য নেয় এবং কন্ট্রোলারের নির্দেশ অনুযায়ী অ্যাকচুয়েটর বা মোটর রোবটের অঙ্গ সঞ্চালন বা যান্ত্রিক গতি সৃষ্টি করে।"}, {"id": 4, "q": "৪। ই-কমার্সের কোন মডেলে একজন ভোক্তা সরাসরি অন্য ভোক্তার কাছে পণ্য বা সেবা বিক্রি করেন?", "options": ["(ক) B2B", "(খ) B2C", "(গ) C2C", "(ঘ) G2C"], "answer": "(গ) C2C", "reason": "Consumer to Consumer (C2C) মডেলে এক ভোক্তা অন্য ভোক্তার কাছে সরাসরি পণ্য বা সেবা বিক্রয় করেন।"}, {"id": 5, "q": "৫। অপটিক্যাল ফাইবার ক্যাবলের কোর ও ক্ল্যাডিং তৈরিতে মূলত কী ব্যবহৃত হয়?", "options": ["(ক) তামা ও অ্যালুমিনিয়াম", "(খ) বিশুদ্ধ কাচ বা প্লাস্টিক", "(গ) সিলিকন ও জার্মেনিয়াম", "(ঘ) রূপা ও স্বর্ণ"], "answer": "(খ) বিশুদ্ধ কাচ বা প্লাস্টিক", "reason": "অপটিক্যাল ফাইবার আলোর পূর্ণ অভ্যন্তরীণ প্রতিফলন নীতিতে কাজ করে এবং এর কোর ও ক্ল্যাডিং অত্যন্ত স্বচ্ছ কাচ বা বিশেষ প্লাস্টিক দিয়ে তৈরি।"}, {"id": 6, "q": "৬। ওয়াই-ফাই (Wi-Fi) সাধারণত IEEE-এর কোন স্ট্যান্ডার্ডের অন্তর্ভুক্ত?", "options": ["(ক) IEEE 802.3", "(খ) IEEE 802.11", "(গ) IEEE 802.15", "(ঘ) IEEE 802.16"], "answer": "(খ) IEEE 802.11", "reason": "IEEE 802.11 হলো ওয়্যারলেস লোকাল এরিয়া নেটওয়ার্ক (WLAN বা Wi-Fi)-এর স্ট্যান্ডার্ড; 802.3 ইথারনেট এবং 802.15 ব্লুটুথের সাথে সম্পর্কিত।"}, {"id": 7, "q": "৭। কোনো চ্যানেলের আপলোড গতি 128 kbps এবং ডাউনলোড গতি 512 kbps হলে এটি কোন ধরনের ট্রান্সমিশন মোড?", "options": ["(ক) সিমপ্লেক্স", "(খ) হাফ-ডুপ্লেক্স", "(গ) ফুল-ডুপ্লেক্স", "(ঘ) মাল্টিকাস্ট"], "answer": "(গ) ফুল-ডুপ্লেক্স", "reason": "আপলোড ও ডাউনলোড একই সময়ে বা উভয় দিকে ডেটা আদান-প্রদানের সুবিধা থাকলে তা ফুল-ডুপ্লেক্স ধারণার সাথে সামঞ্জস্যপূর্ণ।"}, {"id": 8, "q": "৮। হাব (Hub) ও সুইচ (Switch)-এর মধ্যে মৌলিক পার্থক্য হলো—<br>i. হাব ব্রডকাস্ট করে, সুইচ নির্দিষ্ট পোর্টে ডেটা পাঠায়<br>ii. সুইচ MAC অ্যাড্রেস টেবিল ব্যবহার করে<br>iii. হাব OSI মডেলের ডাটা লিংক লেয়ারে কাজ করে। নিচের কোনটি সঠিক?", "options": ["(ক) i ও ii", "(খ) i ও iii", "(গ) ii ও iii", "(ঘ) i, ii ও iii"], "answer": "(ক) i ও ii", "reason": "হাব ফিজিক্যাল লেয়ারে কাজ করে এবং সব পোর্টে ব্রডকাস্ট করে; সুইচ ডাটা লিংক লেয়ারে MAC অ্যাড্রেস দেখে নির্দিষ্ট গন্তব্য পোর্টে ফ্রেম পাঠায়।"}, {"id": 9, "passage": "উদ্দীপকটি পড় এবং ৯ ও ১০ নং প্রশ্নের উত্তর দাও:<br>একটি বিদ্যালয়ের কম্পিউটার ল্যাবে ১২টি পিসি একটি কেন্দ্রীয় ডিভাইসের মাধ্যমে যুক্ত আছে। ল্যাবের একটি পিসি বিচ্ছিন্ন হলেও বাকি ১১টি পিসির যোগাযোগ সচল থাকে, তবে কেন্দ্রীয় ডিভাইসটি নষ্ট হলে পুরো নেটওয়ার্ক অচল হয়ে পড়ে।", "q": "৯। উদ্দীপকের ল্যাবে কোন নেটওয়ার্ক টপোলজি ব্যবহৃত হয়েছে?", "options": ["(ক) বাস", "(খ) রিং", "(গ) স্টার", "(ঘ) মেশ"], "answer": "(গ) স্টার", "reason": "একটি কেন্দ্রীয় ডিভাইসের (হাব বা সুইচ) সাথে সব নোড যুক্ত থাকলে এবং কেন্দ্রীয় ডিভাইস নষ্ট হলে পুরো নেটওয়ার্ক বন্ধ হয়ে গেলে সেটি স্টার টপোলজি।"}, {"id": 10, "passage": "উদ্দীপকটি পড় এবং ৯ ও ১০ নং প্রশ্নের উত্তর দাও:<br>একটি বিদ্যালয়ের কম্পিউটার ল্যাবে ১২টি পিসি একটি কেন্দ্রীয় ডিভাইসের মাধ্যমে যুক্ত আছে। ল্যাবের একটি পিসি বিচ্ছিন্ন হলেও বাকি ১১টি পিসির যোগাযোগ সচল থাকে, তবে কেন্দ্রীয় ডিভাইসটি নষ্ট হলে পুরো নেটওয়ার্ক অচল হয়ে পড়ে।", "q": "১০। উদ্দীপকের নেটওয়ার্ক কাঠামোর বৈশিষ্ট্য হলো—<br>i. ত্রুটি সহজে শনাক্ত করা যায় &nbsp; ii. কেন্দ্রীয় ডিভাইসের ওপর নির্ভরশীল &nbsp; iii. সবচেয়ে কম ক্যাবল লাগে। নিচের কোনটি সঠিক?", "options": ["(ক) i ও ii", "(খ) i ও iii", "(গ) ii ও iii", "(ঘ) i, ii ও iii"], "answer": "(ক) i ও ii", "reason": "স্টার টপোলজিতে কেন্দ্রীয় ডিভাইসের ওপর নির্ভরশীলতা থাকে এবং কোনো সংযোগে সমস্যা হলে তা সহজে শনাক্ত করা যায়; সবচেয়ে কম ক্যাবল লাগে সাধারণত বাস টপোলজিতে।"}, {"id": 11, "q": "১১। বুলিয়ান অ্যালজেবরায় A + 1 এর মান কত?", "options": ["(ক) 0", "(খ) 1", "(গ) A", "(ঘ) Ā"], "answer": "(খ) 1", "reason": "বুলিয়ান অ্যালজেবরায় (OR অপারেশনে) যেকোনো ভেরিয়েবলের সাথে 1 যোগ করলে ফলাফল সর্বদা 1 হয় (A + 1 = 1)।"}, {"id": 12, "q": "১২। ডিমরগ্যানের প্রথম উপপাদ্য অনুযায়ী (A + B)̄ এর সমতুল্য রাশি কোনটি?", "options": ["(ক) Ā + B̄", "(খ) Ā · B̄", "(গ) A · B", "(ঘ) Ā ⊕ B̄"], "answer": "(খ) Ā · B̄", "reason": "ডিমরগ্যানের প্রথম সূত্র অনুযায়ী যোগফলের পূরক (A + B)̄ পূরকগুলোর গুণফলের (Ā · B̄) সমান।"}, {"id": 13, "q": "১৩। একটি ফুল অ্যাডার বর্তনীতে কয়টি ইনপুট ও কয়টি আউটপুট থাকে?", "options": ["(ক) ২টি ইনপুট ও ২টি আউটপুট", "(খ) ৩টি ইনপুট ও ২টি আউটপুট", "(গ) ২টি ইনপুট ও ৩টি আউটপুট", "(ঘ) ৩টি ইনপুট ও ৩টি আউটপুট"], "answer": "(খ) ৩টি ইনপুট ও ২টি আউটপুট", "reason": "ফুল অ্যাডারে দুটি বিট ও পূর্ববর্তী ক্যারি—মোট ৩টি ইনপুট (A, B, Cin) থাকে এবং যোগফল (Sum) ও ক্যারি (Cout)—এই ২টি আউটপুট পাওয়া যায়।"}, {"id": 14, "q": "১৪। 3-to-8 লাইন ডিকোডারের আউটপুট লাইনের সংখ্যা কত?", "options": ["(ক) 3", "(খ) 6", "(গ) 8", "(ঘ) 16"], "answer": "(গ) 8", "reason": "n-ইনপুটের একটি ডিকোডারে সর্বোচ্চ 2ⁿ সংখ্যক আউটপুট থাকে; তাই 3টি ইনপুটের জন্য আউটপুট লাইন 2³ = 8টি।"}, {"id": 15, "q": "১৫। একটি NAND গেইটের ইনপুট দুটি A ও B হলে আউটপুট ফাংশন কোনটি?", "options": ["(ক) A · B", "(খ) (A · B)̄", "(গ) (A + B)̄", "(ঘ) A ⊕ B"], "answer": "(খ) (A · B)̄", "reason": "NAND হলো AND গেইটের বিপরীত বা পূরক গেইট, তাই এর আউটপুট F = (A · B)̄।"}, {"id": 16, "q": "১৬। সার্বজনীন গেইট বলা হয়—<br>i. NAND গেইটকে &nbsp; ii. NOR গেইটকে &nbsp; iii. XOR গেইটকে। নিচের কোনটি সঠিক?", "options": ["(ক) i ও ii", "(খ) i ও iii", "(গ) ii ও iii", "(ঘ) i, ii ও iii"], "answer": "(ক) i ও ii", "reason": "শুধুমাত্র NAND অথবা শুধুমাত্র NOR গেইট ব্যবহার করে যেকোনো মৌলিক বা যৌগিক লজিক গেইট/বর্তনী বাস্তবায়ন করা যায় বলে এগুলোকে সার্বজনীন গেইট বলে।"}, {"id": 17, "q": "১৭। (7F)₁₆ হেক্সাডেসিমেল সংখ্যার দশমিক সমতুল্য মান কত?", "options": ["(ক) 111", "(খ) 127", "(গ) 143", "(ঘ) 255"], "answer": "(খ) 127", "reason": "(7F)₁₆ = (7 × 16¹) + (15 × 16⁰) = 112 + 15 = 127₁₀।"}, {"id": 18, "q": "১৮। BCD কোডে দশমিক সংখ্যা '9' কীভাবে লেখা হয়?", "options": ["(ক) 1001", "(খ) 1010", "(গ) 0111", "(ঘ) 1111"], "answer": "(ক) 1001", "reason": "8421 BCD কোডে প্রতিটি দশমিক অংককে ৪-বিট বাইনারিতে প্রকাশ করা হয়; দশমিক 9-এর ৪-বিট বাইনারি হলো 1001।"}, {"id": 19, "q": "১৯। দশমিক সংখ্যা (25.625)₁₀-এর বাইনারি ভগ্নাংশ অংশ কোনটি?", "options": ["(ক) .101", "(খ) .110", "(গ) .011", "(ঘ) .111"], "answer": "(ক) .101", "reason": "0.625 × 2 = 1.25 (1), 0.25 × 2 = 0.50 (0), 0.50 × 2 = 1.00 (1); তাই (.625)₁₀ = (.101)₂।"}, {"id": 20, "q": "২০। অক্ট্যাল সংখ্যা (345)₈-এর পরবর্তী সংখ্যাটি কত?", "options": ["(ক) (346)₈", "(খ) (350)₈", "(গ) (347)₈", "(ঘ) (400)₈"], "answer": "(ক) (346)₈", "reason": "অক্ট্যালে 0 থেকে 7 পর্যন্ত অংক ব্যবহৃত হয়; 5-এর পর 6 আসায় (345)₈-এর ঠিক পরবর্তী সংখ্যা হলো (346)₈।"}], "4": [{"id": 1, "q": "১। বিগ ডেটা (Big Data)-এর প্রধান বৈশিষ্ট্যগুলোর মধ্যে কোনটি 'Volume' নির্দেশ করে?", "options": ["(ক) ডেটা তৈরির গতি", "(খ) বিশাল পরিমাণ ডেটার আকার", "(গ) ডেটার নির্ভুলতা বা বিশ্বাসযোগ্যতা", "(ঘ) ডেটার বিভিন্ন ধরন"], "answer": "(খ) বিশাল পরিমাণ ডেটার আকার", "reason": "Big Data-এর 'V' বৈশিষ্ট্যগুলোর মধ্যে Volume বলতে বিপুল পরিমাণ ডেটার আকারকে বোঝায়।"}, {"id": 2, "q": "২। ক্রায়োসার্জারিতে অস্বাভাবিক বা রোগাক্রান্ত কোষ ধ্বংস করতে সাধারণত কোন তাপমাত্রা ব্যবহার করা হয়?", "options": ["(ক) 0°C থেকে 20°C", "(খ) অত্যন্ত নিম্ন তাপমাত্রা (যেমন −40°C বা তার নিচে)", "(গ) 60°C থেকে 100°C", "(ঘ) −5°C থেকে 0°C"], "answer": "(খ) অত্যন্ত নিম্ন তাপমাত্রা (যেমন −40°C বা তার নিচে)", "reason": "ক্রায়োসার্জারিতে তরল নাইট্রোজেন বা আর্গনের মতো মাধ্যম দিয়ে অত্যন্ত নিম্ন তাপমাত্রায় কোষ জমিয়ে ধ্বংস করা হয়।"}, {"id": 3, "q": "৩। স্মার্ট হোম বা আইওটি (IoT) ডিভাইসগুলো ইন্টারনেটের মাধ্যমে পরস্পরের সাথে যুক্ত হতে কোনটি অপরিহার্য?", "options": ["(ক) ফ্লপি ডিস্ক", "(খ) সেন্সর ও নেটওয়ার্ক সংযোগ", "(গ) ম্যাগনেটিক টেপ", "(ঘ) সিরিয়াল পোর্ট"], "answer": "(খ) সেন্সর ও নেটওয়ার্ক সংযোগ", "reason": "Internet of Things (IoT)-এ সেন্সর ডেটা সংগ্রহ করে এবং নেটওয়ার্কের মাধ্যমে তা আদান-প্রদান ও নিয়ন্ত্রণ করা হয়।"}, {"id": 4, "q": "৪। কোনটি ডেটা ট্রান্সমিশন স্পিডের একক নয়?", "options": ["(ক) bps", "(খ) Mbps", "(গ) Gbps", "(ঘ) dpi"], "answer": "(ঘ) dpi", "reason": "bps, Mbps এবং Gbps ডেটা স্থানান্তরের গতি বা ব্যান্ডউইথের একক; অন্যদিকে dpi (dots per inch) প্রিন্টার বা ডিসপ্লের রেজোলিউশনের সাথে যুক্ত।"}, {"id": 5, "q": "৫। অ্যাসিনক্রোনাস ট্রান্সমিশনে প্রতিটি ক্যারেক্টারের শুরু ও শেষে কী যুক্ত করা হয়?", "options": ["(ক) প্রিঅ্যাম্বল ফ্রেম", "(খ) স্টার্ট বিট ও স্টপ বিট", "(গ) চেকসাম ব্লক", "(ঘ) সিঙ্ক্রোনাইজেশন হেডার"], "answer": "(খ) স্টার্ট বিট ও স্টপ বিট", "reason": "অ্যাসিনক্রোনাস ট্রান্সমিশনে ক্যারেক্টারভিত্তিক ডেটা পাঠানোর সময় প্রতিটি ক্যারেক্টারের শুরুতে Start bit ও শেষে Stop bit যুক্ত হয়।"}, {"id": 6, "q": "৬। মাইক্রোওয়েভ ওয়েভগাইড বা সিগন্যাল প্রেরণের জন্য সাধারণত কত থেকে কত ফ্রিকোয়েন্সি ব্যবহৃত হয়?", "options": ["(ক) 300 MHz থেকে 300 GHz", "(খ) 10 Hz থেকে 100 Hz", "(গ) 1 kHz থেকে 10 kHz", "(ঘ) 100 Hz থেকে 1 MHz"], "answer": "(ক) 300 MHz থেকে 300 GHz", "reason": "ইলেকট্রোম্যাগনেটিক স্পেকট্রামে মাইক্রোওয়েভ সাধারণত 300 MHz (0.3 GHz) থেকে 300 GHz পর্যন্ত বিস্তৃত।"}, {"id": 7, "q": "৭। কোনো নেটওয়ার্কে একাধিক ডিভাইসকে একসাথে যুক্ত করে সম্প্রচার বা সংযোগ স্থাপনের জন্য কোন ডিভাইস ব্যবহৃত হয়?", "options": ["(ক) মডুলো কাউন্টার", "(খ) সুইচ বা রাউটার", "(গ) রেজিস্টার", "(ঘ) অ্যালুমিনিয়াম ফয়েল"], "answer": "(খ) সুইচ বা রাউটার", "reason": "লোকাল নেটওয়ার্কে একাধিক ডিভাইস যুক্ত করতে সুইচ এবং ভিন্ন নেটওয়ার্কের মধ্যে ডেটা রাউট করতে রাউটার ব্যবহৃত হয়।"}, {"id": 8, "q": "৮। ব্লেড সার্ভার ও র‍্যাক সার্ভারের সুবিধা হলো—<br>i. কম জায়গায় অধিক সার্ভার রাখা যায়<br>ii. শক্তি ও কুলিং ব্যবস্থাপনা তুলনামূলক সহজ<br>iii. কোনো পাওয়ার সাপ্লাই লাগে না। নিচের কোনটি সঠিক?", "options": ["(ক) i ও ii", "(খ) i ও iii", "(গ) ii ও iii", "(ঘ) i, ii ও iii"], "answer": "(ক) i ও ii", "reason": "ব্লেড ও র‍্যাক সার্ভার ডেটা সেন্টারে কম স্থানে উচ্চ ঘনত্বে বসানো যায় এবং কেন্দ্রীয়ভাবে পাওয়ার ও কুলিং পরিচালনা সহজ করে।"}, {"id": 9, "passage": "উদ্দীপকটি পড় এবং ৯ ও ১০ নং প্রশ্নের উত্তর দাও:<br>একটি বিশ্ববিদ্যালয়ের কেন্দ্রীয় লাইব্রেরি, প্রশাসনিক ভবন ও বিভিন্ন অনুষদের ভবন একটি নিজস্ব ক্যাম্পাস নেটওয়ার্কের আওতায় আনা হয়েছে।", "q": "৯। উদ্দীপকের নেটওয়ার্কটি কোন শ্রেণির অন্তর্ভুক্ত?", "options": ["(ক) PAN", "(খ) CAN", "(গ) MAN", "(ঘ) WAN"], "answer": "(খ) CAN", "reason": "একটি ক্যাম্পাস বা একাধিক কাছাকাছি ভবনের মধ্যে গঠিত নেটওয়ার্ককে Campus Area Network (CAN) বলে।"}, {"id": 10, "passage": "উদ্দীপকটি পড় এবং ৯ ও ১০ নং প্রশ্নের উত্তর দাও:<br>একটি বিশ্ববিদ্যালয়ের কেন্দ্রীয় লাইব্রেরি, প্রশাসনিক ভবন ও বিভিন্ন অনুষদের ভবন একটি নিজস্ব ক্যাম্পাস নেটওয়ার্কের আওতায় আনা হয়েছে।", "q": "১০। ভবনগুলোর মধ্যে উচ্চগতি ও দীর্ঘ দূরত্বে নির্বিঘ্ন ডেটা আদান-প্রদানে কোন মিডিয়া বেশি উপযোগী?", "options": ["(ক) অপটিক্যাল ফাইবার ক্যাবল", "(খ) কো-এক্সিয়াল ক্যাবল", "(গ) আনশিল্ডেড টুইস্টেড পেয়ার", "(ঘ) ইনফ্রারেড"], "answer": "(ক) অপটিক্যাল ফাইবার ক্যাবল", "reason": "ভবনগুলোর মাঝে দীর্ঘ দূরত্বে উচ্চ ব্যান্ডউইথ ও ইলেকট্রোম্যাগনেটিক হস্তক্ষেপমুক্ত যোগাযোগের জন্য অপটিক্যাল ফাইবার ক্যাবল সবচেয়ে উপযোগী।"}, {"id": 11, "q": "১১। বুলিয়ান অ্যালজেবরায় A · Ā এর মান কত?", "options": ["(ক) 0", "(খ) 1", "(গ) A", "(ঘ) Ā"], "answer": "(ক) 0", "reason": "কোনো বুলিয়ান চলক ও তার পূরকের গুণফল (AND) সর্বদা 0 হয় (A · Ā = 0)।"}, {"id": 12, "q": "১২। বুলিয়ান অ্যালজেবরায় A + Ā এর মান কত?", "options": ["(ক) 0", "(খ) 1", "(গ) A", "(ঘ) Ā"], "answer": "(খ) 1", "reason": "কোনো বুলিয়ান চলক ও তার পূরকের যোগফল (OR) সর্বদা 1 হয় (A + Ā = 1)।"}, {"id": 13, "q": "১৩। XOR গেইটের ক্ষেত্রে দুটি ইনপুট সমান হলে আউটপুট কত হয়?", "options": ["(ক) 0", "(খ) 1", "(গ) ইনপুটের সমান", "(ঘ) অনির্ণেয়"], "answer": "(ক) 0", "reason": "Exclusive-OR (XOR) গেইটে ইনপুট দুটি ভিন্ন হলে আউটপুট 1 এবং দুটি সমান (0,0 বা 1,1) হলে আউটপুট 0 হয়।"}, {"id": 14, "q": "১৪। এনকোডার ও ডিকোডারের মধ্যে প্রধান পার্থক্য হলো—<br>i. এনকোডার কোড তৈরি করে, ডিকোডার মূল ডেটা বা লাইন সক্রিয় করে<br>ii. এনকোডারের ইনপুট 2ⁿ ও আউটপুট n হয়<br>iii. ডিকোডারের ইনপুট n ও আউটপুট 2ⁿ হয়। নিচের কোনটি সঠিক?", "options": ["(ক) i, ii ও iii", "(খ) i ও iii", "(গ) i ও ii", "(ঘ) ii ও iii"], "answer": "(ক) i, ii ও iii", "reason": "এনকোডার 2ⁿ সংখ্যক ইনপুট থেকে n-বিট কোড তৈরি করে এবং ডিকোডার n-বিট কোড থেকে 2ⁿ আউটপুট লাইনের মধ্যে নির্দিষ্ট লাইন সক্রিয় করে।"}, {"id": 15, "q": "১৫। হাফ অ্যাডারের 'Carry' আউটপুটের বুলিয়ান সমীকরণ কোনটি?", "options": ["(ক) A ⊕ B", "(খ) A · B", "(গ) A + B", "(ঘ) ĀB + AB̄"], "answer": "(খ) A · B", "reason": "হাফ অ্যাডারে Sum = A ⊕ B এবং Carry = A · B।"}, {"id": 16, "q": "১৬। রেজিস্টার গঠনে মূলত কোন সার্কিট ব্যবহৃত হয়?", "options": ["(ক) ফ্লিপ-ফ্লপ", "(খ) হাফ সাবট্রাক্টর", "(গ) প্যারিটি চেকার", "(ঘ) কোড কনভার্টার"], "answer": "(ক) ফ্লিপ-ফ্লপ", "reason": "এক বা একাধিক বিট তথ্য সাময়িকভাবে সংরক্ষণ করার জন্য ফ্লিপ-ফ্লপ দিয়ে রেজিস্টার গঠিত হয়।"}, {"id": 17, "q": "১৭। (77)₈ অক্টাল সংখ্যার হেক্সাডেসিমেল মান কোনটি?", "options": ["(ক) (3F)₁₆", "(খ) (4F)₁₆", "(গ) (77)₁₆", "(ঘ) (3E)₁₆"], "answer": "(ক) (3F)₁₆", "reason": "(77)₈ = 7 × 8 + 7 = 63₁₀; 63-কে ১৬ দিয়ে ভাগ করলে ভাগফল 3 এবং ভাগশেষ 15 (F), তাই (3F)₁₆।"}, {"id": 18, "q": "১৮। ৮-বিট ২-এর পরিপূরক পদ্ধতিতে সর্বোচ্চ ধনাত্মক সংখ্যা কত?", "options": ["(ক) +127", "(খ) +128", "(গ) +255", "(ঘ) +256"], "answer": "(ক) +127", "reason": "৮-বিট সাইনড/২-এর পরিপূরক পদ্ধতিতে ১ বিট চিহ্নের জন্য এবং বাকি ৭ বিট মানের জন্য ব্যবহৃত হয়; তাই সর্বোচ্চ ধনাত্মক মান +(2⁷ − 1) = +127।"}, {"id": 19, "q": "১৯। ইউনিকোড (Unicode) কত বিটের কোড হিসেবে স্ট্যান্ডার্ডভাবে পরিচিত?", "options": ["(ক) 7 বিট", "(খ) 8 বিট", "(গ) 16 বিট", "(ঘ) 4 বিট"], "answer": "(গ) 16 বিট", "reason": "বিশ্বের প্রায় সব ভাষার বর্ণ ও প্রতীক অন্তর্ভুক্ত করার জন্য ইউনিকোড মূলত ১৬-বিট কোডিং ব্যবস্থা হিসেবে পরিচিত।"}, {"id": 20, "q": "২০। বাইনারি সংখ্যা (110101)₂-এর অক্ট্যাল মান কত?", "options": ["(ক) (65)₈", "(খ) (55)₈", "(গ) (75)₈", "(ঘ) (63)₈"], "answer": "(ক) (65)₈", "reason": "ডান দিক থেকে ৩ বিট করে সাজালে: 110 (6) এবং 101 (5); ফলে অক্ট্যাল মান (65)₈।"}], "5": [{"id": 1, "q": "১। কৃত্রিম বুদ্ধিমত্তা (AI)-এর মাধ্যমে কোন কাজটি করা সম্ভব?", "options": ["(ক) প্যাটার্ন শনাক্তকরণ ও সিদ্ধান্ত গ্রহণ", "(খ) কেবল স্ট্যাটিক HTML পৃষ্ঠা প্রদর্শন", "(গ) ব্যাটারির রাসায়নিক বিক্রিয়া ঘটানো", "(ঘ) অপটিক্যাল ফাইবার কাটা"], "answer": "(ক) প্যাটার্ন শনাক্তকরণ ও সিদ্ধান্ত গ্রহণ", "reason": "AI সিস্টেম ডেটা থেকে প্যাটার্ন শিখে যুক্তি, ভাষা বোঝা বা সিদ্ধান্ত গ্রহণের মতো কাজ করতে পারে।"}, {"id": 2, "q": "২। বায়োমেট্রিক্সে 'ব্যবহারিক বা আচরণগত বৈশিষ্ট্য' কোনটি?", "options": ["(ক) ফিঙ্গারপ্রিন্ট", "(খ) আইরিস স্ক্যান", "(গ) স্বাক্ষর বা কণ্ঠস্বর", "(ঘ) ডিএনএ প্রোফাইল"], "answer": "(গ) স্বাক্ষর বা কণ্ঠস্বর", "reason": "ফিঙ্গারপ্রিন্ট, আইরিস ও DNA শারীরিক/জৈবিক বৈশিষ্ট্য; কণ্ঠস্বর, স্বাক্ষর বা টাইপিং ধরণ আচরণগত বৈশিষ্ট্যের অন্তর্ভুক্ত।"}, {"id": 3, "q": "৩। ন্যানোমিটার বলতে এক মিটারের কত অংশকে বোঝায়?", "options": ["(ক) ১০⁻⁶ অংশ", "(খ) ১০⁻⁹ অংশ", "(গ) ১০⁻¹² অংশ", "(ঘ) ১০⁻³ অংশ"], "answer": "(খ) ১০⁻⁹ অংশ", "reason": "1 ন্যানোমিটার (nm) = 10⁻⁹ মিটার বা এক বিলিয়ন ভাগের এক ভাগ।"}, {"id": 4, "q": "৪। টুইস্টেড পেয়ার ক্যাবলের তারগুলো পরস্পরের সাথে প্যাঁচানো থাকে কেন?", "options": ["(ক) ক্যাবল ছোট রাখার জন্য", "(খ) ক্রসটক ও তড়িৎচুম্বকীয় ব্যতিচার কমানোর জন্য", "(গ) ক্যাবলের ওজন বাড়ানোর জন্য", "(ঘ) রঙের পার্থক্য বোঝানোর জন্য"], "answer": "(খ) ক্রসটক ও তড়িৎচুম্বকীয় ব্যতিচার কমানোর জন্য", "reason": "দুটি তার পরস্পরের সাথে পেঁচিয়ে রাখলে পাশের তারের সংকেতজনিত ক্রসটক (Crosstalk) ও বাহ্যিক নয়েজ অনেকটা কমে যায়।"}, {"id": 5, "q": "৫। স্যাটেলাইট কমিউনিকেশনে ভূ-কেন্দ্র থেকে স্যাটেলাইটে সংকেত পাঠানোর প্রক্রিয়াকে কী বলে?", "options": ["(ক) ডাউনলিংক", "(খ) আপলিংক", "(গ) হ্যান্ডওভার", "(ঘ) মডুলেশন"], "answer": "(খ) আপলিংক", "reason": "পৃথিবীর স্টেশন (Earth Station) থেকে স্যাটেলাইটে সংকেত পাঠানোকে Uplink এবং স্যাটেলাইট থেকে পৃথিবীতে নামানোকে Downlink বলে।"}, {"id": 6, "q": "৬। ব্লুটুথ (Bluetooth) সাধারণত কত দূরত্বের মধ্যে স্বল্পপাল্লার ডেটা আদান-প্রদানে ব্যবহৃত হয়?", "options": ["(ক) প্রায় ১০ মিটার বা স্বল্প দূরত্বে", "(খ) প্রায় ১০০ কিলোমিটার", "(গ) মহাদেশজুড়ে", "(ঘ) সমুদ্রের তলদেশে"], "answer": "(ক) প্রায় ১০ মিটার বা স্বল্প দূরত্বে", "reason": "ব্লুটুথ হলো স্বল্প দূরত্বের (সাধারণত প্রায় ১০ মিটার বা ক্লাস অনুযায়ী সামান্য বেশি) ব্যক্তিগত নেটওয়ার্ক প্রযুক্তি।"}, {"id": 7, "q": "৭। ডেটা কমিউনিকেশনে 'ব্রডকাস্ট' বলতে কী বোঝায়?", "options": ["(ক) এক প্রেরক থেকে এক প্রাপকে পাঠানো", "(খ) এক প্রেরক থেকে নেটওয়ার্কের সব নোডে পাঠানো", "(গ) কেবল নির্বাচিত কয়েকটি নোডে পাঠানো", "(ঘ) প্রাপক থেকে প্রেরকে ফিরতি সংকেত পাঠানো"], "answer": "(খ) এক প্রেরক থেকে নেটওয়ার্কের সব নোডে পাঠানো", "reason": "একটি উৎস থেকে নেটওয়ার্কের সংশ্লিষ্ট সব ডিভাইসে একযোগে ডেটা পাঠানোর পদ্ধতিকে Broadcast বলে।"}, {"id": 8, "q": "৮। বাস টপোলজির ক্ষেত্রে কোনটি সঠিক?<br>i. একটি মাত্র ব্যাকবোন বা মূল তার থাকে<br>ii. ব্যাকবোন তার ছিঁড়ে গেলে পুরো নেটওয়ার্ক ব্যাহত হতে পারে<br>iii. প্রতিটি নোডের জন্য আলাদা সুইচ আবশ্যক। নিচের কোনটি সঠিক?", "options": ["(ক) i ও ii", "(খ) i ও iii", "(গ) ii ও iii", "(ঘ) i, ii ও iii"], "answer": "(ক) i ও ii", "reason": "বাস টপোলজিতে একটি মূল বাস লাইনে নোড যুক্ত থাকে; মূল লাইন নষ্ট হলে নেটওয়ার্ক যোগাযোগে বড় সমস্যা হয় এবং এতে আলাদা সুইচ লাগে না।"}, {"id": 9, "passage": "উদ্দীপকটি পড় এবং ৯ ও ১০ নং প্রশ্নের উত্তর দাও:<br>একটি অফিসে ১৫টি কম্পিউটার এমনভাবে যুক্ত করা হয়েছে যে প্রতিটি কম্পিউটার অন্য সব কম্পিউটারের সাথে সরাসরি সংযুক্ত। এতে সংযোগের নির্ভরযোগ্যতা খুব বেশি হলেও তারের খরচ বেশি হয়।", "q": "৯। উদ্দীপকে কোন নেটওয়ার্ক টপোলজির কথা বলা হয়েছে?", "options": ["(ক) রিং", "(খ) স্টার", "(গ) মেশ", "(ঘ) ট্রি"], "answer": "(গ) মেশ", "reason": "প্রত্যেক নোড সরাসরি অন্য সব নোডের সাথে যুক্ত থাকলে সেটি মেশ (Mesh) টপোলজি।"}, {"id": 10, "passage": "উদ্দীপকটি পড় এবং ৯ ও ১০ নং প্রশ্নের উত্তর দাও:<br>একটি অফিসে ১৫টি কম্পিউটার এমনভাবে যুক্ত করা হয়েছে যে প্রতিটি কম্পিউটার অন্য সব কম্পিউটারের সাথে সরাসরি সংযুক্ত। এতে সংযোগের নির্ভরযোগ্যতা খুব বেশি হলেও তারের খরচ বেশি হয়।", "q": "১০। উদ্দীপকের ১৫টি কম্পিউটারের পূর্ণ মেশ নেটওয়ার্কে মোট সংযোগ লাইনের সংখ্যা কত?", "options": ["(ক) 105", "(খ) 210", "(গ) 30", "(ঘ) 120"], "answer": "(ক) 105", "reason": "n(n−1)/2 সূত্র অনুযায়ী n = 15 হলে মোট সংযোগ = 15 × 14 / 2 = 105।"}, {"id": 11, "q": "১১। বুলিয়ান অ্যালজেবরায় ডাবল কমপ্লিমেন্ট বা ইনভোলিউশন নিয়ম অনুযায়ী (Ā)̄ এর মান কী?", "options": ["(ক) 0", "(খ) 1", "(গ) A", "(ঘ) Ā"], "answer": "(গ) A", "reason": "কোনো রাশিকে দুবার পূরক করলে মূল রাশি A-ই ফিরে পাওয়া যায়: (Ā)̄ = A।"}, {"id": 12, "q": "১২। XNOR গেইটের আউটপুট কখন 1 হয়?", "options": ["(ক) ইনপুট দুটি ভিন্ন হলে", "(খ) ইনপুট দুটি সমান হলে", "(গ) যেকোনো একটি ইনপুট 1 হলে", "(ঘ) সব ইনপুট 0 হলে না"], "answer": "(খ) ইনপুট দুটি সমান হলে", "reason": "XNOR হলো XOR-এর বিপরীত; ইনপুট দুটি সমান (0,0 বা 1,1) হলে আউটপুট 1 হয় এবং ভিন্ন হলে 0 হয়।"}, {"id": 13, "q": "১৩। দুটি হাফ অ্যাডার ও একটি OR গেইট দিয়ে কোন বর্তনীটি তৈরি করা যায়?", "options": ["(ক) এনকোডার", "(খ) ফুল অ্যাডার", "(গ) ডিকোডার", "(ঘ) মাল্টিপ্লেক্সার"], "answer": "(খ) ফুল অ্যাডার", "reason": "দুটি হাফ অ্যাডারের ক্যারি আউটপুট দুটিকে একটি OR গেইটে যুক্ত করলে একটি পূর্ণাঙ্গ ফুল অ্যাডার (Full Adder) তৈরি হয়।"}, {"id": 14, "q": "১৪। লজিক গেইট মূলত কয় প্রকার?", "options": ["(ক) ২ প্রকার", "(খ) ৩ প্রকার", "(গ) ৪ প্রকার", "(ঘ) ৫ প্রকার"], "answer": "(ক) ২ প্রকার", "reason": "লজিক গেইট মূলত ২ প্রকার: মৌলিক গেইট (AND, OR, NOT) এবং যৌগিক গেইট (NAND, NOR, XOR, XNOR)।"}, {"id": 15, "q": "১৫। দশমিক সংখ্যা 'A' হেক্সাডেসিমেল সংখ্যা পদ্ধতিতে কোন মান নির্দেশ করে?", "options": ["(ক) 9", "(খ) 10", "(গ) 11", "(ঘ) 15"], "answer": "(খ) 10", "reason": "হেক্সাডেসিমেল সংখ্যা পদ্ধতিতে 0–9-এর পর A = 10, B = 11, C = 12, D = 13, E = 14 এবং F = 15 নির্দেশ করে।"}, {"id": 16, "q": "১৬। কোনো সংখ্যা পদ্ধতির ভিত্তি (Base) কী নির্দেশ করে?", "options": ["(ক) ওই পদ্ধতিতে ব্যবহৃত মোট মৌলিক চিহ্ন বা অংকের সংখ্যা", "(খ) সংখ্যার সর্বোচ্চ যোগফল", "(গ) বিটের সংখ্যা", "(ঘ) দশমিক বিন্দুর পরের অংক"], "answer": "(ক) ওই পদ্ধতিতে ব্যবহৃত মোট মৌলিক চিহ্ন বা অংকের সংখ্যা", "reason": "কোনো সংখ্যা পদ্ধতিতে যতগুলো মৌলিক অংক বা প্রতীক ব্যবহৃত হয়, সেই সংখ্যাই হলো ওই সংখ্যা পদ্ধতির ভিত্তি (Base)।"}, {"id": 17, "q": "১৭। বাইনারি সংখ্যা (10110)₂-এর দশমিক সমতুল্য মান কত?", "options": ["(ক) 20", "(খ) 22", "(গ) 24", "(ঘ) 26"], "answer": "(খ) 22", "reason": "(10110)₂ = 16 + 0 + 4 + 2 + 0 = 22₁₀।"}, {"id": 18, "q": "১৮। অক্ট্যাল সংখ্যা (127)₈-এর বাইনারি রূপ কোনটি?", "options": ["(ক) (001010111)₂", "(খ) (1010111)₂", "(গ) (011010111)₂", "(ঘ) (11010111)₂"], "answer": "(ক) (001010111)₂", "reason": "অক্ট্যালে 1 → 001, 2 → 010 এবং 7 → 111; একসাথে লিখলে (001010111)₂ বা (1010111)₂।"}, {"id": 19, "q": "১৯। নেতিবাচক সংখ্যা কম্পিউটারের অভ্যন্তরে সংরক্ষণের জনপ্রিয় পদ্ধতি কোনটি?", "options": ["(ক) ২-এর পরিপূরক (2's Complement)", "(খ) ASCII কোড", "(গ) অক্ট্যাল রূপান্তর", "(ঘ) গ্রে কোড"], "answer": "(ক) ২-এর পরিপূরক (2's Complement)", "reason": "ডিজিটাল সিস্টেমে ঋণাত্মক সংখ্যা প্রকাশ ও বাইনারি যোগের মাধ্যমে বিয়োগ সহজ করতে ২-এর পরিপূরক পদ্ধতি ব্যাপকভাবে ব্যবহৃত হয়।"}, {"id": 20, "q": "২০। (100)₁₆ হেক্সাডেসিমেল সংখ্যার দশমিক মান কত?", "options": ["(ক) 100", "(খ) 200", "(গ) 256", "(ঘ) 512"], "answer": "(গ) 256", "reason": "(100)₁₆ = 1 × 16² + 0 × 16¹ + 0 × 16⁰ = 256₁₀।"}]};
-
-const EXAMS_META = [
-  { id: 1, title: "মডেল টেস্ট ১", desc: "ন্যানোটেকনোলজি, সংখ্যা পদ্ধতি, নেটওয়ার্কিং ও সাধারণ জ্ঞানসহ ২০টি MCQ।" },
-  { id: 2, title: "মডেল টেস্ট ২", desc: "AI, বায়োমেট্রিক্স, টপোলজি, লজিক গেইট ও সংখ্যা রূপান্তরসহ ২০টি MCQ।" },
-  { id: 3, title: "মডেল টেস্ট ৩", desc: "ক্লাউড, VR, রোবটিক্স, ই-কমার্স, ফাইবার, গেইট ও ডিকোডারসহ ২০টি MCQ।" },
-  { id: 4, title: "মডেল টেস্ট ৪", desc: "Big Data, ক্রায়োসার্জারি, IoT, ট্রান্সমিশন, CAN, রেজিস্টার ও BCDসহ ২০টি MCQ।" },
-  { id: 5, title: "মডেল টেস্ট ৫", desc: "AI, বায়োমেট্রিক্স, মেশ টপোলজি, XNOR, ফুল অ্যাডার ও সংখ্যা পদ্ধতিসহ ২০টি MCQ।" }
-];
-
-const STORAGE_KEY = "hsc_ict_portal_state_v2";
-const BN_DIGITS = "০১২৩৪৫৬৭৮৯";
-function toBn(n) {
-  return String(n).replace(/[0-9]/g, d => BN_DIGITS[Number(d)]);
+    toast("ফলাফল আপডেট হয়েছে ✅");if(newScore/newTotal>=0.8)confetti();setTimeout(studentHome,1200)};
+  window.addEventListener("message",h);
 }
 
-function defaultState() {
-  const exams = {};
-  EXAMS_META.forEach(m => {
-    exams[m.id] = {
-      attempts: 0,
-      lastResult: null, // { score, total, correct, wrong, skipped, date }
-      requestStatus: "none", // "none" | "pending" | "approved" | "rejected"
-      requestNote: "",
-      studentName: "",
-      requestTime: null
-    };
-  });
-  return {
-    teacherPin: "1234",
-    teacherUnlocked: false,
-    exams
-  };
+/* ---------- অ্যাডমিন ---------- */
+function adminLogin(){
+  app.innerHTML=`<div class="hd" style="text-align:center;height:150px"><b style="font-size:22px">অ্যাডমিন লগইন</b><div style="font-size:13px">শুধুমাত্র শিক্ষকের জন্য</div></div><div class="c" style="margin:-40px 22px 0;padding:22px;position:relative;z-index:2">
+  <label>ইমেইল</label><input id="ae" type="email"><label>পাসওয়ার্ড</label><input id="ap" type="password"><button class="pri" id="go">প্রবেশ করুন →</button></div>`;
+  $("#go").onclick=async()=>{try{const r=await signInWithEmailAndPassword(auth,$("#ae").value.trim(),$("#ap").value);
+    if(r.user.email!==ADMIN_EMAIL){await signOut(auth);toast("আপনি অ্যাডমিন নন")}
+    else if(!r.user.emailVerified){await sendEmailVerification(r.user);await signOut(auth);toast("ইমেইলে পাঠানো লিংকে ক্লিক করে আবার লগইন করুন")}}catch(e){toast("ভুল ইমেইল/পাসওয়ার্ড")}};
 }
-
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return defaultState();
-    const parsed = JSON.parse(raw);
-    const base = defaultState();
-    return {
-      teacherPin: parsed.teacherPin || "1234",
-      teacherUnlocked: Boolean(parsed.teacherUnlocked),
-      exams: Object.assign(base.exams, parsed.exams || {})
-    };
-  } catch (e) {
-    return defaultState();
-  }
-}
-
-let state = loadState();
-function saveState() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch (e) {}
-}
-
-function showToast(msg) {
-  const el = document.getElementById("toastBox");
-  el.textContent = msg;
-  el.classList.add("show");
-  clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => el.classList.remove("show"), 2800);
-}
-
-let activeExamId = null;
-let activeSelected = {};
-let activeSubmitted = false;
-let activeTimeLeft = 20 * 60;
-let activeTimerId = null;
-let modalExamId = null;
-
-function renderStats() {
-  let completed = 0;
-  let scoreSum = 0;
-  let pendingReq = 0;
-  let approvedRetake = 0;
-
-  EXAMS_META.forEach(m => {
-    const ex = state.exams[m.id];
-    if (ex.attempts > 0 && ex.lastResult) {
-      completed++;
-      scoreSum += Number(ex.lastResult.score || 0);
-    }
-    if (ex.requestStatus === "pending") pendingReq++;
-    if (ex.requestStatus === "approved") approvedRetake++;
-  });
-
-  document.getElementById("statCompleted").textContent = toBn(completed) + " / " + toBn(EXAMS_META.length);
-  const avg = completed > 0 ? (scoreSum / completed).toFixed(1) : "0.0";
-  document.getElementById("statAvgScore").textContent = avg.replace(/[0-9]/g, d => BN_DIGITS[Number(d)]);
-  document.getElementById("statPendingReq").textContent = toBn(pendingReq);
-  document.getElementById("statApprovedRetake").textContent = toBn(approvedRetake);
-}
-
-function renderExamsGrid() {
-  const grid = document.getElementById("examsGrid");
-  grid.innerHTML = EXAMS_META.map(m => {
-    const ex = state.exams[m.id];
-    let badgeHtml = '<span class="tag tag-pending">🔒 অনুমতি প্রয়োজন</span>';
-    if (ex.requestStatus === "approved") {
-      badgeHtml = '<span class="tag tag-approved">✅ অনুমোদিত (শুরু করা যাবে)</span>';
-    } else if (ex.requestStatus === "pending") {
-      badgeHtml = '<span class="tag tag-pending">⏳ অনুমোদনের অপেক্ষায়</span>';
-    } else if (ex.requestStatus === "rejected") {
-      badgeHtml = '<span class="tag tag-rejected">❌ রিকোয়েস্ট বাতিল</span>';
-    } else if (ex.attempts > 0) {
-      badgeHtml = '<span class="tag tag-done">✔️ সম্পন্ন (' + toBn(ex.attempts) + ' বার) • পুনরায় রিকোয়েস্ট লাগবে</span>';
-    }
-
-    let scoreHtml = '<div class="score-box"><div class="score-line"><span>অবস্থা</span><span>এখনও দেওয়া হয়নি (অনুমতি লাগবে)</span></div></div>';
-    if (ex.lastResult) {
-      scoreHtml = `
-        <div class="score-box">
-          <div class="score-line"><span>সর্বশেষ নম্বর</span><span>${toBn(ex.lastResult.score)} / ${toBn(ex.lastResult.total)}</span></div>
-          <div style="font-size:12px;color:var(--muted);margin-top:4px">
-            সঠিক: ${toBn(ex.lastResult.correct)} | ভুল: ${toBn(ex.lastResult.wrong)} | স্কিপ: ${toBn(ex.lastResult.skipped)}
-          </div>
-        </div>`;
-    }
-
-    let actionBtns = "";
-    if (ex.requestStatus === "approved") {
-      const startLabel = ex.attempts === 0 ? "▶️ অনুমোদিত: পরীক্ষা শুরু করুন" : "🔁 অনুমোদিত: সেম পরীক্ষা আবার দিন";
-      actionBtns = `<button type="button" class="btn btn-success" onclick="startExam(${m.id})">${startLabel}</button>`;
-    } else if (ex.requestStatus === "pending") {
-      actionBtns = `
-        <button type="button" class="btn btn-warn" disabled>⏳ রিকোয়েস্ট পাঠানো হয়েছে</button>`;
-      if (ex.lastResult) {
-        actionBtns += `<button type="button" class="btn btn-outline" onclick="viewLastSummary(${m.id})">📊 ফলাফল দেখুন</button>`;
-      }
-    } else {
-      const reqLabel = ex.attempts === 0 ? "📩 অনুমতি রিকোয়েস্ট পাঠান" : "📩 পুনরায় অনুমতি রিকোয়েস্ট পাঠান";
-      actionBtns = `
-        <button type="button" class="btn btn-dark" onclick="openRequestModal(${m.id})">${reqLabel}</button>`;
-      if (ex.lastResult) {
-        actionBtns += `<button type="button" class="btn btn-outline" onclick="viewLastSummary(${m.id})">📊 ফলাফল দেখুন</button>`;
-      }
-    }
-
-    return `
-      <div class="exam-card">
-        <div>
-          <div class="card-top">
-            <span style="font-size:12.5px;font-weight:800;color:var(--primary)">২০ MCQ • ২০ মিনিট</span>
-            ${badgeHtml}
-          </div>
-          <h2>${m.title}</h2>
-          <p class="exam-desc">${m.desc}</p>
-        </div>
-        ${scoreHtml}
-        <div class="card-btns">${actionBtns}</div>
-      </div>`;
+let tab="dash";
+async function adminPanel(){
+  app.innerHTML=`<div class="spin"></div>`;
+  const [u,e,r,q,nList]=demo?[DEMO.u,DEMO.e,DEMO.r,DEMO.q,(DEMO.n||[])]:await Promise.all(["users","exams","results","requests","notices"].map(c=>getDocs(collection(db,c)).then(s=>s.docs.map(d=>({id:d.id,...d.data()}))).catch(err=>c==="notices"?[]:(toast("তথ্য পাওয়া যায়নি। রুলস Publish করেছেন?"),[]))));
+  nList.sort((a,b)=>(b.at||0)-(a.at||0));
+  const byNum=(a,b)=>{const n=s=>{const m=String(s||"").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).match(/(\d+)(?!.*\d)/);return m?+m[1]:1e9};return n(a.title)-n(b.title)||(a.at||0)-(b.at||0)||String(a.title||"").localeCompare(String(b.title||""),"bn")};
+  e.sort(byNum);
+  const wait=q.filter(x=>x.status=="pending"&&e.some(z=>z.id==x.examId)).sort((a,b)=>a.at-b.at);
+  const per=id=>r.filter(x=>x.uid==id);
+  const t={dash:`<div class="grid"><div class="stat">মোট শিক্ষার্থী<b>${bn(u.length)}</b></div><div class="stat">মোট পরীক্ষা<b>${bn(e.length)}</b></div><div class="stat">জমা পড়েছে<b>${bn(r.length)}</b></div><div class="stat">বিষয়<b>${bn(new Set(e.map(x=>x.subject)).size)}</b></div></div>`,
+  rq:`<h2>পরীক্ষার রিকোয়েস্ট</h2>${wait.length?`<button class="pri" id="all">সব অনুমোদন (${bn(wait.length)}টি)</button>`+wait.map(x=>`<div class="row"><div>${esc(x.name||x.contact)}<small>${esc(x.contact)}</small><small>${esc(x.subject)} › ${esc(x.title)}</small></div><span class="acts"><button class="yes" data-ok="${esc(x.id)}">অনুমোদন</button><button class="danger" data-no="${esc(x.id)}">বাতিল</button></span></div>`).join(""):`<div class="empty">নতুন কোনো রিকোয়েস্ট নেই।</div>`}`,
+  up:`<h2>নতুন পরীক্ষা আপলোড</h2><label>বিষয়</label><input id="sb" list="sl" placeholder="যেমন: পদার্থবিজ্ঞান"><datalist id="sl">${[...new Set(e.map(x=>x.subject))].map(s=>`<option value="${esc(s)}">`).join("")}</datalist>
+  <label>অধ্যায়</label><input id="ch" placeholder="যেমন: অধ্যায় ১ – গতি"><label>পরীক্ষার নাম</label><input id="ti"><label>HTML ফাইল (≤ ৯০০ KB)</label><input id="fi" type="file" accept=".html,.htm"><button class="pri" id="sv">আপলোড করুন</button><br><br><h2>আপলোড করা পরীক্ষা</h2>${(()=>{
+  if(!e.length)return `<div class="empty">এখনো কোনো পরীক্ষা আপলোড করা হয়নি।</div>`;
+  const subs=[...new Set(e.map(x=>x.subject||"অন্যান্য"))];
+  return subs.map(s=>{
+    const sItems=e.filter(x=>(x.subject||"অন্যান্য")===s);
+    const chaps=[...new Set(sItems.map(x=>x.chapter||"সাধারণ"))];
+    return `<div class="sub-grp"><div class="sub-grp-hd"><span>📚 ${esc(s)}</span><span class="m">${bn(sItems.length)}টি</span></div>`+
+      chaps.map(c=>{
+        const cItems=sItems.filter(x=>(x.chapter||"সাধারণ")===c);
+        return `<div class="chap-grp"><div class="chap-grp-hd">📖 ${esc(c)}</div>`+
+          cItems.map(x=>`<div class="row"><div>${esc(x.title)}</div><button class="danger" data-d="${x.id}">মুছুন</button></div>`).join("")+
+        `</div>`;
+      }).join("")+
+    `</div>`;
   }).join("");
-}
-
-function viewLastSummary(examId) {
-  const ex = state.exams[examId];
-  const meta = EXAMS_META.find(x => x.id === examId);
-  if (!ex || !ex.lastResult) return;
-  showToast(`${meta.title}: সর্বশেষ প্রাপ্ত নম্বর ${ex.lastResult.score}/${ex.lastResult.total} (মোট চেষ্টা: ${ex.attempts} বার)`);
-}
-
-function openRequestModal(examId) {
-  modalExamId = examId;
-  const meta = EXAMS_META.find(x => x.id === examId);
-  const ex = state.exams[examId];
-  document.getElementById("modalExamInfo").textContent =
-    ex.attempts === 0
-      ? `"${meta.title}" প্রথমবার শুরু করতে আগে অনুমতি রিকোয়েস্ট পাঠান। শিক্ষক প্যানেল থেকে অনুমোদন দিলে পরীক্ষাটি শুরু করতে পারবেন।`
-      : `"${meta.title}" আপনি ইতিমধ্যে ${toBn(ex.attempts)} বার দিয়েছেন। পুনরায় একই পরীক্ষা দিতে নতুন রিকোয়েস্ট পাঠান। শিক্ষক প্যানেল থেকে অনুমোদন দিলে পরীক্ষাটি আবার আনলক হবে।`;
-  document.getElementById("reqStudentInput").value = ex.studentName || "";
-  document.getElementById("reqNoteInput").value = "";
-  document.getElementById("requestModal").classList.add("show");
-}
-
-function closeRequestModal() {
-  modalExamId = null;
-  document.getElementById("requestModal").classList.remove("show");
-}
-
-function confirmSendRequest() {
-  if (!modalExamId) return;
-  const ex = state.exams[modalExamId];
-  const meta = EXAMS_META.find(x => x.id === modalExamId);
-  const stName = document.getElementById("reqStudentInput").value.trim();
-  const note = document.getElementById("reqNoteInput").value.trim();
-
-  ex.requestStatus = "pending";
-  ex.studentName = stName || "শিক্ষার্থী";
-  ex.requestNote = note || (ex.attempts === 0 ? "প্রথমবার পরীক্ষার অনুমতি প্রয়োজন" : "পুনরায় পরীক্ষার অনুমতি প্রয়োজন");
-  ex.requestTime = new Date().toLocaleString("bn-BD");
-  saveState();
-  closeRequestModal();
-  renderAll();
-  if (activeExamId === meta.id) {
-    renderRunnerPostActions();
-  }
-  showToast(`${meta.title}-এর পরীক্ষার অনুমতি রিকোয়েস্ট পাঠানো হয়েছে!`);
-}
-
-function startExam(examId) {
-  const ex = state.exams[examId];
-  if (ex.requestStatus !== "approved") {
-    openRequestModal(examId);
-    return;
-  }
-
-  activeExamId = examId;
-  activeSelected = {};
-  activeSubmitted = false;
-  activeTimeLeft = 20 * 60;
-
-  const meta = EXAMS_META.find(x => x.id === examId);
-  document.getElementById("runnerBadge").textContent = ex.attempts === 0 ? "অনুমোদিত প্রথম পরীক্ষা" : "অনুমোদিত রিটেক";
-  document.getElementById("runnerTitle").textContent = meta.title + " – ২০টি বহুনির্বাচনী প্রশ্ন";
-  document.getElementById("runnerResult").classList.remove("show");
-  document.getElementById("runnerSubmitBtn").disabled = false;
-  document.getElementById("runnerWrap").classList.add("show");
-  document.getElementById("examsGrid").style.display = "none";
-
-  renderRunnerQuestions();
-  startRunnerTimer();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function showPortalHome() {
-  clearInterval(activeTimerId);
-  activeExamId = null;
-  document.getElementById("runnerWrap").classList.remove("show");
-  document.getElementById("examsGrid").style.display = "grid";
-  renderAll();
-}
-
-function formatSec(sec) {
-  const m = Math.floor(sec / 60);
-  const s = sec % 60;
-  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
-}
-
-function startRunnerTimer() {
-  clearInterval(activeTimerId);
-  const el = document.getElementById("runnerTimerText");
-  const badge = document.getElementById("runnerTimer");
-  el.textContent = formatSec(activeTimeLeft);
-  badge.classList.remove("warn");
-
-  activeTimerId = setInterval(() => {
-    if (activeSubmitted) {
-      clearInterval(activeTimerId);
+})()}`,
+  st:`<h2>শিক্ষার্থী তালিকা</h2><div class="tw"><table><tr><th>নাম</th><th>যোগাযোগ</th><th>পরীক্ষা</th><th>গড়</th></tr>${u.map(s=>{const p=per(s.id);const a=p.length?Math.round(p.reduce((q,x)=>q+x.score/x.total*100,0)/p.length):0;return `<tr><td>${esc(s.name)}</td><td>${esc(s.contact)}</td><td>${bn(p.length)}</td><td>${bn(a)}%</td></tr>`}).join("")}</table></div>`,
+  rs:`<h2>সব ফলাফল</h2><div class="tw"><table><tr><th>শিক্ষার্থী</th><th>পরীক্ষা</th><th>বিষয়</th><th>নম্বর</th></tr>${r.sort((a,b)=>b.at-a.at).map(x=>`<tr><td>${esc(x.name||x.contact)}</td><td>${esc(x.title)}</td><td>${esc(x.subject)}</td><td><span class="pill">${bn(x.score)}/${bn(x.total)}</span></td></tr>`).join("")}</table></div>`,
+  nt:`<div id="nt_ed_box"><h2>নতুন নোটিশ লিখুন</h2><label>নোটিশের শিরোনাম</label><input id="nt_ti" placeholder="যেমন: জরুরি বিজ্ঞপ্তি বা পরীক্ষার সময়সূচি"><label>নোটিশের বিস্তারিত</label><textarea id="nt_tx" placeholder="এখানে নোটিশ লিখুন..."></textarea><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pri" id="nt_sv" style="flex:1">নোটিশ প্রকাশ করুন</button><button class="ghost hide" id="nt_cn">বাতিল</button></div></div><br><br><h2>প্রকাশিত নোটিশ</h2>${nList.length?nList.map(x=>`<div class="row" style="align-items:flex-start"><div class="grow"><b>${esc(x.title||"নোটিশ")}</b><div style="font-size:13px;color:var(--mu);white-space:pre-line;margin-top:4px">${esc(x.text||"")}</div></div><div class="acts"><button class="ghost" style="padding:6px 12px;font-size:13px" data-ne="${esc(x.id)}">এডিট</button><button class="danger" data-nd="${esc(x.id)}">মুছুন</button></div></div>`).join(""):`<div class="empty">এখনো কোনো নোটিশ লেখা হয়নি।</div>`}`}[tab];
+  app.innerHTML=`<div class="hd"><div class="r sp"><b style="font-size:19px">অ্যাডমিন প্যানেল</b><span><button class="ghost" id="hm">হোম</button> <button class="ghost" id="lo">লগআউট</button></span></div></div><div class="body" style="padding-bottom:30px">
+  <div class="tabs">${[["dash","ড্যাশবোর্ড"],["rq","রিকোয়েস্ট"+(wait.length?" ("+bn(wait.length)+")":"")],["up","পরীক্ষা আপলোড"],["nt","নোটিশ"],["st","শিক্ষার্থী"],["rs","ফলাফল"]].map(([k,n])=>`<button data-t="${k}" class="${tab==k?"on":""}">${n}</button>`).join("")}</div><div class="card">${t}</div></div>`;
+  const decide=async(ids,status)=>{
+    try{if(demo)DEMO.q.forEach(x=>{if(ids.includes(x.id))x.status=status});else await Promise.all(ids.map(id=>setDoc(doc(db,"requests",id),{status},{merge:true})));toast(status=="approved"?"অনুমোদন হয়েছে ✅":"বাতিল করা হয়েছে")}
+    catch(err){toast("সেভ হয়নি, আবার চেষ্টা করুন")}
+    adminPanel()};
+  document.querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>decide([b.dataset.ok],"approved"));
+  document.querySelectorAll("[data-no]").forEach(b=>b.onclick=()=>decide([b.dataset.no],"rejected"));
+  if($("#all"))$("#all").onclick=()=>decide(wait.map(x=>x.id),"approved");
+  $("#lo").onclick=so;
+  $("#hm").onclick=()=>{location.hash=""};
+  document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;adminPanel()});
+  document.querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{if(demo)return toast("ডেমো মোডে সম্ভব নয়");await deleteDoc(doc(db,"exams",b.dataset.d));await deleteDoc(doc(db,"examFiles",b.dataset.d));adminPanel()});
+  if($("#sv"))$("#sv").onclick=async()=>{const f=$("#fi").files[0],s=$("#sb").value.trim(),c=$("#ch").value.trim(),ti=$("#ti").value.trim();
+    if(demo)return toast("ডেমো মোডে আপলোড হবে না");if(!f||!s||!c||!ti)return toast("সব তথ্য দিন");const html=await f.text();if(html.length>900000)return toast("ফাইল অনেক বড়");
+    const ref=await addDoc(collection(db,"exams"),{subject:s,chapter:c,title:ti,at:Date.now()});await setDoc(doc(db,"examFiles",ref.id),{html});toast("আপলোড সম্পন্ন ✅");adminPanel()};
+  let editingNoticeId=null;
+  document.querySelectorAll("[data-ne]").forEach(b=>b.onclick=()=>{
+    const item=nList.find(x=>String(x.id)===String(b.dataset.ne));
+    if(!item)return;
+    editingNoticeId=item.id;
+    $("#nt_ed_box h2").textContent="নোটিশ এডিট করুন";
+    $("#nt_ti").value=item.title||"";
+    $("#nt_tx").value=item.text||"";
+    $("#nt_sv").textContent="পরিবর্তন সংরক্ষণ করুন";
+    $("#nt_cn").classList.remove("hide");
+    $("#nt_ed_box").scrollIntoView({behavior:"smooth"});
+  });
+  if($("#nt_cn"))$("#nt_cn").onclick=()=>{
+    editingNoticeId=null;
+    $("#nt_ed_box h2").textContent="নতুন নোটিশ লিখুন";
+    $("#nt_ti").value="";
+    $("#nt_tx").value="";
+    $("#nt_sv").textContent="নোটিশ প্রকাশ করুন";
+    $("#nt_cn").classList.add("hide");
+  };
+  document.querySelectorAll("[data-nd]").forEach(b=>b.onclick=async()=>{if(demo){DEMO.n=(DEMO.n||[]).filter(x=>x.id!=b.dataset.nd);return adminPanel()}await deleteDoc(doc(db,"notices",b.dataset.nd));toast("নোটিশ মুছে ফেলা হয়েছে");adminPanel()});
+  if($("#nt_sv"))$("#nt_sv").onclick=async()=>{const ti=$("#nt_ti").value.trim(),tx=$("#nt_tx").value.trim();if(!ti||!tx)return toast("শিরোনাম ও নোটিশ লিখুন");
+    if(editingNoticeId){
+      if(demo){DEMO.n=(DEMO.n||[]).map(x=>x.id==editingNoticeId?{...x,title:ti,text:tx,updatedAt:Date.now()}:x);toast("নোটিশ আপডেট হয়েছে ✅");return adminPanel()}
+      try{await setDoc(doc(db,"notices",editingNoticeId),{title:ti,text:tx,updatedAt:Date.now()},{merge:true});toast("নোটিশ আপডেট হয়েছে ✅");adminPanel()}catch(err){toast("নোটিশ আপডেট হয়নি")}
       return;
     }
-    activeTimeLeft--;
-    el.textContent = formatSec(Math.max(0, activeTimeLeft));
-    if (activeTimeLeft <= 60) badge.classList.add("warn");
-    if (activeTimeLeft <= 0) {
-      clearInterval(activeTimerId);
-      submitActiveExam(true);
-    }
-  }, 1000);
+    if(demo){DEMO.n=DEMO.n||[];DEMO.n.unshift({id:String(Date.now()),title:ti,text:tx,at:Date.now()});toast("নোটিশ প্রকাশ হয়েছে ✅");return adminPanel()}try{await addDoc(collection(db,"notices"),{title:ti,text:tx,at:Date.now()});toast("নোটিশ প্রকাশ হয়েছে ✅");adminPanel()}catch(err){toast("নোটিশ সেভ হয়নি")}};
 }
-
-function renderRunnerQuestions() {
-  const qs = EXAM_POOLS[activeExamId] || [];
-  const container = document.getElementById("runnerQuestions");
-  let lastPassage = "";
-  let html = "";
-
-  qs.forEach((q, idx) => {
-    if (q.passage && q.passage !== lastPassage) {
-      lastPassage = q.passage;
-      html += `<div class="passage">${q.passage}</div>`;
-    }
-
-    const ans = activeSelected[q.id];
-    const isCorrect = activeSubmitted && ans !== undefined && ans === q.answer;
-    const isWrong = activeSubmitted && ans !== undefined && ans !== q.answer;
-    const isSkipped = activeSubmitted && ans === undefined;
-
-    const optsHtml = q.options.map(opt => {
-      let cls = "opt";
-      if (ans === opt) cls += " sel";
-      if (activeSubmitted) {
-        if (opt === q.answer) cls += " ok";
-        else if (ans === opt && opt !== q.answer) cls += " bad";
-      }
-      return `<button type="button" class="${cls}" ${activeSubmitted ? "disabled" : ""} onclick="pickOption(${q.id}, '${opt.replace(/'/g, "\'")}')">${opt}</button>`;
-    }).join("");
-
-    let expHtml = "";
-    if (activeSubmitted) {
-      const label = isCorrect ? "✅ সঠিক উত্তর" : (isWrong ? "❌ ভুল উত্তর" : "⏭️ স্কিপ করা হয়েছে");
-      expHtml = `<div class="exp"><b>${label}</b> — সঠিক উত্তর: <b style="color:var(--acc2)">${q.answer}</b><div style="margin-top:4px">${q.reason}</div></div>`;
-    }
-
-    html += `
-      <div class="q-item" style="${isSkipped ? "border-color:#fcd34d" : ""}">
-        <div class="q-stem">${q.q}</div>
-        <div class="opts">${optsHtml}</div>
-        ${expHtml}
-      </div>`;
-  });
-
-  container.innerHTML = html;
-}
-
-function pickOption(qid, opt) {
-  if (activeSubmitted) return;
-  if (activeSelected[qid] === opt) delete activeSelected[qid];
-  else activeSelected[qid] = opt;
-  renderRunnerQuestions();
-}
-
-function submitActiveExam(isAuto) {
-  if (activeSubmitted || !activeExamId) return;
-  activeSubmitted = true;
-  clearInterval(activeTimerId);
-  document.getElementById("runnerSubmitBtn").disabled = true;
-
-  const qs = EXAM_POOLS[activeExamId] || [];
-  let correct = 0, wrong = 0, skipped = 0;
-  qs.forEach(q => {
-    const ans = activeSelected[q.id];
-    if (ans === undefined) skipped++;
-    else if (ans === q.answer) correct++;
-    else wrong++;
-  });
-
-  const total = qs.length;
-  const ex = state.exams[activeExamId];
-  ex.attempts = Number(ex.attempts || 0) + 1;
-  ex.lastResult = {
-    score: correct,
-    total,
-    correct,
-    wrong,
-    skipped,
-    date: new Date().toLocaleString("bn-BD")
-  };
-  // Consume one-time approved retake after completion; lock again until next request & approval
-  if (ex.requestStatus === "approved") {
-    ex.requestStatus = "none";
-  }
-  saveState();
-  renderStats();
-  renderExamsGrid();
-
-  document.getElementById("rScoreText").textContent = `${toBn(correct)} / ${toBn(total)}`;
-  document.getElementById("rCorrect").textContent = toBn(correct);
-  document.getElementById("rWrong").textContent = toBn(wrong);
-  document.getElementById("rSkip").textContent = toBn(skipped);
-  document.getElementById("rFeedback").textContent =
-    (isAuto ? "সময় শেষ হওয়ায় পরীক্ষা অটোমেটিক জমা হয়েছে। " : "") +
-    (correct >= 16 ? "অসাধারণ ফলাফল!" : correct >= 12 ? "ভালো করেছেন! নিচে প্রতিটি প্রশ্নের ব্যাখ্যা দেখে নিন।" : "আরও অনুশীলন প্রয়োজন—ব্যাখ্যাগুলো ভালোভাবে পড়ুন।");
-
-  document.getElementById("runnerResult").classList.add("show");
-  renderRunnerPostActions();
-  renderRunnerQuestions();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function renderRunnerPostActions() {
-  const area = document.getElementById("runnerPostActionArea");
-  if (!activeExamId) return;
-  const ex = state.exams[activeExamId];
-  if (ex.requestStatus === "approved") {
-    area.innerHTML = `<button type="button" class="btn btn-success" onclick="startExam(${activeExamId})">🔁 অনুমোদিত: সেম পরীক্ষা আবার দিন</button>`;
-  } else if (ex.requestStatus === "pending") {
-    area.innerHTML = `
-      <span class="tag tag-pending">⏳ পরীক্ষার রিকোয়েস্ট পাঠানো হয়েছে (শিক্ষকের অনুমোদনের অপেক্ষায়)</span>
-      <button type="button" class="btn btn-outline" onclick="showPortalHome()">সব মডেল টেস্টে ফিরুন</button>`;
-  } else {
-    area.innerHTML = `
-      <button type="button" class="btn btn-dark" onclick="openRequestModal(${activeExamId})">📩 পুনরায় অনুমতি চাইতে রিকোয়েস্ট পাঠান</button>
-      <button type="button" class="btn btn-outline" onclick="showPortalHome()">সব মডেল টেস্টে ফিরুন</button>`;
-  }
-}
-
-/* Teacher Approval Panel */
-function toggleTeacherPanel() {
-  const panel = document.getElementById("teacherPanel");
-  const isOpen = panel.classList.contains("show");
-  if (isOpen) {
-    panel.classList.remove("show");
-  } else {
-    panel.classList.add("show");
-    syncTeacherAuthUI();
-    panel.scrollIntoView({ behavior: "smooth" });
-  }
-}
-
-function syncTeacherAuthUI() {
-  document.getElementById("pinDisplay").textContent = state.teacherPin;
-  if (state.teacherUnlocked) {
-    document.getElementById("teacherAuthBox").style.display = "none";
-    document.getElementById("teacherRequestsArea").style.display = "block";
-    renderRequestsList();
-  } else {
-    document.getElementById("teacherAuthBox").style.display = "block";
-    document.getElementById("teacherRequestsArea").style.display = "none";
-  }
-}
-
-function unlockTeacherPanel() {
-  const val = document.getElementById("teacherPinInput").value.trim();
-  if (val === state.teacherPin) {
-    state.teacherUnlocked = true;
-    saveState();
-    syncTeacherAuthUI();
-    showToast("শিক্ষক অনুমোদন প্যানেল আনলক হয়েছে");
-  } else {
-    showToast("ভুল পিন! ডিফল্ট পিন 1234");
-  }
-}
-
-function changeTeacherPin() {
-  if (!state.teacherUnlocked) {
-    showToast("আগে শিক্ষক প্যানেল আনলক করুন");
-    return;
-  }
-  const nextPin = prompt("নতুন শিক্ষক পিন লিখুন (কমপক্ষে ৪ অংক):", state.teacherPin);
-  if (nextPin && nextPin.trim().length >= 3) {
-    state.teacherPin = nextPin.trim();
-    saveState();
-    document.getElementById("pinDisplay").textContent = state.teacherPin;
-    showToast("নতুন শিক্ষক পিন সংরক্ষিত হয়েছে");
-  }
-}
-
-function renderRequestsList() {
-  const list = document.getElementById("requestsList");
-  const items = EXAMS_META.map(m => ({ meta: m, ex: state.exams[m.id] }))
-    .filter(x => x.ex.requestStatus !== "none" || x.ex.attempts > 0 || x.ex.studentName);
-
-  if (items.length === 0) {
-    list.innerHTML = `<div style="font-size:13.5px;color:var(--muted);padding:10px">এখনও কোনো রিকোয়েস্ট বা সম্পন্ন পরীক্ষার রেকর্ড নেই।</div>`;
-    return;
-  }
-
-  list.innerHTML = items.map(({ meta, ex }) => {
-    let statusTag = '<span class="tag tag-done">অনুমোদন প্রয়োজন হলে রিকোয়েস্ট আসবে</span>';
-    if (ex.requestStatus === "pending") statusTag = '<span class="tag tag-pending">⏳ অনুমোদনের অপেক্ষায়</span>';
-    else if (ex.requestStatus === "approved") statusTag = '<span class="tag tag-approved">✅ অনুমোদিত (রিটেক সক্রিয়)</span>';
-    else if (ex.requestStatus === "rejected") statusTag = '<span class="tag tag-rejected">❌ বাতিল করা হয়েছে</span>';
-
-    const lastScoreTxt = ex.lastResult ? `${toBn(ex.lastResult.score)}/${toBn(ex.lastResult.total)}` : "নেই";
-
-    return `
-      <div class="req-item">
-        <div class="req-meta">
-          <b>${meta.title} — ${ex.studentName || "শিক্ষার্থী"}</b>
-          <div>চেষ্টা: ${toBn(ex.attempts)} বার | সর্বশেষ নম্বর: ${lastScoreTxt}</div>
-          <div>নোট: ${ex.requestNote || "—"} ${ex.requestTime ? `(${ex.requestTime})` : ""}</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          ${statusTag}
-          <div class="req-actions">
-            <button type="button" class="btn btn-success" onclick="approveRetake(${meta.id})">✅ অনুমোদন দিন</button>
-            <button type="button" class="btn btn-danger-soft" onclick="rejectRetake(${meta.id})">❌ বাতিল</button>
-          </div>
-        </div>
-      </div>`;
-  }).join("");
-}
-
-function approveRetake(examId) {
-  const ex = state.exams[examId];
-  const meta = EXAMS_META.find(x => x.id === examId);
-  ex.requestStatus = "approved";
-  saveState();
-  renderAll();
-  if (state.teacherUnlocked) renderRequestsList();
-  if (activeExamId === examId) renderRunnerPostActions();
-  showToast(`${meta.title}-এর পরীক্ষা অনুমোদন দেওয়া হয়েছে!`);
-}
-
-function rejectRetake(examId) {
-  const ex = state.exams[examId];
-  const meta = EXAMS_META.find(x => x.id === examId);
-  ex.requestStatus = "rejected";
-  saveState();
-  renderAll();
-  if (state.teacherUnlocked) renderRequestsList();
-  if (activeExamId === examId) renderRunnerPostActions();
-  showToast(`${meta.title}-এর রিকোয়েস্ট বাতিল করা হয়েছে`);
-}
-
-function clearAllPortalData() {
-  if (!confirm("সব পরীক্ষার নম্বর, চেষ্টা এবং রিকোয়েস্ট ডেটা মুছে ফেলতে চান?")) return;
-  const keepPin = state.teacherPin;
-  state = defaultState();
-  state.teacherPin = keepPin;
-  state.teacherUnlocked = true;
-  saveState();
-  showPortalHome();
-  syncTeacherAuthUI();
-  showToast("সব পোর্টাল ডেটা রিসেট করা হয়েছে");
-}
-
-function renderAll() {
-  renderStats();
-  renderExamsGrid();
-}
-
-renderAll();
-</script>
-</body>
-</html>
+</script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script></body></html>
